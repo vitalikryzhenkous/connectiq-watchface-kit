@@ -6,7 +6,7 @@
 | App type | Watch face |
 | Title | N3on Terminal |
 | Price | Free |
-| Supported devices | Forerunner 945, Forerunner 945 LTE, Forerunner 745. From 1.1.0, only the models that passed the simulator check: Forerunner 165, 165 Music, 265, 265S, 570 42mm, 570 47mm, 965, 970 |
+| Supported devices | Forerunner 945, Forerunner 945 LTE, Forerunner 745. From 1.1.0 also Forerunner 165, 165 Music, 265, 265S, 965; 570 42mm, 570 47mm and 970 only once they have been built |
 | Permissions | None |
 | Cover image (500x500) | `cover-500.png` (or the bot `icon-500.png`) |
 | Hero image (1440x720) | `hero-1440x720.png` |

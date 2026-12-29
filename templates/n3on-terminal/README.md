@@ -20,7 +20,7 @@ A cyberpunk terminal: neon time with a glitch (always, on wrist raise or off), t
 
 ## Screens
 - 240px MIP: Forerunner 945, 945 LTE, 745.
-- AMOLED: Forerunner 165, 165 Music, 265, 265S, 570 (42 and 47 mm), 965, 970. Not yet compiled or run on a watch or in the simulator.
+- AMOLED: Forerunner 165, 165 Music, 265, 265S, 570 (42 and 47 mm), 965, 970. 165, 165 Music, 265, 265S and 965 build with SDK 9.3.0; 570 and 970 have not been built yet. The always-on screen passed the simulator's 24-hour burn-in check on 965 and 265. The main screen has not been checked in the simulator, and nothing has run on an AMOLED watch.
 
 On AMOLED the always-on screen shows only the outlined time and the date. It moves every minute, and every other row is black, with the rows swapping each minute, so no pixel stays lit for two minutes in a row.
 
