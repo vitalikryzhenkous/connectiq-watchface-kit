@@ -64,6 +64,11 @@ def test_scaffold_mip_240_has_no_warnings(work):
     assert server.scaffold_face("aa", "A", ["fr945", "fr745"])["warnings"] == []
 
 
+def test_scaffold_scales_on_amoled_sizes(work):
+    amoled = ["fr165", "fr265", "fr265s", "fr965"]  # 390, 416, 360, 454
+    assert server.scaffold_face("aa", "A", ["fr945"] + amoled)["warnings"] == []
+
+
 def test_scaffold_warns_on_unscaled_screen(work):
     w = server.scaffold_face("aa", "A", ["fr945", "fenix7"])["warnings"]
     assert len(w) == 1 and "fenix7 (260px)" in w[0] and "fr945" not in w[0]
@@ -71,8 +76,11 @@ def test_scaffold_warns_on_unscaled_screen(work):
 
 def test_amoled_needs_burn_in_handling(work):
     r = server.scaffold_face("am", "A", ["fr945", "fr965"])
-    assert any("requiresBurnInProtection" in w and "fr965" in w for w in r["warnings"])
     face = Path(r["path"])
+    assert _release_amoled(face) == "PASS"  # the template has an always-on screen
+    view = face / "source" / "N3onView.mc"
+    view.write_text(view.read_text(encoding="utf-8").replace("requiresBurnInProtection", "is24Hour"), encoding="utf-8")
+    assert any("fr965" in i["msg"] for i in server.lint(str(face))["issues"] if i["check"] == "amoled")
     assert _release_amoled(face) == "FAIL"
     # a comment is not handling
     extra = face / "source" / "Aod.mc"
@@ -208,7 +216,8 @@ def test_device_info():
     assert "SDK Manager" in d["verify"]
     assert server.device_info(" FENIX7X ")["screen_px"] == 280
     data = json.loads((SERVER.parent / "devices.json").read_text())["devices"]
-    assert set(data) == {"fr945", "fr945lte", "fr745", "fr955", "fr255", "fr265", "fr965", "fenix7", "fenix7x", "venu2"}
+    assert set(data) == {"fr945", "fr945lte", "fr745", "fr955", "fr255", "fr265", "fr965", "fenix7", "fenix7x", "venu2",
+                         "fr165", "fr165m", "fr265s", "fr57042mm", "fr57047mm", "fr970"}
     for k, v in data.items():
         assert set(v) == {"name", "id", "screen_px", "display", "notes"} and v["id"] == k
 

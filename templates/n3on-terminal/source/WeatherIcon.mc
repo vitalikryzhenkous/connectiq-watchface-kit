@@ -61,45 +61,45 @@ module WeatherIcon {
         return "cloudy";
     }
 
-    // draws an ~18x14 pixel icon with top-left at (x, y)
+    // draws an ~18x14 pixel icon with top-left at (x, y) on the 240px design grid
     function draw(dc, x, y, kind, pal as Array<Number>) {
         var tr = Graphics.COLOR_TRANSPARENT;
         if (kind == SUN) {
             dc.setColor(pal[Theme.HILITE], tr);
-            dc.fillCircle(x + 8, y + 7, 4);
-            dc.fillRectangle(x + 7, y, 2, 2);
-            dc.fillRectangle(x + 7, y + 13, 2, 2);
-            dc.fillRectangle(x + 1, y + 6, 2, 2);
-            dc.fillRectangle(x + 14, y + 6, 2, 2);
+            Px.circle(dc, x + 8, y + 7, 4);
+            Px.rect(dc, x + 7, y, 2, 2);
+            Px.rect(dc, x + 7, y + 13, 2, 2);
+            Px.rect(dc, x + 1, y + 6, 2, 2);
+            Px.rect(dc, x + 14, y + 6, 2, 2);
             return;
         }
         if (kind == FOG) {
             dc.setColor(0xAAAAAA, tr);
-            dc.fillRectangle(x, y + 3, 16, 2);
-            dc.fillRectangle(x + 3, y + 7, 14, 2);
-            dc.fillRectangle(x, y + 11, 16, 2);
+            Px.rect(dc, x, y + 3, 16, 2);
+            Px.rect(dc, x + 3, y + 7, 14, 2);
+            Px.rect(dc, x, y + 11, 16, 2);
             return;
         }
         // cloud
         dc.setColor(0xAAAAAA, tr);
-        dc.fillRectangle(x + 4, y + 2, 6, 4);
-        dc.fillRectangle(x + 9, y, 6, 6);
-        dc.fillRectangle(x, y + 5, 18, 5);
+        Px.rect(dc, x + 4, y + 2, 6, 4);
+        Px.rect(dc, x + 9, y, 6, 6);
+        Px.rect(dc, x, y + 5, 18, 5);
         if (kind == RAIN) {
             dc.setColor(pal[Theme.PRIMARY], tr);
-            dc.fillRectangle(x + 3, y + 12, 2, 3);
-            dc.fillRectangle(x + 8, y + 12, 2, 3);
-            dc.fillRectangle(x + 13, y + 12, 2, 3);
+            Px.rect(dc, x + 3, y + 12, 2, 3);
+            Px.rect(dc, x + 8, y + 12, 2, 3);
+            Px.rect(dc, x + 13, y + 12, 2, 3);
         } else if (kind == SNOW) {
             dc.setColor(Graphics.COLOR_WHITE, tr);
-            dc.fillRectangle(x + 3, y + 12, 2, 2);
-            dc.fillRectangle(x + 8, y + 13, 2, 2);
-            dc.fillRectangle(x + 13, y + 12, 2, 2);
+            Px.rect(dc, x + 3, y + 12, 2, 2);
+            Px.rect(dc, x + 8, y + 13, 2, 2);
+            Px.rect(dc, x + 13, y + 12, 2, 2);
         } else if (kind == STORM) {
             dc.setColor(pal[Theme.HILITE], tr);
-            dc.fillRectangle(x + 9, y + 10, 2, 2);
-            dc.fillRectangle(x + 7, y + 12, 2, 2);
-            dc.fillRectangle(x + 9, y + 14, 2, 2);
+            Px.rect(dc, x + 9, y + 10, 2, 2);
+            Px.rect(dc, x + 7, y + 12, 2, 2);
+            Px.rect(dc, x + 9, y + 14, 2, 2);
         }
     }
 }

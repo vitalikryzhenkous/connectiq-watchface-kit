@@ -98,12 +98,12 @@ Results of `python3 bench/run.py --all --project templates/n3on-terminal` (stati
 | t07_mip_palette | 12/12 | 1.00 | |
 | t08_sleep_animation | 11/11 | 1.00 | |
 | t09_multi_device | 10/11 | 0.91 | `devices_in_manifest` (no `fenix7` listed) |
-| t10_amoled_low_power | 11/13 | 0.85 | `devices_in_manifest`, burn-in API |
+| t10_amoled_low_power | 13/13 | 1.00 | |
 
-Mean 0.976, 8 of 10 perfect. The template is a complete solution for t01-t08 as far as the static checks go; it was
+Mean 0.991, 9 of 10 perfect. The template is a complete solution for every task but t09 as far as the static checks go; it was
 not compiled in this run (no SDK in the environment), though the face has been built and run on a real fr945.
-t09 and t10 need real changes (more products, AMOLED layout), and the near-perfect scores there show how weak
-a static-only score is, which is why `--compile` matters.
+t09 needs a real change (one more product), and its near-perfect score shows how weak a static-only score is,
+which is why `--compile` matters.
 
 ---
 Part of [connectiq-watchface-kit](../README.md). Like it? [Buy me a coffee](https://buymeacoffee.com/vitaliiryzhenko) ☕

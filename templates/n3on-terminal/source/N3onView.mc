@@ -16,8 +16,7 @@ class N3onView extends WatchUi.WatchFace {
     private var _fSmall = null;
     private var _fBig = null;
     private var _fJa = null;   // loaded only when Japanese is needed
-    private var _ox = 0;
-    private var _oy = 0;
+    private var _fAod = null;  // thin outlined digits for the AMOLED always-on screen
     private var _awake = true;
 
     // settings
@@ -64,9 +63,10 @@ class N3onView extends WatchUi.WatchFace {
     function onLayout(dc) {
         _fSmall = WatchUi.loadResource(Rez.Fonts.TermSmall);
         _fBig = WatchUi.loadResource(Rez.Fonts.TermBig);
-        // layout is designed for 240x240, center it on other screens
-        _ox = (dc.getWidth() - 240) / 2;
-        _oy = (dc.getHeight() - 240) / 2;
+        Px.init(dc.getWidth(), dc.getHeight());
+        if (burnInProtected(System.getDeviceSettings())) {
+            _fAod = WatchUi.loadResource(Rez.Fonts.TermAod);
+        }
     }
 
     function loadSettings() {
@@ -144,42 +144,42 @@ class N3onView extends WatchUi.WatchFace {
         dc.setColor(Graphics.COLOR_BLACK, Graphics.COLOR_BLACK);
         dc.clear();
 
+        if (!_awake && _fAod != null) {
+            drawAlwaysOn(dc, clock, settings);
+            updateActivity(clock.hour * 60 + clock.min, (act.steps != null) ? act.steps : 0);
+            return;
+        }
+
         // scanlines
         if (_scan) {
             dc.setColor(_pal[Theme.SCAN], tr);
             for (var y = 6; y < 240; y += 8) {
-                dc.drawLine(_ox, _oy + y, _ox + 240, _oy + y);
+                Px.hline(dc, 0, 240, y);
             }
         }
 
         // header
         txt(dc, 120, 18, _pal[Theme.ACCENT], "[ sys://n3on-0x1 ]", Graphics.TEXT_JUSTIFY_CENTER);
         dc.setColor(_pal[Theme.ACCENT], tr);
-        dc.drawLine(_ox + 42, _oy + 37, _ox + 198, _oy + 37);
+        Px.hline(dc, 42, 198, 37);
         // first line (bot phrase) is drawn at the end, once the mood is known
 
         // time with glitch shadow: always, or only ~3 s after waking up
-        var h = clock.hour;
-        if (!settings.is24Hour) {
-            h = h % 12;
-            if (h == 0) { h = 12; }
-        }
-        var timeStr = h.format("%02d") + ":" + clock.min.format("%02d");
+        var timeStr = hm(clock.hour * 60 + clock.min, settings.is24Hour);
         if (_glitch == 2 || (_glitch == 1 && _awake && (nowSec - _wakeSec) < 3)) {
             dc.setColor(_pal[Theme.ACCENT], tr);
-            dc.drawText(_ox + 21, _oy + 59, _fBig, timeStr, Graphics.TEXT_JUSTIFY_LEFT);
+            dc.drawText(Px.x(21), Px.y(59), _fBig, timeStr, Graphics.TEXT_JUSTIFY_LEFT);
             var shift = (clock.min % 4) * 5;
-            dc.fillRectangle(_ox + 8, _oy + 80 + shift, 18, 3);
+            Px.rect(dc, 8, 80 + shift, 18, 3);
             dc.setColor(_pal[Theme.HILITE], tr);
-            dc.fillRectangle(_ox + 130 + shift, _oy + 70, 14, 2);
+            Px.rect(dc, 130 + shift, 70, 14, 2);
         }
         dc.setColor(_pal[Theme.PRIMARY], tr);
-        dc.drawText(_ox + 24, _oy + 57, _fBig, timeStr, Graphics.TEXT_JUSTIFY_LEFT);
+        dc.drawText(Px.x(24), Px.y(57), _fBig, timeStr, Graphics.TEXT_JUSTIFY_LEFT);
 
         // date
         var d = Gregorian.info(Time.now(), Time.FORMAT_SHORT);
-        var dateStr = "> " + DAYS[d.day_of_week - 1] + " " + d.day.format("%02d") + "." +
-            d.month.format("%02d") + "." + (d.year % 100).format("%02d");
+        var dateStr = dateText(d);
         // data lines follow the curve of the round screen: x = 12, 14, 20, 30
         txt(dc, 12, 114, _pal[Theme.HILITE], dateStr, Graphics.TEXT_JUSTIFY_LEFT);
 
@@ -196,19 +196,19 @@ class N3onView extends WatchUi.WatchFace {
         var kind = _wxKind;
         var loc = _wxLoc;
 
-        var x = 14;
+        var x = Px.x(14);
         x = seg(dc, x, 134, _pal[Theme.PRIMARY], "> wx ");
         if (temp == null) {
             x = seg(dc, x, 134, _pal[Theme.MUTED], "--");
         } else {
             x = seg(dc, x, 134, _pal[Theme.ACCENT], (temp > 0 ? "+" : "") + temp + "°");
             x = seg(dc, x, 134, _pal[Theme.PRIMARY], " " + WeatherIcon.label(kind));
-            WeatherIcon.draw(dc, _ox + x + 8, _oy + 136, kind, _pal);
+            WeatherIcon.draw(dc, Px.gridX(x) + 8, 136, kind, _pal);
         }
 
         // sunrise / sunset
         updateSun(loc, d, clock);
-        x = 20;
+        x = Px.x(20);
         x = seg(dc, x, 154, _pal[Theme.PRIMARY], "> sun ");
         if (_sunRise == null && _sunSet == null && loc == null) {
             // no position yet: hint instead of --:--
@@ -221,7 +221,7 @@ class N3onView extends WatchUi.WatchFace {
         // steps + battery
         var steps = (act.steps != null) ? act.steps : 0;
         var stepStr = (steps < 1000) ? steps.toString() : (steps / 1000.0).format("%.1f") + "k";
-        x = 30;
+        x = Px.x(30);
         x = seg(dc, x, 174, _pal[Theme.PRIMARY], "> stp ");
         x = seg(dc, x, 174, _pal[Theme.ACCENT], stepStr);
         x = seg(dc, x, 174, _pal[Theme.PRIMARY], "  bat ");
@@ -229,12 +229,12 @@ class N3onView extends WatchUi.WatchFace {
 
         // status line
         dc.setColor(_pal[Theme.ACCENT], tr);
-        dc.drawLine(_ox + 46, _oy + 196, _ox + 194, _oy + 196);
+        Px.hline(dc, 46, 194, 196);
         var online = settings.phoneConnected;
         var stColor = online ? _pal[Theme.OK] : _pal[Theme.MUTED];
         dc.setColor(stColor, tr);
-        dc.fillCircle(_ox + 78, _oy + 210, 4);
-        seg(dc, 88, 201, stColor, online ? "online" : "offline");
+        Px.circle(dc, 78, 210, 4);
+        seg(dc, Px.x(88), 201, stColor, online ? "online" : "offline");
 
         // mood + holiday (also drive the phrase, even if the bot is hidden)
         var nowMin = clock.hour * 60 + clock.min;
@@ -254,15 +254,43 @@ class N3onView extends WatchUi.WatchFace {
         if (_showBot) {
             var blink = _awake && (clock.sec % 7 == 0);
             var phase = _awake && (clock.sec % 2 == 0);
-            Bot.draw(dc, _ox + 178, _oy + 46, _pal, mood, blink, phase, _fSmall);
+            Bot.draw(dc, 178, 46, _pal, mood, blink, phase, _fSmall);
             if (holiday != Holiday.NONE) {
-                Holiday.draw(dc, _ox + 178, _oy + 46, _pal, holiday, mood);
+                Holiday.draw(dc, 178, 46, _pal, holiday, mood);
             }
         }
 
         // first line: what N3o says
         var n = settings.notificationCount;
         drawPhrase(dc, currentPhrase(mood, holiday, clock.hour, (n != null) ? n : 0), nowSec);
+    }
+
+    // ---- AMOLED always-on screen ----
+
+    private function burnInProtected(settings) {
+        return (settings has :requiresBurnInProtection) && settings.requiresBurnInProtection;
+    }
+
+    // Garmin turns the screen off if always-on is too bright or keeps a pixel lit for over 3 minutes.
+    // So: outlined time and the date only, moved every minute, with every other row black. The rows
+    // swap each minute, so no pixel can stay lit for two minutes in a row whatever the text is.
+    private function drawAlwaysOn(dc, clock, settings) {
+        var tr = Graphics.COLOR_TRANSPARENT;
+        var step = Px.len(2);
+        var dx = (clock.min % 5 - 2) * step;
+        var dy = (clock.min * 2 % 5 - 2) * step;
+        dc.setColor(_pal[Theme.PRIMARY], tr);
+        dc.drawText(Px.x(120) + dx, Px.y(76) + dy, _fAod,
+            hm(clock.hour * 60 + clock.min, settings.is24Hour), Graphics.TEXT_JUSTIFY_CENTER);
+        dc.setColor(_pal[Theme.MUTED], tr);
+        dc.drawText(Px.x(120) + dx, Px.y(140) + dy, _fSmall,
+            dateText(Gregorian.info(Time.now(), Time.FORMAT_SHORT)), Graphics.TEXT_JUSTIFY_CENTER);
+
+        dc.setColor(Graphics.COLOR_BLACK, tr);
+        var end = Px.y(170);
+        for (var y = Px.y(70) / 2 * 2 + clock.min % 2; y < end; y += 2) {
+            dc.fillRectangle(0, y, dc.getWidth(), 1);
+        }
     }
 
     // ---- bot phrase ----
@@ -306,7 +334,7 @@ class N3onView extends WatchUi.WatchFace {
 
     // "> " + phrase; types in 3 characters per second after waking up, then a blinking cursor
     private function drawPhrase(dc, text, nowSec) {
-        var x = seg(dc, 26, 42, _pal[Theme.PRIMARY], "> ");
+        var x = seg(dc, Px.x(26), 42, _pal[Theme.PRIMARY], "> ");
         var shown = text;
         var typingNow = false;
         if (_typing && _awake) {
@@ -319,7 +347,7 @@ class N3onView extends WatchUi.WatchFace {
         var ja = (_fJa != null && Phrases.hasKana(text));
         var font = ja ? _fJa : _fSmall;
         dc.setColor(_pal[Theme.PRIMARY], Graphics.COLOR_TRANSPARENT);
-        dc.drawText(_ox + x, _oy + (ja ? 44 : 42), font, shown, Graphics.TEXT_JUSTIFY_LEFT);
+        dc.drawText(x, Px.y(ja ? 44 : 42), font, shown, Graphics.TEXT_JUSTIFY_LEFT);
         if (_awake && (typingNow || nowSec % 2 == 0)) {
             seg(dc, x + dc.getTextWidthInPixels(shown, font), 42, _pal[Theme.HILITE], "_");
         }
@@ -376,13 +404,20 @@ class N3onView extends WatchUi.WatchFace {
 
     private function txt(dc, x, y, color, s, just) {
         dc.setColor(color, Graphics.COLOR_TRANSPARENT);
-        dc.drawText(_ox + x, _oy + y, _fSmall, s, just);
+        dc.drawText(Px.x(x), Px.y(y), _fSmall, s, just);
     }
 
     // draws a text segment and returns the x where the next one starts
+    // (x is in screen pixels because it adds up text widths; y is on the design grid)
     private function seg(dc, x, y, color, s) {
-        txt(dc, x, y, color, s, Graphics.TEXT_JUSTIFY_LEFT);
+        dc.setColor(color, Graphics.COLOR_TRANSPARENT);
+        dc.drawText(x, Px.y(y), _fSmall, s, Graphics.TEXT_JUSTIFY_LEFT);
         return x + dc.getTextWidthInPixels(s, _fSmall);
+    }
+
+    private function dateText(d) {
+        return "> " + DAYS[d.day_of_week - 1] + " " + d.day.format("%02d") + "." +
+            d.month.format("%02d") + "." + (d.year % 100).format("%02d");
     }
 
     private function hm(minutes, is24) {

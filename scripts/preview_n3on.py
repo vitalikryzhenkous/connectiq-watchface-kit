@@ -1,9 +1,12 @@
 """Pixel-accurate PNG preview of the N3on Terminal face (themes, emotions, holidays, phrases).
 
 Usage: python3 scripts/preview_n3on.py <project_dir> <out.png> [--frames <dir>] [--moods <sheet.png>] [--holidays <sheet.png>] [--phrases <sheet.png>] [--gif <demo.gif>]
+       [--screens <sheet.png>] [--aod <sheet.png>]
 
 --frames also writes store screenshots: native 240x240 PNGs (like simulator
 screenshots) plus 2x upscaled round versions.
+--screens draws every AMOLED size (resources-round-<px>x<px>) at native resolution, --aod the
+always-on screen of the same sizes.
 --gif writes the README demo: phrases typed 3 characters per step like drawPhrase(), sped up.
 
 It re-implements the N3onView.mc layout in Python using the project's real
@@ -16,8 +19,9 @@ from PIL import Image, ImageDraw
 
 ROOT = sys.argv[1]
 OUT = sys.argv[2]
+DESIGN = 240
+AMOLED = (360, 390, 416, 454)
 FRAMES = sys.argv[sys.argv.index("--frames") + 1] if "--frames" in sys.argv else None
-FD = ROOT + "/resources/fonts/"
 
 # mirror of source/Theme.mc (index 3 = High contrast)
 PALS = [
@@ -34,9 +38,11 @@ def rgb(c):
 
 
 class Font:
-    def __init__(self, name):
-        txt = open(FD + name + ".fnt").read()
-        self.atlas = Image.open(FD + name + ".png").split()[3]
+    def __init__(self, name, folder="resources"):
+        path = f"{ROOT}/{folder}/fonts/{name}"
+        with open(path + ".fnt", encoding="utf-8") as f:
+            txt = f.read()
+        self.atlas = Image.open(path + ".png").split()[3]
         self.chars = {}
         for m in re.finditer(r"char id=(\d+) x=(\d+) y=(\d+) width=(\d+) height=(\d+) xoffset=(-?\d+) yoffset=(-?\d+) xadvance=(\d+)", txt):
             v = list(map(int, m.groups()))
@@ -57,14 +63,56 @@ class Font:
         return x
 
 
-small, big, ja = Font("term_small"), Font("term_big"), Font("term_ja")
+class Screen:
+    """Mirror of source/Px.mc: the 240x240 design grid on a round screen of `px` pixels, with its fonts."""
+    cache = {}
+
+    def __init__(self, px=DESIGN):
+        self.px = px
+        self.size = DESIGN if px < 360 else px
+        self.off = (px - self.size) // 2
+        folder = "resources" if px < 360 else f"resources-round-{px}x{px}"
+        self.small, self.big, self.ja = (Font(n, folder) for n in ("term_small", "term_big", "term_ja"))
+        self.aod = Font("term_aod", folder) if px >= 360 else None
+
+    @classmethod
+    def of(cls, px):
+        if px not in cls.cache:
+            cls.cache[px] = cls(px)
+        return cls.cache[px]
+
+    def len(self, v):  # Monkey C division truncates toward zero
+        return int((v * self.size * 2 + DESIGN) / (DESIGN * 2))
+
+    def at(self, v):
+        return self.off + self.len(v)
+
+    def grid_x(self, x):
+        return int(((x - self.off) * DESIGN * 2 + self.size) / (self.size * 2))
+
+    def rect(self, d, x, y, w, h, c):
+        x0, y0, x1, y1 = self.at(x), self.at(y), self.at(x + w), self.at(y + h)
+        if x1 > x0 and y1 > y0:
+            d.rectangle([x0, y0, x1 - 1, y1 - 1], fill=rgb(c))
+
+    def frame(self, d, x, y, w, h, t, c):
+        for a in ((x, y, w, t), (x, y + h - t, w, t), (x, y, t, h), (x + w - t, y, t, h)):
+            self.rect(d, *a, c)
+
+    def hline(self, d, x1, x2, y, c):
+        d.line([self.at(x1), self.at(y), self.at(x2), self.at(y)], fill=rgb(c), width=self.len(1))
+
+    def circle(self, d, x, y, r, c):
+        r = self.len(r)
+        d.ellipse([self.at(x) - r, self.at(y) - r, self.at(x) + r, self.at(y) + r], fill=rgb(c))
 
 
-def bot(d, x, y, pal, mood, img, phase=True):
+def bot(d, x, y, pal, mood, img, phase=True, scr=None):
     """Mirror of source/Bot.mc. mood: normal, low, night, happy, rain, notify, run, morning."""
+    scr = scr or Screen.of(DESIGN)
     dim = mood in ("low", "night")
     WH, RD = 0xFFFFFF, 0xFF0000
-    r = lambda x0, y0, w, h, c: d.rectangle([x + x0, y + y0, x + x0 + w - 1, y + y0 + h - 1], fill=rgb(c))
+    r = lambda x0, y0, w, h, c: scr.rect(d, x + x0, y + y0, w, h, c)
     if mood == "rain":
         r(18, 6, 2, 12, pal[DM]); r(8, -2, 22, 4, pal[A]); r(0, 2, 38, 4, pal[A]); r(-2, 6, 42, 3, pal[A])
         for a, b in ((-3, 13), (41, 15), (-5, 22), (42, 26)):
@@ -78,7 +126,7 @@ def bot(d, x, y, pal, mood, img, phase=True):
         for a, b in ((12, -3), (24, -3), (10, 2), (26, 2)):
             r(a, b, 2, 2, pal[H])
         r(-18, -2, 12, 13, WH); r(-8, 11, 3, 3, WH); r(-13, 0, 2, 6, pal[A]); r(-13, 8, 2, 2, pal[A])
-    d.rectangle([x, y + 16, x + 37, y + 43], outline=rgb(pal[A]), width=2)
+    scr.frame(d, x, y + 16, 38, 28, 2, pal[A])
     r(5, 22, 28, 12, pal[DM] if mood == "night" else pal[P])
     if mood == "happy":
         for ex in (10, 23):
@@ -101,7 +149,7 @@ def bot(d, x, y, pal, mood, img, phase=True):
         r(11, 37, 16, 3, pal[A])
     r(6, 48, 26, 14, pal[BT])
     if mood == "low":
-        r(12, 52, 13, 6, 0); d.rectangle([x + 12, y + 52, x + 24, y + 57], outline=rgb(pal[A]))
+        r(12, 52, 13, 6, 0); scr.frame(d, x + 12, y + 52, 13, 6, 1, pal[A])
         r(25, 54, 2, 2, pal[A]); r(13, 53, 3, 4, RD)
     if mood == "happy":
         r(-2, 40, 3, 12, pal[P]); r(37, 40, 3, 12, pal[P]); r(1, 49, 5, 3, pal[P]); r(32, 49, 5, 3, pal[P])
@@ -123,13 +171,14 @@ def bot(d, x, y, pal, mood, img, phase=True):
     elif mood == "morning":
         r(40, 45, 8, 8, WH); r(48, 47, 2, 4, WH); r(42, 39, 1, 4, pal[DM]); r(45, 37, 1, 5, pal[DM])
     elif mood == "night":
-        small.draw(img, x + 27, y - 4, "z", pal[DM])
+        scr.small.draw(img, scr.at(x + 27), scr.at(y - 4), "z", pal[DM])
 
 
-def holiday_overlay(d, x, y, pal, holiday, mood):
+def holiday_overlay(d, x, y, pal, holiday, mood, scr=None):
     """Mirror of source/Holiday.mc draw(). holiday: halloween, christmas, newyear, valentine, easter, winter."""
+    scr = scr or Screen.of(DESIGN)
     OR, RD, GN, PK, WH = 0xFF5500, 0xFF0000, 0x00AA00, 0xFF55AA, 0xFFFFFF
-    r = lambda x0, y0, w, h, c: d.rectangle([x + x0, y + y0, x + x0 + w - 1, y + y0 + h - 1], fill=rgb(c))
+    r = lambda x0, y0, w, h, c: scr.rect(d, x + x0, y + y0, w, h, c)
     hat_ok = mood != "rain"
     left_free = mood not in ("notify", "happy")
 
@@ -161,58 +210,92 @@ def holiday_overlay(d, x, y, pal, holiday, mood):
 
 
 def face(pal, time="21:24", mood="night", wx=("+8°", "cloudy"), raw=False, holiday=None,
-         phrase="hi there", glitch=True, online=True, cursor=True):
-    img = Image.new("RGB", (240, 240), (0, 0, 0))
+         phrase="hi there", glitch=True, online=True, cursor=True, px=DESIGN):
+    scr = Screen.of(px)
+    small, big, at = scr.small, scr.big, scr.at
+    img = Image.new("RGB", (px, px), (0, 0, 0))
     d = ImageDraw.Draw(img)
+
+    def seg(x, y, s, color, just="l"):  # x in screen pixels, y on the grid, like seg() in N3onView.mc
+        return small.draw(img, x, at(y), s, color, just)
+
     hc = pal is PALS[3]
     if not hc:
         for y in range(6, 240, 8):
-            d.line([0, y, 240, y], fill=rgb(pal[SC]))
-    small.draw(img, 120, 18, "[ sys://n3on-0x1 ]", pal[A], "c")
-    d.line([42, 37, 198, 37], fill=rgb(pal[A]))
+            scr.hline(d, 0, 240, y, pal[SC])
+    seg(at(120), 18, "[ sys://n3on-0x1 ]", pal[A], "c")
+    scr.hline(d, 42, 198, 37, pal[A])
     # first line: bot phrase + cursor (Japanese uses the term_ja font)
-    px = small.draw(img, 26, 42, "> ", pal[P])
+    x = seg(at(26), 42, "> ", pal[P])
     if any(ord(c) >= 0x3000 for c in phrase):
-        px = ja.draw(img, px, 44, phrase, pal[P])
+        x = scr.ja.draw(img, x, at(44), phrase, pal[P])
     else:
-        px = small.draw(img, px, 42, phrase, pal[P])
+        x = seg(x, 42, phrase, pal[P])
     if cursor:
-        small.draw(img, px, 42, "_", pal[H])
+        seg(x, 42, "_", pal[H])
     if glitch and not hc:
-        big.draw(img, 21, 59, time, pal[A])
-        d.rectangle([8, 90, 25, 92], fill=rgb(pal[A]))
-        d.rectangle([140, 70, 153, 71], fill=rgb(pal[H]))
-    big.draw(img, 24, 57, time, pal[P])
-    small.draw(img, 12, 114, "> mon 26.10.26", pal[H])
-    x = small.draw(img, 14, 134, "> wx ", pal[P])
-    x = small.draw(img, x, 134, wx[0], pal[A])
-    x = small.draw(img, x, 134, " " + wx[1], pal[P])
-    cx, cy = x + 8, 136
-    d.rectangle([cx + 4, cy + 2, cx + 9, cy + 5], fill=(170, 170, 170))
-    d.rectangle([cx + 9, cy, cx + 14, cy + 5], fill=(170, 170, 170))
-    d.rectangle([cx, cy + 5, cx + 17, cy + 9], fill=(170, 170, 170))
-    x = small.draw(img, 20, 154, "> sun ", pal[P])
-    x = small.draw(img, x, 154, "▲06:41", pal[H])
-    small.draw(img, x, 154, " ▼16:22", pal[A])
-    x = small.draw(img, 30, 174, "> stp ", pal[P])
-    x = small.draw(img, x, 174, "8.4k", pal[A])
-    x = small.draw(img, x, 174, "  bat ", pal[P])
-    small.draw(img, x, 174, "78%", pal[H])
-    d.line([46, 196, 194, 196], fill=rgb(pal[A]))
+        big.draw(img, at(21), at(59), time, pal[A])
+        scr.rect(d, 8, 90, 18, 3, pal[A])
+        scr.rect(d, 140, 70, 14, 2, pal[H])
+    big.draw(img, at(24), at(57), time, pal[P])
+    seg(at(12), 114, "> mon 26.10.26", pal[H])
+    x = seg(at(14), 134, "> wx ", pal[P])
+    x = seg(x, 134, wx[0], pal[A])
+    x = seg(x, 134, " " + wx[1], pal[P])
+    cx, cy = scr.grid_x(x) + 8, 136
+    for a in ((4, 2, 6, 4), (9, 0, 6, 6), (0, 5, 18, 5)):
+        scr.rect(d, cx + a[0], cy + a[1], a[2], a[3], 0xAAAAAA)
+    x = seg(at(20), 154, "> sun ", pal[P])
+    x = seg(x, 154, "▲06:41", pal[H])
+    seg(x, 154, " ▼16:22", pal[A])
+    x = seg(at(30), 174, "> stp ", pal[P])
+    x = seg(x, 174, "8.4k", pal[A])
+    x = seg(x, 174, "  bat ", pal[P])
+    seg(x, 174, "78%", pal[H])
+    scr.hline(d, 46, 194, 196, pal[A])
     st = pal[OK] if online else pal[MU]
-    d.ellipse([74, 206, 82, 214], fill=rgb(st))
-    small.draw(img, 88, 201, "online" if online else "offline", st)
-    bot(d, 178, 46, pal, mood, img)
+    scr.circle(d, 78, 210, 4, st)
+    seg(at(88), 201, "online" if online else "offline", st)
+    bot(d, 178, 46, pal, mood, img, scr=scr)
     if holiday:
-        holiday_overlay(d, 178, 46, pal, holiday, mood)
+        holiday_overlay(d, 178, 46, pal, holiday, mood, scr=scr)
     if raw:
         return img
-    # round display mask + bezel
-    mask = Image.new("L", (240, 240), 0)
-    ImageDraw.Draw(mask).ellipse([0, 0, 239, 239], fill=255)
-    out = Image.new("RGB", (260, 260), (26, 26, 26))
+    return rounded(img, 2 if px == DESIGN else 1)
+
+
+def rounded(img, zoom=1):
+    """Round display mask + bezel."""
+    px = img.width
+    mask = Image.new("L", (px, px), 0)
+    ImageDraw.Draw(mask).ellipse([0, 0, px - 1, px - 1], fill=255)
+    out = Image.new("RGB", (px + 20, px + 20), (26, 26, 26))
     out.paste(img, (10, 10), mask)
-    return out.resize((520, 520), Image.NEAREST)
+    return out.resize((out.width * zoom, out.height * zoom), Image.NEAREST)
+
+
+def always_on(pal, minutes=21 * 60 + 24, date="> mon 26.10.26", px=454):
+    """Mirror of drawAlwaysOn() in N3onView.mc: raw screen image at `minutes` after midnight."""
+    scr = Screen.of(px)
+    img = Image.new("RGB", (px, px), (0, 0, 0))
+    minute = minutes % 60
+    step = scr.len(2)
+    dx, dy = (minute % 5 - 2) * step, (minute * 2 % 5 - 2) * step
+    scr.aod.draw(img, scr.at(120) + dx, scr.at(76) + dy, f"{minutes // 60:02d}:{minute:02d}", pal[P], "c")
+    scr.small.draw(img, scr.at(120) + dx, scr.at(140) + dy, date, pal[MU], "c")
+    d = ImageDraw.Draw(img)  # every other row is black, the rows swap each minute
+    for y in range(scr.at(70) // 2 * 2 + minute % 2, scr.at(170), 2):
+        d.line([0, y, px, y], fill=(0, 0, 0))
+    return img
+
+
+def sheet_of(cells, cols):
+    w, h = max(c.width for c in cells), max(c.height for c in cells)
+    rows = (len(cells) + cols - 1) // cols
+    grid = Image.new("RGB", (cols * (w + 10) + 10, rows * (h + 10) + 10), (12, 12, 12))
+    for k, c in enumerate(cells):
+        grid.paste(c, (10 + (k % cols) * (w + 10), 10 + (k // cols) * (h + 10)))
+    return grid
 
 
 if __name__ == "__main__":
@@ -276,6 +359,18 @@ if __name__ == "__main__":
             grid.paste(cimg, (10 + (k % 3) * (cw + 10), 10 + (k // 3) * (ch + 10)))
         grid.save(ph_out)
         print("phrases sheet:", ph_out)
+
+    if "--screens" in sys.argv:
+        out = sys.argv[sys.argv.index("--screens") + 1]
+        looks = [(PALS[0], "10:08", "notify", "3 new msg"), (PALS[1], "07:58", "morning", "good morning"),
+                 (PALS[2], "18:30", "happy", "goal smashed!"), (PALS[0], "13:15", "rain", "ハッピーハロウィン")]
+        sheet_of([face(p, t, m, phrase=ph, px=px) for px in AMOLED for p, t, m, ph in looks], len(looks)).save(out)
+        print("screens sheet:", out)
+
+    if "--aod" in sys.argv:
+        out = sys.argv[sys.argv.index("--aod") + 1]
+        sheet_of([rounded(always_on(p, px=px)) for px in AMOLED for p in PALS], len(PALS)).save(out)
+        print("always-on sheet:", out)
 
     if "--gif" in sys.argv:
         gif_out = sys.argv[sys.argv.index("--gif") + 1]
