@@ -18,7 +18,7 @@ Working kit for Garmin watch faces. Reference project: `templates/n3on-terminal/
 ## Phases
 1. **Design.** Agree on style, data fields, 12/24h handling and settings. Show an inline SVG mockup at the real resolution (240 for FR945, 260 for FR955/255/Fenix 7, 280 for Fenix 7X, 416/454 for AMOLED). Then render a pixel preview with `scripts/preview_n3on.py` (copy it and adapt it for a new face).
 2. **Project.** Copy the template's structure (see `references/project-structure.md`). Generate a new UUID for the manifest `id`. Make fonts with `scripts/gen_font.py` and the icon with `scripts/gen_icon.py`.
-3. **Build and test.** The user follows `docs/build-and-run-mac.md`: build in VS Code, run the simulator, then sideload the `.prg` to `GARMIN/APPS` with OpenMTP.
+3. **Build and test.** The user follows `docs/build-and-run-mac.md`: build in VS Code, run the simulator, then sideload the `.prg` to `GARMIN/APPS` with OpenMTP. Suggest the simulator on the first build, before any sideload: it shows low power, missing weather and settings in seconds.
 4. **Debug.** Fix compiler errors with diffs. A crash on the watch shows as `IQ!`: have the user create `GARMIN/APPS/LOGS/CIQ_LOG.YML`, reproduce the crash and paste the file. See `references/pitfalls.md`.
 5. **More devices.** Add product ids to the manifest and add `resources-<device>/` folders for fonts or layouts that differ. Layout code should use `_ox/_oy` offsets or scale from `dc.getWidth()`.
 6. **Release gate.** Run `/wf-release-check`. Every ❌ must be fixed and the manual checklist done.

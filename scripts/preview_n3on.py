@@ -1,9 +1,10 @@
 """Pixel-accurate PNG preview of the N3on Terminal face (themes, emotions, holidays, phrases).
 
-Usage: python3 scripts/preview_n3on.py <project_dir> <out.png> [--frames <dir>] [--moods <sheet.png>] [--holidays <sheet.png>] [--phrases <sheet.png>]
+Usage: python3 scripts/preview_n3on.py <project_dir> <out.png> [--frames <dir>] [--moods <sheet.png>] [--holidays <sheet.png>] [--phrases <sheet.png>] [--gif <demo.gif>]
 
 --frames also writes store screenshots: native 240x240 PNGs (like simulator
 screenshots) plus 2x upscaled round versions.
+--gif writes the README demo: phrases typed 3 characters per step like drawPhrase(), sped up.
 
 It re-implements the N3onView.mc layout in Python using the project's real
 BMFont files, so you can iterate on layout without the simulator.
@@ -160,7 +161,7 @@ def holiday_overlay(d, x, y, pal, holiday, mood):
 
 
 def face(pal, time="21:24", mood="night", wx=("+8°", "cloudy"), raw=False, holiday=None,
-         phrase="hi there", glitch=True, online=True):
+         phrase="hi there", glitch=True, online=True, cursor=True):
     img = Image.new("RGB", (240, 240), (0, 0, 0))
     d = ImageDraw.Draw(img)
     hc = pal is PALS[3]
@@ -175,7 +176,8 @@ def face(pal, time="21:24", mood="night", wx=("+8°", "cloudy"), raw=False, holi
         px = ja.draw(img, px, 44, phrase, pal[P])
     else:
         px = small.draw(img, px, 42, phrase, pal[P])
-    small.draw(img, px, 42, "_", pal[H])
+    if cursor:
+        small.draw(img, px, 42, "_", pal[H])
     if glitch and not hc:
         big.draw(img, 21, 59, time, pal[A])
         d.rectangle([8, 90, 25, 92], fill=rgb(pal[A]))
@@ -274,3 +276,19 @@ if __name__ == "__main__":
             grid.paste(cimg, (10 + (k % 3) * (cw + 10), 10 + (k // 3) * (ch + 10)))
         grid.save(ph_out)
         print("phrases sheet:", ph_out)
+
+    if "--gif" in sys.argv:
+        gif_out = sys.argv[sys.argv.index("--gif") + 1]
+        scenes = [(PALS[0], "07:58", "morning", "good morning"), (PALS[0], "13:15", "rain", "take umbrella"),
+                  (PALS[1], "16:42", "notify", "3 new msg"), (PALS[2], "18:30", "happy", "goal smashed!"),
+                  (PALS[0], "21:24", "night", "sleep tight")]
+        frames, times = [], []
+        for pal, t, mood, text in scenes:
+            for n in range(3, len(text) + 3, 3):  # typing
+                frames.append(face(pal, t, mood, phrase=text[:n]))
+                times.append(250)
+            for cur in (False, True, False, True):  # blinking cursor
+                frames.append(face(pal, t, mood, phrase=text, cursor=cur))
+                times.append(500)
+        frames[0].save(gif_out, save_all=True, append_images=frames[1:], duration=times, loop=0, optimize=True)
+        print("gif:", gif_out)

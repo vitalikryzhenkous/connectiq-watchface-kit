@@ -6,7 +6,9 @@
 
 Build Garmin Connect IQ watch faces with [Claude Code](https://claude.com/claude-code). It comes with a ready skill, slash commands, pixel-font tooling and a complete reference face that has been verified on a real Forerunner 945.
 
-![N3on Terminal](docs/n3on-preview.png)
+<p align="center"><img src="docs/n3on-demo.gif" width="300" alt="N3on Terminal: the pixel bot N3o reacts to morning, rain, a notification, the step goal and night"></p>
+
+<p align="center"><sub>Rendered by <code>scripts/preview_n3on.py</code>, no simulator needed. Typing is sped up.</sub></p>
 
 ## What you need
 - [Claude Code](https://claude.com/claude-code) for the skill and commands. It's optional: the parts also work on their own, see below.
@@ -48,6 +50,12 @@ mkdir -p ~/.claude/skills ~/.claude/commands
 ln -s "$PWD/.claude/skills/connectiq-watchface" ~/.claude/skills/connectiq-watchface
 ln -s "$PWD"/.claude/commands/wf-*.md ~/.claude/commands/
 ```
+
+## Why it's built this way
+- **The preview is a Python script, not the simulator.** The Garmin SDK needs a login and a desktop app, so an agent can't just install it. With `render_preview` in the MCP server, the agent gets scaffolding, lint and a picture of the face out of the box. The trade-off: the script mirrors the layout and doesn't run the Monkey C code, so it can drift from it.
+- **The simulator still has the last word.** What cost me the most time was not using it from the start. Now the kit puts it before the first copy to a watch: preview for layout, simulator for behavior, watch for the final check.
+- **Lint warns, the release gate blocks.** Starting an AMOLED face from this MIP template is fine. Publishing it without an always-on layout is not, so only `release_check.py` fails.
+- **Colors are checked by code.** MIP screens show 64 colors, and an off-palette color looks fine in an editor. `ciq_lint.py --mip` catches it before you build.
 
 ## MCP server (Claude Desktop, Cursor, any MCP client)
 ```bash

@@ -217,6 +217,12 @@ def test_device_info_unknown():
     assert "fr945" in str(e.value) and "venu2" in str(e.value)
 
 
+def test_instructions_point_to_simulator():
+    text = server.mcp.instructions
+    assert "simulator" in text and "docs/build-and-run-mac.md" in text
+    assert (REPO / "docs" / "build-and-run-mac.md").is_file()
+
+
 # ---- real stdio smoke test
 def test_stdio_smoke(work):
     from mcp import ClientSession, StdioServerParameters
