@@ -17,6 +17,7 @@
 | `.claude/commands/` | `/wf-new`, `/wf-preview`, `/wf-add-device`, `/wf-debug`, `/wf-location`, `/wf-store` |
 | `templates/n3on-terminal/` | Эталонный cyberpunk-циферблат (FR945, проверен на часах) |
 | `scripts/gen_font.py` | TTF → пиксельный BMFont (`.fnt` + `.png`) без сглаживания |
+| `scripts/gen_screen_fonts.py` | Шрифты и иконки N3on для AMOLED-экранов 360, 390, 416 и 454 px |
 | `scripts/gen_icon.py` | Иконка лаунчера: пиксельный бот |
 | `scripts/preview_n3on.py` | PNG-превью без симулятора |
 | [`docs/build-and-run-mac.ru.md`](docs/build-and-run-mac.ru.md) | Сборка, симулятор, sideload, публикация |

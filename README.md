@@ -54,7 +54,7 @@ ln -s "$PWD"/.claude/commands/wf-*.md ~/.claude/commands/
 ## Why it's built this way
 - **The preview is a Python script, not the simulator.** The Garmin SDK needs a login and a desktop app, so an agent can't just install it. With `render_preview` in the MCP server, the agent gets scaffolding, lint and a picture of the face out of the box. The trade-off: the script mirrors the layout and doesn't run the Monkey C code, so it can drift from it.
 - **The simulator still has the last word.** What cost me the most time was not using it from the start. Now the kit puts it before the first copy to a watch: preview for layout, simulator for behavior, watch for the final check.
-- **Lint warns, the release gate blocks.** Starting an AMOLED face from this MIP template is fine. Publishing it without an always-on layout is not, so only `release_check.py` fails.
+- **Lint warns, the release gate blocks.** Starting an AMOLED face without an always-on layout is fine. Publishing it is not, so only `release_check.py` fails.
 - **Colors are checked by code.** MIP screens show 64 colors, and an off-palette color looks fine in an editor. `ciq_lint.py --mip` catches it before you build.
 
 ## MCP server (Claude Desktop, Cursor, any MCP client)
@@ -76,6 +76,7 @@ See [bench/README.md](bench/README.md).
 |---|---|
 | `templates/n3on-terminal/` | Copy, change the UUID, build. Pure Monkey C. |
 | `scripts/gen_font.py` | Any TTF → crisp Connect IQ bitmap font (`.fnt` + `.png`) |
+| `scripts/gen_screen_fonts.py` | N3on's fonts and icons for 360, 390, 416 and 454px AMOLED screens |
 | `scripts/gen_icon.py` | Pixel launcher icon |
 | `scripts/preview_n3on.py` | Layout preview and store screenshots |
 | `scripts/set_location.py` | `--city "Poznań"`, `--lat/--lon` or `--reset` for the Lat/Lon defaults (offline, optional `pip install geonamescache`) |

@@ -12,7 +12,7 @@ Working kit for Garmin watch faces. Reference project: `templates/n3on-terminal/
 - The Garmin SDK can't be downloaded in a cloud container (it needs a Garmin login). Write the code, then the user builds it on their Mac in VS Code. Ask them to paste compiler output and reply with diffs.
 - Never use brand characters or logos (Claude, Garmin or others) in the design. Use original art only, like the N3on bot.
 - MIP displays (FR945/955/255, Fenix 6/7, Instinct) show 64 colors: every RGB channel must be one of 00, 55, AA, FF. Use only those values. There's no glow and no alpha.
-- AMOLED devices (FR265/965, Venu, Epix) need a separate low-power (always-on) layout. No more than ~10% of pixels may be lit, the content must shift every minute to avoid burn-in, and there are no scanlines or big filled areas.
+- AMOLED devices (FR165/265/570/965/970, Venu, Epix) need a separate low-power (always-on) layout. No more than ~10% of pixels may be lit, the content must shift every minute to avoid burn-in, and there are no scanlines or big filled areas. Shifting alone can leave pixels lit for hours; blacking out every other row and swapping the rows each minute can't (`drawAlwaysOn` in the template, checked over a whole day in `scripts/tests`).
 - Battery: draw seconds and animation only while awake (`onExitSleep` / `onEnterSleep`). Cache expensive math (sun times) per day and position. Write to `Application.Storage` only when a value changes.
 
 ## Phases
@@ -20,7 +20,7 @@ Working kit for Garmin watch faces. Reference project: `templates/n3on-terminal/
 2. **Project.** Copy the template's structure (see `references/project-structure.md`). Generate a new UUID for the manifest `id`. Make fonts with `scripts/gen_font.py` and the icon with `scripts/gen_icon.py`.
 3. **Build and test.** The user follows `docs/build-and-run-mac.md`: build in VS Code, run the simulator, then sideload the `.prg` to `GARMIN/APPS` with OpenMTP. Suggest the simulator on the first build, before any sideload: it shows low power, missing weather and settings in seconds.
 4. **Debug.** Fix compiler errors with diffs. A crash on the watch shows as `IQ!`: have the user create `GARMIN/APPS/LOGS/CIQ_LOG.YML`, reproduce the crash and paste the file. See `references/pitfalls.md`.
-5. **More devices.** Add product ids to the manifest and add `resources-<device>/` folders for fonts or layouts that differ. Layout code should use `_ox/_oy` offsets or scale from `dc.getWidth()`.
+5. **More devices.** Add product ids to the manifest and add `resources-<device>/` folders for fonts or layouts that differ. Layout code should scale from `dc.getWidth()`: the template does it with `source/Px.mc` and per-size fonts from `scripts/gen_screen_fonts.py`.
 6. **Release gate.** Run `/wf-release-check`. Every ❌ must be fixed and the manual checklist done.
 7. **Store.** Export the `.iq` and upload it at apps-developer.garmin.com. Ship a private beta first, under a separate app id: settings from the phone only work on store installs, not sideloads. See `references/store-listing.md`.
 

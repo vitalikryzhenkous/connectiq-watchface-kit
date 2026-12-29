@@ -271,27 +271,26 @@ class N3onView extends WatchUi.WatchFace {
         return (settings has :requiresBurnInProtection) && settings.requiresBurnInProtection;
     }
 
-    // Garmin turns the screen off if always-on is too bright or keeps pixels lit for long:
-    // outlined time and the date only, at half brightness, moved every minute.
+    // Garmin turns the screen off if always-on is too bright or keeps a pixel lit for over 3 minutes.
+    // So: outlined time and the date only, moved every minute, with every other row black. The rows
+    // swap each minute, so no pixel can stay lit for two minutes in a row whatever the text is.
     private function drawAlwaysOn(dc, clock, settings) {
+        var tr = Graphics.COLOR_TRANSPARENT;
         var step = Px.len(2);
         var dx = (clock.min % 5 - 2) * step;
         var dy = (clock.min * 2 % 5 - 2) * step;
-        var center = Graphics.TEXT_JUSTIFY_CENTER;
-        dc.setColor(half(_pal[Theme.PRIMARY]), Graphics.COLOR_TRANSPARENT);
+        dc.setColor(_pal[Theme.PRIMARY], tr);
         dc.drawText(Px.x(120) + dx, Px.y(76) + dy, _fAod,
-            hm(clock.hour * 60 + clock.min, settings.is24Hour), center);
-        dc.setColor(half(_pal[Theme.MUTED]), Graphics.COLOR_TRANSPARENT);
+            hm(clock.hour * 60 + clock.min, settings.is24Hour), Graphics.TEXT_JUSTIFY_CENTER);
+        dc.setColor(_pal[Theme.MUTED], tr);
         dc.drawText(Px.x(120) + dx, Px.y(140) + dy, _fSmall,
-            dateText(Gregorian.info(Time.now(), Time.FORMAT_SHORT)), center);
-    }
+            dateText(Gregorian.info(Time.now(), Time.FORMAT_SHORT)), Graphics.TEXT_JUSTIFY_CENTER);
 
-    // the same color at half brightness
-    private function half(color) {
-        var r = (color >> 16) & 0xFF;
-        var g = (color >> 8) & 0xFF;
-        var b = color & 0xFF;
-        return ((r / 2) << 16) | ((g / 2) << 8) | (b / 2);
+        dc.setColor(Graphics.COLOR_BLACK, tr);
+        var end = Px.y(170);
+        for (var y = Px.y(70) / 2 * 2 + clock.min % 2; y < end; y += 2) {
+            dc.fillRectangle(0, y, dc.getWidth(), 1);
+        }
     }
 
     // ---- bot phrase ----

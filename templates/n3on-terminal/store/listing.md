@@ -6,14 +6,14 @@
 | App type | Watch face |
 | Title | N3on Terminal |
 | Price | Free |
-| Supported devices | Forerunner 945, Forerunner 945 LTE, Forerunner 745 |
+| Supported devices | Forerunner 945, Forerunner 945 LTE, Forerunner 745. From 1.1.0, only the models that passed the simulator check: Forerunner 165, 165 Music, 265, 265S, 570 42mm, 570 47mm, 965, 970 |
 | Permissions | None |
 | Cover image (500x500) | `cover-500.png` (or the bot `icon-500.png`) |
 | Hero image (1440x720) | `hero-1440x720.png` |
 | Category | Geek (or Retro) |
 | Collects user data / ANT+ / regional limits | No / No / No |
 | Monetization | No (the app doesn't ask for tips) |
-| App migration to new devices | No (layout is tuned for 240px MIP) |
+| App migration to new devices | No (each screen size has its own fonts) |
 | Screenshots | `screenshots/*-240.png` (native) or `*-round.png` |
 | Store page | https://apps.garmin.com/en-US/apps/bf1ea0aa-ea66-4dc3-b44e-e311fd759965 |
 | Source / support URL | https://github.com/vitalikryzhenkous/connectiq-watchface-kit |
@@ -128,6 +128,12 @@ Open source: хочете зробити власний циферблат? Ув
 Незалежний проєкт, не пов'язаний з Garmin.
 
 ---
+
+## What's new (1.1.0)
+EN: AMOLED Forerunner models: sharp fonts for each screen size and a dim always-on screen with the time and date.
+PL: Modele Forerunner z ekranem AMOLED: ostre czcionki dla każdego rozmiaru ekranu i przyciemniony ekran always-on z godziną i datą.
+DE: Forerunner-Modelle mit AMOLED: scharfe Schriften für jede Displaygröße und ein gedimmter Always-on-Bildschirm mit Uhrzeit und Datum.
+UK: Моделі Forerunner з AMOLED: чіткі шрифти для кожного розміру екрана та приглушений always-on екран із часом і датою.
 
 ## What's new (1.0.1)
 EN: More weather conditions show the right icon (chance of snow or rain, storms, sand). Setting names in Polish and German. My phrase accepts Russian and German letters; characters the watch can't draw are replaced. Weather is read once a minute instead of every second.

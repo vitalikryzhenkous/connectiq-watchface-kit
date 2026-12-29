@@ -32,7 +32,7 @@ class KitError(ToolError, ValueError):
 REPO_ROOT = Path(__file__).resolve().parent.parent
 SCRIPTS_DIR = REPO_ROOT / "scripts"
 TEMPLATE_DIR = REPO_ROOT / "templates" / "n3on-terminal"
-TEMPLATE_PX = 240  # N3onView draws a 240x240 layout
+TEMPLATE_PX = 240  # N3onView draws a 240x240 layout, scaled on screens with their own fonts
 DEVICES_FILE = Path(__file__).resolve().parent / "devices.json"
 
 if str(SCRIPTS_DIR) not in sys.path:
@@ -176,8 +176,9 @@ def scaffold_face(slug: str, app_name: str, products: list[str], out_dir: str = 
         if not result["ok"]:
             raise KitError(f"scaffolded project failed lint: {result['issues']}")
         warnings += [i["msg"] for i in result["issues"] if i["level"] == "warning"]
+        scaled = {TEMPLATE_PX} | {int(d.name.split("x")[-1]) for d in target.glob("resources-round-*x*")}
         bigger = [f"{p} ({known[p]['screen_px']}px)" for p in clean
-                  if p in known and known[p]["screen_px"] != TEMPLATE_PX]
+                  if p in known and known[p]["screen_px"] not in scaled]
         if bigger:
             warnings.append(f"the template layout is {TEMPLATE_PX}px and is only centered, not scaled, on: "
                             + ", ".join(bigger))

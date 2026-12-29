@@ -10,6 +10,12 @@
     "fenix7x": {"name": "fenix 7X", "id": "fenix7x", "screen_px": 280, "display": "MIP", "notes": "MIP: keep colors to 00/55/AA/FF channels."},
     "venu2": {"name": "Venu 2", "id": "venu2", "screen_px": 416, "display": "AMOLED", "notes": "AMOLED: prefer a black background and few lit pixels; sleep-mode burn-in rules apply."},
     "fr945lte": {"name": "Forerunner 945 LTE", "id": "fr945lte", "screen_px": 240, "display": "MIP", "notes": "Same 240px MIP layout as fr945. Verify id and watch-face memory limit in SDK Manager."},
-    "fr745": {"name": "Forerunner 745", "id": "fr745", "screen_px": 240, "display": "MIP", "notes": "Same 240px MIP layout as fr945. Verify id and watch-face memory limit in SDK Manager."}
+    "fr745": {"name": "Forerunner 745", "id": "fr745", "screen_px": 240, "display": "MIP", "notes": "Same 240px MIP layout as fr945. Verify id and watch-face memory limit in SDK Manager."},
+    "fr165": {"name": "Forerunner 165", "id": "fr165", "screen_px": 390, "display": "AMOLED", "notes": "AMOLED: prefer a black background and few lit pixels; sleep-mode burn-in rules apply."},
+    "fr165m": {"name": "Forerunner 165 Music", "id": "fr165m", "screen_px": 390, "display": "AMOLED", "notes": "AMOLED: prefer a black background and few lit pixels; sleep-mode burn-in rules apply."},
+    "fr265s": {"name": "Forerunner 265S", "id": "fr265s", "screen_px": 360, "display": "AMOLED", "notes": "AMOLED: prefer a black background and few lit pixels; sleep-mode burn-in rules apply."},
+    "fr57042mm": {"name": "Forerunner 570 42mm", "id": "fr57042mm", "screen_px": 390, "display": "AMOLED", "notes": "AMOLED: prefer a black background and few lit pixels; sleep-mode burn-in rules apply."},
+    "fr57047mm": {"name": "Forerunner 570 47mm", "id": "fr57047mm", "screen_px": 454, "display": "AMOLED", "notes": "AMOLED: prefer a black background and few lit pixels; sleep-mode burn-in rules apply."},
+    "fr970": {"name": "Forerunner 970", "id": "fr970", "screen_px": 454, "display": "AMOLED", "notes": "AMOLED: prefer a black background and few lit pixels; sleep-mode burn-in rules apply."}
   }
 }

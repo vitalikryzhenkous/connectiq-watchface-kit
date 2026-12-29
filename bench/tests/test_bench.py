@@ -18,7 +18,8 @@ TASK_BY_ID = {run.load_task(p)["id"]: p for p in TASKS}
 
 # tasks the n3on-terminal template must solve completely (reference solution)
 REFERENCE_PERFECT = ["t01_digital_time", "t02_time_date_12_24", "t03_steps_battery",
-                     "t04_weather_null_safe", "t05_sun_offline", "t06_theme_setting", "t07_mip_palette"]
+                     "t04_weather_null_safe", "t05_sun_offline", "t06_theme_setting", "t07_mip_palette",
+                     "t10_amoled_low_power"]
 
 
 def score(task_id, project=TEMPLATE, **kw):
@@ -122,10 +123,6 @@ def test_template_fails_what_it_should():
     failed = {c["check"] for c in r["checks"] if c["status"] == "fail"}
     assert failed == {"devices_in_manifest"}
     assert r["passed"] == r["total"] - 1 and r["score"] < 1.0
-    r = score("t10_amoled_low_power")
-    failed = {c["check"] for c in r["checks"] if c["status"] == "fail"}
-    assert "devices_in_manifest" in failed
-    assert r["score"] < 1.0
 
 
 # ---- scoring edge cases ----------------------------------------------------------
