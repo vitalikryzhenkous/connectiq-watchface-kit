@@ -72,12 +72,12 @@ module Phrases {
     const FOLD_TO = "aaaaaaaaAAAAAAAAcCcdCDeeeeeeEEEEEEiiiiIIIInnNNoooooOOOOOrRssSSttTTuuuuuUUUUUyyYzZ''\"\"--";
 
     // kana in term_ja
-    function isKana(code) {
+    function isKana(code as Number) as Boolean {
         return (code >= 0x3041 && code <= 0x3096) || (code >= 0x30A1 && code <= 0x30FA) || code == 0x30FC;
     }
 
-    function hasKana(text) {
-        var chars = text.toCharArray();
+    function hasKana(text as String) as Boolean {
+        var chars = text.toCharArray() as Array<Char>;
         for (var i = 0; i < chars.size(); i++) {
             if (isKana(chars[i].toNumber())) {
                 return true;
@@ -87,9 +87,9 @@ module Phrases {
     }
 
     // replaces what the font can't draw: similar letter if there is one, otherwise "?"
-    function printable(text) {
+    function printable(text as String) as String {
         var kana = hasKana(text); // then the whole phrase uses term_ja
-        var chars = text.toCharArray();
+        var chars = text.toCharArray() as Array<Char>;
         for (var i = 0; i < chars.size(); i++) {
             var code = chars[i].toNumber();
             if ((code >= 32 && code < 127) || (kana && isKana(code))) {

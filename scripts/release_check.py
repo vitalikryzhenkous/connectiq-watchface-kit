@@ -140,8 +140,8 @@ def check_languages(face, results):
         ids = {e.get("id") for e in root.iter("string")}
         if ids - base:
             fails.append(f"{lang}: ids not in resources/: {sorted(ids - base)}")
-        if base - ids - {"AppName"}:
-            warns.append(f"{lang}: not translated: {sorted(base - ids - {'AppName'})}")
+        if base - ids:
+            warns.append(f"{lang}: not translated: {sorted(base - ids)}")
         if lang not in listed:
             warns.append(f"{lang}: not listed in manifest <iq:languages>")
     if fails:

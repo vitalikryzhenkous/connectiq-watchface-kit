@@ -1,4 +1,5 @@
 <strings>
+    <string id="AppName">N3on Terminal</string>
     <string id="ThemeTitle">Motyw kolorów</string>
     <string id="ThemeNeon">Neon (cyjan / magenta)</string>
     <string id="ThemeAmber">Bursztynowy CRT</string>

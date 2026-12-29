@@ -130,10 +130,10 @@ Open source: хочете зробити власний циферблат? Ув
 ---
 
 ## What's new (1.0.1)
-EN: More weather conditions show the right icon (chance of snow or rain, storms, sand). Setting names in Polish, German and Ukrainian. My phrase accepts Russian and German letters; characters the watch can't draw are replaced. Weather is read once a minute instead of every second.
-PL: Więcej warunków pogodowych z właściwą ikoną (możliwy śnieg lub deszcz, burze, piasek). Nazwy ustawień po polsku, niemiecku i ukraińsku. Własne zdanie obsługuje litery rosyjskie i niemieckie; znaki, których zegarek nie umie narysować, są zastępowane. Pogoda odczytywana raz na minutę zamiast co sekundę.
-DE: Mehr Wetterlagen mit passendem Symbol (Schnee oder Regen möglich, Stürme, Sand). Namen der Einstellungen auf Polnisch, Deutsch und Ukrainisch. „Mein Satz“ kann russische und deutsche Buchstaben; nicht darstellbare Zeichen werden ersetzt. Das Wetter wird einmal pro Minute statt jede Sekunde gelesen.
-UK: Більше погодних умов із правильною іконкою (можливий сніг або дощ, шторми, пісок). Назви налаштувань польською, німецькою та українською. Власна фраза підтримує російські та німецькі літери; символи, які годинник не може намалювати, замінюються. Погода зчитується раз на хвилину, а не щосекунди.
+EN: More weather conditions show the right icon (chance of snow or rain, storms, sand). Setting names in Polish and German. My phrase accepts Russian and German letters; characters the watch can't draw are replaced. Weather is read once a minute instead of every second.
+PL: Więcej warunków pogodowych z właściwą ikoną (możliwy śnieg lub deszcz, burze, piasek). Nazwy ustawień po polsku i niemiecku. Własne zdanie obsługuje litery rosyjskie i niemieckie; znaki, których zegarek nie umie narysować, są zastępowane. Pogoda odczytywana raz na minutę zamiast co sekundę.
+DE: Mehr Wetterlagen mit passendem Symbol (Schnee oder Regen möglich, Stürme, Sand). Namen der Einstellungen auf Polnisch und Deutsch. „Mein Satz“ kann russische und deutsche Buchstaben; nicht darstellbare Zeichen werden ersetzt. Das Wetter wird einmal pro Minute statt jede Sekunde gelesen.
+UK: Більше погодних умов із правильною іконкою (можливий сніг або дощ, шторми, пісок). Назви налаштувань польською та німецькою. Власна фраза підтримує російські та німецькі літери; символи, які годинник не може намалювати, замінюються. Погода зчитується раз на хвилину, а не щосекунди.
 
 ## What's new (1.0.0)
 EN: First release. PL: Pierwsze wydanie. DE: Erste Version. UK: Перший реліз.

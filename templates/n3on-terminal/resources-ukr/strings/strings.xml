@@ -1,4 +1,5 @@
 <strings>
+    <string id="AppName">N3on Terminal</string>
     <string id="ThemeTitle">Кольорова тема</string>
     <string id="ThemeNeon">Неон (блакитний / пурпуровий)</string>
     <string id="ThemeAmber">Бурштиновий CRT</string>
