@@ -63,58 +63,58 @@ module Holiday {
         if (holiday == HALLOWEEN) {
             // pumpkin at the bot's feet (right, clear of the time digits), bat on the left
             dc.setColor(ORANGE, tr);
-            dc.fillRectangle(x + 37, y + 58, 13, 9);
-            dc.fillRectangle(x + 39, y + 56, 9, 2);
+            Px.rect(dc, x + 37, y + 58, 13, 9);
+            Px.rect(dc, x + 39, y + 56, 9, 2);
             dc.setColor(GREEN, tr);
-            dc.fillRectangle(x + 43, y + 53, 2, 3);
+            Px.rect(dc, x + 43, y + 53, 2, 3);
             dc.setColor(Graphics.COLOR_BLACK, tr);
-            dc.fillRectangle(x + 40, y + 60, 2, 2);
-            dc.fillRectangle(x + 45, y + 60, 2, 2);
-            dc.fillRectangle(x + 41, y + 64, 6, 1);
+            Px.rect(dc, x + 40, y + 60, 2, 2);
+            Px.rect(dc, x + 45, y + 60, 2, 2);
+            Px.rect(dc, x + 41, y + 64, 6, 1);
             if (leftFree) {
                 dc.setColor(pal[Theme.DIM], tr);
-                dc.fillRectangle(x - 16, y + 6, 10, 2);
-                dc.fillRectangle(x - 13, y + 4, 4, 6);
-                dc.fillRectangle(x - 18, y + 4, 2, 2);
-                dc.fillRectangle(x - 6, y + 4, 2, 2);
+                Px.rect(dc, x - 16, y + 6, 10, 2);
+                Px.rect(dc, x - 13, y + 4, 4, 6);
+                Px.rect(dc, x - 18, y + 4, 2, 2);
+                Px.rect(dc, x - 6, y + 4, 2, 2);
             }
         } else if (holiday == CHRISTMAS && hatOk) {
             // red hat with white trim and pom (covers the antenna)
             dc.setColor(RED, tr);
-            dc.fillRectangle(x + 4, y + 9, 30, 5);
-            dc.fillRectangle(x + 8, y + 5, 22, 4);
-            dc.fillRectangle(x + 12, y + 1, 16, 4);
-            dc.fillRectangle(x + 18, y - 2, 14, 3);
+            Px.rect(dc, x + 4, y + 9, 30, 5);
+            Px.rect(dc, x + 8, y + 5, 22, 4);
+            Px.rect(dc, x + 12, y + 1, 16, 4);
+            Px.rect(dc, x + 18, y - 2, 14, 3);
             dc.setColor(Graphics.COLOR_WHITE, tr);
-            dc.fillRectangle(x + 1, y + 13, 36, 3);
-            dc.fillRectangle(x + 31, y - 5, 5, 5);
+            Px.rect(dc, x + 1, y + 13, 36, 3);
+            Px.rect(dc, x + 31, y - 5, 5, 5);
         } else if (holiday == NEWYEAR) {
             if (hatOk) {
                 dc.setColor(pal[Theme.ACCENT], tr);
-                dc.fillRectangle(x + 12, y + 9, 14, 5);
-                dc.fillRectangle(x + 16, y + 1, 6, 4);
+                Px.rect(dc, x + 12, y + 9, 14, 5);
+                Px.rect(dc, x + 16, y + 1, 6, 4);
                 dc.setColor(pal[Theme.HILITE], tr);
-                dc.fillRectangle(x + 14, y + 5, 10, 4);
-                dc.fillRectangle(x + 18, y - 2, 2, 3);
+                Px.rect(dc, x + 14, y + 5, 10, 4);
+                Px.rect(dc, x + 18, y - 2, 2, 3);
                 // cover the antenna stem between hat and head
                 dc.setColor(pal[Theme.ACCENT], tr);
-                dc.fillRectangle(x + 12, y + 14, 14, 2);
+                Px.rect(dc, x + 12, y + 14, 14, 2);
             }
             // confetti
             dc.setColor(pal[Theme.PRIMARY], tr);
-            dc.fillRectangle(x - 6, y + 4, 2, 2);
-            dc.fillRectangle(x + 44, y + 20, 2, 2);
+            Px.rect(dc, x - 6, y + 4, 2, 2);
+            Px.rect(dc, x + 44, y + 20, 2, 2);
             dc.setColor(pal[Theme.HILITE], tr);
-            dc.fillRectangle(x - 10, y + 14, 2, 2);
-            dc.fillRectangle(x + 40, y + 6, 2, 2);
+            Px.rect(dc, x - 10, y + 14, 2, 2);
+            Px.rect(dc, x + 40, y + 6, 2, 2);
             dc.setColor(pal[Theme.ACCENT], tr);
-            dc.fillRectangle(x + 2, y - 2, 2, 2);
-            dc.fillRectangle(x + 42, y + 34, 2, 2);
+            Px.rect(dc, x + 2, y - 2, 2, 2);
+            Px.rect(dc, x + 42, y + 34, 2, 2);
         } else if (holiday == VALENTINE) {
             if (mood == Bot.NORMAL) {
                 // heart eyes
                 dc.setColor(pal[Theme.PRIMARY], tr);
-                dc.fillRectangle(x + 8, y + 24, 22, 8);
+                Px.rect(dc, x + 8, y + 24, 22, 8);
                 heart(dc, x + 10, y + 25, RED);
                 heart(dc, x + 23, y + 25, RED);
             }
@@ -125,31 +125,31 @@ module Holiday {
         } else if (holiday == EASTER && mood != Bot.MORNING) {
             // painted egg in the right hand
             dc.setColor(Graphics.COLOR_WHITE, tr);
-            dc.fillRectangle(x + 41, y + 43, 6, 9);
-            dc.fillRectangle(x + 42, y + 42, 4, 1);
-            dc.fillRectangle(x + 42, y + 52, 4, 1);
+            Px.rect(dc, x + 41, y + 43, 6, 9);
+            Px.rect(dc, x + 42, y + 42, 4, 1);
+            Px.rect(dc, x + 42, y + 52, 4, 1);
             dc.setColor(pal[Theme.ACCENT], tr);
-            dc.fillRectangle(x + 41, y + 45, 6, 1);
+            Px.rect(dc, x + 41, y + 45, 6, 1);
             dc.setColor(pal[Theme.PRIMARY], tr);
-            dc.fillRectangle(x + 41, y + 48, 6, 1);
+            Px.rect(dc, x + 41, y + 48, 6, 1);
         } else if (holiday == WINTER) {
             // scarf between head and body
             dc.setColor(RED, tr);
-            dc.fillRectangle(x + 4, y + 44, 30, 4);
-            dc.fillRectangle(x + 24, y + 48, 5, 9);
+            Px.rect(dc, x + 4, y + 44, 30, 4);
+            Px.rect(dc, x + 24, y + 48, 5, 9);
             dc.setColor(Graphics.COLOR_WHITE, tr);
-            dc.fillRectangle(x + 4, y + 45, 30, 1);
-            dc.fillRectangle(x + 24, y + 53, 5, 1);
+            Px.rect(dc, x + 4, y + 45, 30, 1);
+            Px.rect(dc, x + 24, y + 53, 5, 1);
         }
     }
 
     // 5x5 pixel heart with top-left at (x, y)
     function heart(dc, x, y, color) {
         dc.setColor(color, Graphics.COLOR_TRANSPARENT);
-        dc.fillRectangle(x, y + 1, 5, 2);
-        dc.fillRectangle(x + 1, y, 1, 1);
-        dc.fillRectangle(x + 3, y, 1, 1);
-        dc.fillRectangle(x + 1, y + 3, 3, 1);
-        dc.fillRectangle(x + 2, y + 4, 1, 1);
+        Px.rect(dc, x, y + 1, 5, 2);
+        Px.rect(dc, x + 1, y, 1, 1);
+        Px.rect(dc, x + 3, y, 1, 1);
+        Px.rect(dc, x + 1, y + 3, 3, 1);
+        Px.rect(dc, x + 2, y + 4, 1, 1);
     }
 }

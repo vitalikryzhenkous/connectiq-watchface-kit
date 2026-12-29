@@ -15,12 +15,20 @@ Then reference it in resources/fonts/fonts.xml:
 import argparse
 import os
 
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageFont
 
 DEFAULT_CHARS = "".join(chr(c) for c in range(32, 127)) + "°▲▼"
 
 
-def make_font(name, ttf, size, chars, out_dir, atlas_w=256):
+def outlined(img, width):
+    """Keep only a `width` px contour inside the glyph (for AMOLED always-on digits)."""
+    big = Image.new("L", (img.width + 2 * width, img.height + 2 * width), 0)
+    big.paste(img, (width, width))
+    inner = big.filter(ImageFilter.MinFilter(2 * width + 1))
+    return ImageChops.subtract(big, inner).crop((width, width, width + img.width, width + img.height))
+
+
+def make_font(name, ttf, size, chars, out_dir, atlas_w=256, outline=0):
     font = ImageFont.truetype(ttf, size)
     ascent, descent = font.getmetrics()
     glyphs = []
@@ -33,6 +41,8 @@ def make_font(name, ttf, size, chars, out_dir, atlas_w=256):
             d = ImageDraw.Draw(img)
             d.fontmode = "1"
             d.text((-l, -t), ch, font=font, fill=255)
+            if outline:
+                img = outlined(img, outline)
         glyphs.append((ch, l, t, w, h, round(font.getlength(ch)), img))
 
     pad = 1
@@ -84,5 +94,6 @@ if __name__ == "__main__":
     ap.add_argument("--name", required=True, help="output base name, e.g. term_small")
     ap.add_argument("--out", required=True, help="output dir, usually <project>/resources/fonts")
     ap.add_argument("--chars", default=DEFAULT_CHARS, help="characters to include (default: ASCII + ° ▲ ▼)")
+    ap.add_argument("--outline", type=int, default=0, help="keep only an N px contour of each glyph (always-on digits)")
     a = ap.parse_args()
-    make_font(a.name, a.ttf, a.size, a.chars, a.out)
+    make_font(a.name, a.ttf, a.size, a.chars, a.out, outline=a.outline)
