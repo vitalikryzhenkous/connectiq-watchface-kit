@@ -6,6 +6,7 @@
 Automated checks (FAIL blocks the release, WARN needs a look):
   lint        ciq_lint (manifest, resources, MIP palette) with no errors
   location    Lat/Lon defaults reset to 0/0 (no personal location shipped)
+  amoled      AMOLED devices listed -> the source handles burn-in protection
   settings    every setting -> existing property; every @Strings.X -> defined string
   naming      app name set, no "Garmin" in it
   products    manifest products known in mcp/devices.json
@@ -139,11 +140,15 @@ def main():
     lr = lint(face, mip=True)
     errs = [i["msg"] for i in lr["issues"] if i["level"] == "error"]
     loc = [i["msg"] for i in lr["issues"] if i["check"] == "location"]
-    other_w = [i["msg"] for i in lr["issues"] if i["level"] == "warning" and i["check"] != "location"]
+    other_w = [i["msg"] for i in lr["issues"] if i["level"] == "warning" and i["check"] not in ("location", "amoled")]
     add(results, "lint", "FAIL" if errs else "PASS", "; ".join(errs) or "manifest, resources, palette OK")
     if other_w:
         add(results, "lint", "WARN", "; ".join(other_w))
     add(results, "location", "FAIL" if loc else "PASS", loc[0] if loc else "Lat/Lon defaults are 0/0 (automatic)")
+
+    amoled = [i["msg"] for i in lr["issues"] if i["check"] == "amoled"]
+    add(results, "amoled", "FAIL" if amoled else "PASS",
+        amoled[0] if amoled else "no known AMOLED device without burn-in handling")
 
     check_settings(face, results)
 

@@ -9,6 +9,9 @@ Checks:
   resources - fonts/drawables referenced in XML exist on disk
   location  - warns if a non-zero Lat/Lon default is baked into properties.xml
               (personal location; reset with scripts/set_location.py --reset before publishing)
+  amoled    - warns if the manifest lists an AMOLED device (per mcp/devices.json) but the source
+              never reads requiresBurnInProtection. A heuristic: it proves the always-on case was
+              considered, not that the layout is right. Check that in the simulator.
 Exit code 1 if any error.
 """
 import json
@@ -19,6 +22,7 @@ import xml.etree.ElementTree as ET
 
 MIP_LEVELS = {0x00, 0x55, 0xAA, 0xFF}
 NS = {"iq": "http://www.garmin.com/xml/connectiq"}
+DEVICES_FILE = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "mcp", "devices.json")
 HEX_RE = re.compile(r"\b0x([0-9A-Fa-f]{6})\b")
 
 
@@ -124,10 +128,38 @@ def check_location(project):
     return []
 
 
+def amoled_products(products):
+    """Listed products known to be AMOLED. Unknown ids are skipped (release_check reports those)."""
+    try:
+        with open(DEVICES_FILE, encoding="utf-8") as f:
+            devices = json.load(f)["devices"]
+    except (OSError, ValueError, KeyError):
+        return []  # script copied out of the kit: no device data
+    return [p for p in products if devices.get(p, {}).get("display") == "AMOLED"]
+
+
+def check_amoled(project, products):
+    amoled = amoled_products(products)
+    if not amoled:
+        return []
+    for dirpath, _, files in os.walk(os.path.join(project, "source")):
+        for fn in files:
+            if not fn.endswith(".mc"):
+                continue
+            with open(os.path.join(dirpath, fn), encoding="utf-8") as f:
+                code = re.sub(r"/\*.*?\*/|//[^\n]*", "", f.read(), flags=re.S)
+            if re.search(r"\brequiresBurnInProtection\b", code):
+                return []
+    return [{"level": "warning", "check": "amoled",
+             "msg": f"{', '.join(amoled)}: AMOLED, but the source never reads requiresBurnInProtection. "
+                    "Add a separate always-on layout (few lit pixels, shifted every minute) before release"}]
+
+
 def lint(project, mip=False):
     issues, manifest = check_manifest(project)
     issues += check_resources(project)
     issues += check_location(project)
+    issues += check_amoled(project, (manifest or {}).get("products", []))
     if mip:
         issues += check_palette(project)
     return {"project": project, "manifest": manifest, "issues": issues,

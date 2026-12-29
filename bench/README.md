@@ -97,7 +97,7 @@ Results of `python3 bench/run.py --all --project templates/n3on-terminal` (stati
 | t06_theme_setting | 11/11 | 1.00 | |
 | t07_mip_palette | 12/12 | 1.00 | |
 | t08_sleep_animation | 11/11 | 1.00 | |
-| t09_multi_device | 10/11 | 0.91 | `devices_in_manifest` (only fr945 listed) |
+| t09_multi_device | 10/11 | 0.91 | `devices_in_manifest` (no `fenix7` listed) |
 | t10_amoled_low_power | 11/13 | 0.85 | `devices_in_manifest`, burn-in API |
 
 Mean 0.976, 8 of 10 perfect. The template is a complete solution for t01-t08 as far as the static checks go; it was

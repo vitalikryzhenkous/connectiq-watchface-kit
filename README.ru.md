@@ -19,11 +19,11 @@
 | `scripts/gen_font.py` | TTF → пиксельный BMFont (`.fnt` + `.png`) без сглаживания |
 | `scripts/gen_icon.py` | Иконка лаунчера: пиксельный бот |
 | `scripts/preview_n3on.py` | PNG-превью без симулятора |
-| `docs/build-and-run-mac.md` | Сборка, симулятор, sideload, публикация |
+| [`docs/build-and-run-mac.ru.md`](docs/build-and-run-mac.ru.md) | Сборка, симулятор, sideload, публикация |
 
 ## Что нужно
 - Claude Code (необязательно: части работают и без него), Python 3.9+ и `pip install pillow`
-- Для сборки: VS Code, расширение Monkey C, Connect IQ SDK Manager. Подробнее в `docs/build-and-run-mac.md`.
+- Для сборки: VS Code, расширение Monkey C, Connect IQ SDK Manager. Подробнее в [`docs/build-and-run-mac.ru.md`](docs/build-and-run-mac.ru.md).
 - Новое: MCP-сервер (`mcp/`), бенчмарк ConnectIQ-Bench (`bench/`) и opt-in датасет (`datasets/`). Подробности в английском README.
 
 ## Использование
