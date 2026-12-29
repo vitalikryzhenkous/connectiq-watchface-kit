@@ -3,7 +3,7 @@
 `templates/n3on-terminal` (the kit's N3on Terminal face, verified on a real Forerunner 945) is the reference
 solution for ConnectIQ-Bench. It scores 100% on the static checks of tasks t01 to t08 (t01-t07 are real fits for
 the template's feature set; t08 passes because the face already tracks `onEnterSleep`/`onExitSleep`), and
-fails t09/t10 on purpose-built checks (fr945 only, no AMOLED mode).
+fails t09/t10 on purpose-built checks (no fenix7 or fr965 in the manifest, no AMOLED mode).
 
 Reproduce:
 ```bash

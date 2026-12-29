@@ -72,7 +72,7 @@ See [bench/README.md](bench/README.md).
 | `scripts/preview_n3on.py` | Layout preview and store screenshots |
 | `scripts/set_location.py` | `--city "Poznań"`, `--lat/--lon` or `--reset` for the Lat/Lon defaults (offline, optional `pip install geonamescache`) |
 | `scripts/release_check.py` | Release gate: lint, location reset, settings/strings, naming, store assets, secrets, git |
-| `scripts/ciq_lint.py` | Manifest, resources and MIP 64-color palette checks (no SDK needed) |
+| `scripts/ciq_lint.py` | Manifest, resources, AMOLED burn-in and MIP 64-color palette checks (no SDK needed) |
 | `datasets/` | Opt-in, local-only log of your own compiler-error → fix pairs ([details](datasets/README.md)) |
 | `.claude/skills/connectiq-watchface/references/pitfalls.md` | Compiler, runtime and tooling gotchas |
 

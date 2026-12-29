@@ -32,10 +32,10 @@ Relative paths given to tools resolve against the server's working directory fir
 ## Tools
 | Tool | What it does |
 |---|---|
-| `scaffold_face(slug, app_name, products, out_dir="faces")` | Copies `templates/n3on-terminal` (without its `store/` assets) to `out_dir/slug`, writes a new app id, sets the product list and `AppName`. Returns path and id. |
+| `scaffold_face(slug, app_name, products, out_dir="faces")` | Copies `templates/n3on-terminal` (without its `store/` assets) to `out_dir/slug`, writes a new app id, sets the product list and `AppName`. Returns path, id and warnings: unknown device, AMOLED without an always-on layout, screen size other than 240 px. |
 | `gen_font(ttf_path, size, name, out_dir, chars=None)` | TTF/OTF to a crisp Connect IQ bitmap font (`.fnt` + `.png`). Returns the info line. |
 | `render_preview(project_dir)` | Renders the 3-theme preview of an N3on-based project, saves `project_dir/preview.png`, returns the image. |
-| `lint(project_dir, mip=True)` | Runs `ciq_lint`: manifest, resource references, and MIP palette. Returns the result dict. |
+| `lint(project_dir, mip=True)` | Runs `ciq_lint`: manifest, resource references, AMOLED burn-in handling, and MIP palette. Returns the result dict. |
 | `device_info(product_id)` | Name, id, screen size, display type and notes from the bundled `devices.json`. |
 
 `devices.json` is bundled reference data. Verify ids and screen sizes in SDK Manager before relying on them.

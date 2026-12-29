@@ -32,6 +32,7 @@ class KitError(ToolError, ValueError):
 REPO_ROOT = Path(__file__).resolve().parent.parent
 SCRIPTS_DIR = REPO_ROOT / "scripts"
 TEMPLATE_DIR = REPO_ROOT / "templates" / "n3on-terminal"
+TEMPLATE_PX = 240  # N3onView draws a 240x240 layout
 DEVICES_FILE = Path(__file__).resolve().parent / "devices.json"
 
 if str(SCRIPTS_DIR) not in sys.path:
@@ -170,6 +171,12 @@ def scaffold_face(slug: str, app_name: str, products: list[str], out_dir: str = 
         result = _ciq_lint.lint(str(target), mip=False)
         if not result["ok"]:
             raise KitError(f"scaffolded project failed lint: {result['issues']}")
+        warnings += [i["msg"] for i in result["issues"] if i["level"] == "warning"]
+        bigger = [f"{p} ({known[p]['screen_px']}px)" for p in clean
+                  if p in known and known[p]["screen_px"] != TEMPLATE_PX]
+        if bigger:
+            warnings.append(f"the template layout is {TEMPLATE_PX}px and is only centered, not scaled, on: "
+                            + ", ".join(bigger))
     except Exception:
         shutil.rmtree(target, ignore_errors=True)  # we created it just now
         raise
@@ -269,8 +276,8 @@ def _load_devices():
 
 @mcp.tool()
 def device_info(product_id: str) -> dict:
-    """Look up a Connect IQ device from the bundled list (fr945, fr955, fr255, fr265,
-    fr965, fenix7, fenix7x, venu2): name, id, screen_px, display (MIP/AMOLED), notes."""
+    """Look up a Connect IQ device from the bundled list (mcp/devices.json; an unknown
+    id returns the list of known ones): name, id, screen_px, display (MIP/AMOLED), notes."""
     devices = _load_devices()
     key = product_id.strip().lower() if isinstance(product_id, str) else ""
     if key not in devices:

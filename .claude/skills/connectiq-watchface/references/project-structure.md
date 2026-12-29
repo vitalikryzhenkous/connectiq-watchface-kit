@@ -30,6 +30,8 @@ fenix7.resourcePath = $(fenix7.resourcePath);resources-fenix7
 | Device | id | Screen | Type |
 |---|---|---|---|
 | Forerunner 945 | fr945 | 240 | MIP |
+| Forerunner 945 LTE | fr945lte | 240 | MIP |
+| Forerunner 745 | fr745 | 240 | MIP |
 | Forerunner 955 / Solar | fr955 | 260 | MIP |
 | Forerunner 255 | fr255 | 260 | MIP |
 | Forerunner 265 | fr265 | 416 | AMOLED |

@@ -3,6 +3,7 @@ import asyncio
 import importlib.util
 import json
 import re
+import subprocess
 import sys
 from pathlib import Path
 
@@ -49,6 +50,39 @@ def test_scaffold_ids_are_unique(work):
 def test_scaffold_warns_on_unknown_product(work):
     r = server.scaffold_face("aa", "A", ["edge1050"])
     assert any("edge1050" in w for w in r["warnings"])
+
+
+def _release_amoled(face):
+    out = subprocess.run([sys.executable, str(REPO / "scripts" / "release_check.py"), str(face), "--json"],
+                         capture_output=True, text=True).stdout
+    return next(r["status"] for r in json.loads(out)["results"] if r["check"] == "amoled")
+
+
+def test_scaffold_mip_240_has_no_warnings(work):
+    assert server.scaffold_face("aa", "A", ["fr945", "fr745"])["warnings"] == []
+
+
+def test_scaffold_warns_on_unscaled_screen(work):
+    w = server.scaffold_face("aa", "A", ["fr945", "fenix7"])["warnings"]
+    assert len(w) == 1 and "fenix7 (260px)" in w[0] and "fr945" not in w[0]
+
+
+def test_amoled_needs_burn_in_handling(work):
+    r = server.scaffold_face("am", "A", ["fr945", "fr965"])
+    assert any("requiresBurnInProtection" in w and "fr965" in w for w in r["warnings"])
+    face = Path(r["path"])
+    assert _release_amoled(face) == "FAIL"
+    # a comment is not handling
+    extra = face / "source" / "Aod.mc"
+    extra.write_text("// requiresBurnInProtection\n/* requiresBurnInProtection */\n")
+    assert any(i["check"] == "amoled" for i in server.lint(str(face))["issues"])
+    extra.write_text("function aod() { return System.getDeviceSettings().requiresBurnInProtection; }\n")
+    assert not any(i["check"] == "amoled" for i in server.lint(str(face))["issues"])
+    assert _release_amoled(face) == "PASS"
+
+
+def test_amoled_gate_passes_shipped_template():
+    assert _release_amoled(REPO / "templates" / "n3on-terminal") == "PASS"
 
 
 @pytest.mark.parametrize("slug", ["A", "a", "Bad_Slug", "has space", "x" * 41, "../up", "a/b", ""])
