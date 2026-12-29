@@ -20,8 +20,8 @@ jobs:
         run: |
           sudo apt-get install -y fonts-dejavu-core
           pip install -r mcp/requirements.txt pytest pyyaml
-      - name: Tests (MCP, bench, dataset logger)
-        run: python -m pytest -q -p no:cacheprovider mcp/tests bench/tests datasets/tests
+      - name: Tests (MCP, bench, dataset logger, scripts and template)
+        run: python -m pytest -q -p no:cacheprovider mcp/tests bench/tests datasets/tests scripts/tests
       - name: Lint reference face (manifest, resources, MIP palette)
         run: python scripts/ciq_lint.py templates/n3on-terminal --mip
       - name: Release gate (location reset, settings, naming, store assets, secrets)

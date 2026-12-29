@@ -18,7 +18,9 @@ module WeatherIcon {
             return SUN;
         }
         if (c == Weather.CONDITION_THUNDERSTORMS || c == Weather.CONDITION_SCATTERED_THUNDERSTORMS ||
-            c == Weather.CONDITION_CHANCE_OF_THUNDERSTORMS) {
+            c == Weather.CONDITION_CHANCE_OF_THUNDERSTORMS || c == Weather.CONDITION_TORNADO ||
+            c == Weather.CONDITION_HURRICANE || c == Weather.CONDITION_TROPICAL_STORM ||
+            c == Weather.CONDITION_SQUALL) {
             return STORM;
         }
         if (c == Weather.CONDITION_SNOW || c == Weather.CONDITION_LIGHT_SNOW ||
@@ -27,19 +29,24 @@ module WeatherIcon {
             c == Weather.CONDITION_HEAVY_RAIN_SNOW || c == Weather.CONDITION_SLEET ||
             c == Weather.CONDITION_HAIL || c == Weather.CONDITION_ICE ||
             c == Weather.CONDITION_FLURRIES || c == Weather.CONDITION_ICE_SNOW ||
-            c == Weather.CONDITION_FREEZING_RAIN) {
+            c == Weather.CONDITION_FREEZING_RAIN || c == Weather.CONDITION_CHANCE_OF_SNOW ||
+            c == Weather.CONDITION_CHANCE_OF_RAIN_SNOW || c == Weather.CONDITION_CLOUDY_CHANCE_OF_SNOW ||
+            c == Weather.CONDITION_CLOUDY_CHANCE_OF_RAIN_SNOW) {
             return SNOW;
         }
         if (c == Weather.CONDITION_RAIN || c == Weather.CONDITION_LIGHT_RAIN ||
             c == Weather.CONDITION_HEAVY_RAIN || c == Weather.CONDITION_SHOWERS ||
             c == Weather.CONDITION_LIGHT_SHOWERS || c == Weather.CONDITION_HEAVY_SHOWERS ||
             c == Weather.CONDITION_SCATTERED_SHOWERS || c == Weather.CONDITION_CHANCE_OF_SHOWERS ||
-            c == Weather.CONDITION_DRIZZLE || c == Weather.CONDITION_UNKNOWN_PRECIPITATION) {
+            c == Weather.CONDITION_DRIZZLE || c == Weather.CONDITION_UNKNOWN_PRECIPITATION ||
+            c == Weather.CONDITION_CLOUDY_CHANCE_OF_RAIN) {
             return RAIN;
         }
         if (c == Weather.CONDITION_FOG || c == Weather.CONDITION_MIST ||
             c == Weather.CONDITION_HAZY || c == Weather.CONDITION_HAZE ||
-            c == Weather.CONDITION_SMOKE || c == Weather.CONDITION_DUST) {
+            c == Weather.CONDITION_SMOKE || c == Weather.CONDITION_DUST ||
+            c == Weather.CONDITION_SAND || c == Weather.CONDITION_SANDSTORM ||
+            c == Weather.CONDITION_VOLCANIC_ASH) {
             return FOG;
         }
         return CLOUD;

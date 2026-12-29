@@ -35,4 +35,4 @@
 
 ## 6. Publish
 - First run `python3 scripts/release_check.py templates/n3on-terminal` (or `/wf-release-check`). Fix every ❌ and go through the manual checklist.
-- `Monkey C: Export Project` → `.iq` → Developer Dashboard. Details: [store-listing.md](../.claude/skills/connectiq-watchface/references/store-listing.md).
+- `Monkey C: Export Project` → `.iq` → apps-developer.garmin.com. Details: [store-listing.md](../.claude/skills/connectiq-watchface/references/store-listing.md).

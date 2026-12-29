@@ -22,7 +22,7 @@ Working kit for Garmin watch faces. Reference project: `templates/n3on-terminal/
 4. **Debug.** Fix compiler errors with diffs. A crash on the watch shows as `IQ!`: have the user create `GARMIN/APPS/LOGS/CIQ_LOG.YML`, reproduce the crash and paste the file. See `references/pitfalls.md`.
 5. **More devices.** Add product ids to the manifest and add `resources-<device>/` folders for fonts or layouts that differ. Layout code should use `_ox/_oy` offsets or scale from `dc.getWidth()`.
 6. **Release gate.** Run `/wf-release-check`. Every ❌ must be fixed and the manual checklist done.
-7. **Store.** Export the `.iq` and upload it to the Connect IQ developer dashboard. Ship a private beta first: settings from the phone only work on store installs, not sideloads. See `references/store-listing.md`.
+7. **Store.** Export the `.iq` and upload it at apps-developer.garmin.com. Ship a private beta first, under a separate app id: settings from the phone only work on store installs, not sideloads. See `references/store-listing.md`.
 
 ## Key APIs (watch face)
 - `WatchUi.WatchFace`: `onLayout`, `onUpdate`, `onEnterSleep`, `onExitSleep`, optionally `onPartialUpdate` for seconds on MIP

@@ -8,7 +8,10 @@
         </iq:products>
         <iq:permissions/>
         <iq:languages>
+            <iq:language>deu</iq:language>
             <iq:language>eng</iq:language>
+            <iq:language>pol</iq:language>
+            <iq:language>ukr</iq:language>
         </iq:languages>
         <iq:barrels/>
     </iq:application>

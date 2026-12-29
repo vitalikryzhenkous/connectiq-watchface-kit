@@ -163,14 +163,14 @@ def scaffold_face(slug: str, app_name: str, products: list[str], out_dir: str = 
             raise KitError("template manifest.xml has an unexpected layout")
         mf.write_bytes(text.encode("utf-8"))
 
-        sf = target / "resources" / "strings" / "strings.xml"
-        text = sf.read_bytes().decode("utf-8")
-        text, n_name = re.subn(
-            r'(<string id="AppName">).*?(</string>)',
-            lambda m: m.group(1) + escape(app_name.strip()) + m.group(2), text, count=1, flags=re.S)
-        if n_name != 1:
-            raise KitError("template strings.xml has no AppName string")
-        sf.write_bytes(text.encode("utf-8"))
+        for sf in sorted(target.glob("resources*/strings/strings.xml")):  # default + translations
+            text = sf.read_bytes().decode("utf-8")
+            text, n_name = re.subn(
+                r'(<string id="AppName">).*?(</string>)',
+                lambda m: m.group(1) + escape(app_name.strip()) + m.group(2), text, count=1, flags=re.S)
+            if n_name != 1:
+                raise KitError(f"template {sf.relative_to(target)} has no AppName string")
+            sf.write_bytes(text.encode("utf-8"))
 
         result = _ciq_lint.lint(str(target), mip=False)
         if not result["ok"]:

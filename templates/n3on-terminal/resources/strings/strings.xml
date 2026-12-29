@@ -20,7 +20,7 @@
     <string id="LangPl">Polski</string>
     <string id="LangUa">Українська</string>
     <string id="LangJa">日本語</string>
-    <string id="PhraseTitle">My phrase (max 14: latin, PL, UA, kana)</string>
+    <string id="PhraseTitle">My phrase (max 14: Latin, Cyrillic, kana)</string>
     <string id="TypingTitle">Typing animation on wake</string>
     <string id="GlitchAlways">Always</string>
     <string id="GlitchWake">On wrist raise (3 s)</string>

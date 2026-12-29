@@ -2,9 +2,12 @@
 
 ## Release flow
 1. VS Code: `Monkey C: Export Project`. This produces a `.iq` signed with the developer key. Keep the key forever: every update must use the same key.
-2. developer.garmin.com → Connect IQ → Developer Dashboard → upload the `.iq`.
-3. First upload: set it to **beta** (private). Install it from the store on your own watch and verify the phone settings.
-4. Submit it publicly. Review usually takes a few days.
+2. **Beta** (private, visible only to your account). It needs its own app id:
+   - put a new UUID (32 hex characters, no dashes) in `manifest.xml` → `id`, export, and don't commit the change;
+   - upload the `.iq` at https://apps-developer.garmin.com with "Beta App" checked;
+   - install it from the store on your own watch and verify the phone settings. You can update the beta as often as you like.
+3. **Put the production app id back** (`git diff manifest.xml` must be empty) and export again. The production id never changes: it ties updates to the published app.
+4. Upload that `.iq` at https://apps-developer.garmin.com without "Beta App". Review usually takes a few days.
 5. Updates: bump `version` in manifest (if set) → export → upload a new version.
 
 ## Listing checklist

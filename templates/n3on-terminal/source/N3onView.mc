@@ -49,6 +49,12 @@ class N3onView extends WatchUi.WatchFace {
     private var _sunSet = null;
     private var _savedLoc = null;
 
+    // weather + position, read once per minute
+    private var _wxMin = null;   // minute of the last read; null = read on the next update
+    private var _wxTemp = null;  // °C, converted when drawn
+    private var _wxKind = -1;
+    private var _wxLoc = null;
+
     function initialize() {
         WatchFace.initialize();
         _wakeSec = Time.now().value();
@@ -88,16 +94,16 @@ class N3onView extends WatchUi.WatchFace {
         var mode = readProp("PhraseMode", 0);
         _phraseMode = (mode instanceof Number && mode >= 0 && mode <= 2) ? mode : 0;
         var custom = readProp("Phrase", "");
-        _custom = (custom instanceof String) ? custom : "";
+        _custom = (custom instanceof String) ? Phrases.printable(custom) : "";
         if (_custom.length() > 14) {
             _custom = _custom.substring(0, 14);
         }
-        if (hasJa(_custom) && _custom.length() > 9) {
+        if (Phrases.hasKana(_custom) && _custom.length() > 9) {
             _custom = _custom.substring(0, 9); // kana are 12px wide: keep clear of the bot
         }
         _typing = readProp("Typing", true);
         // the Japanese font costs memory: load it only when it can be shown
-        if (_lang == Phrases.JA || hasJa(_custom)) {
+        if (_lang == Phrases.JA || Phrases.hasKana(_custom)) {
             if (_fJa == null) {
                 _fJa = WatchUi.loadResource(Rez.Fonts.TermJa);
             }
@@ -112,6 +118,7 @@ class N3onView extends WatchUi.WatchFace {
             !(lat == 0 && lon == 0) && lat.abs() <= 90 && lon.abs() <= 180) {
             _manLoc = [lat.toFloat(), lon.toFloat()];
         }
+        _wxMin = null;
     }
 
     function onEnterSleep() {
@@ -122,6 +129,7 @@ class N3onView extends WatchUi.WatchFace {
     function onExitSleep() {
         _awake = true;
         _wakeSec = Time.now().value();
+        _wxMin = null; // fresh weather on wrist raise
         WatchUi.requestUpdate();
     }
 
@@ -176,34 +184,17 @@ class N3onView extends WatchUi.WatchFace {
         txt(dc, 12, 114, _pal[Theme.HILITE], dateStr, Graphics.TEXT_JUSTIFY_LEFT);
 
         // weather + location for the sun calculation
+        updateWeather(nowSec);
         var temp = null;
-        var kind = -1;
-        var loc = null;
-        if (Toybox has :Weather) {
-            var cc = Weather.getCurrentConditions();
-            if (cc != null) {
-                if (cc.temperature != null) {
-                    var tf = cc.temperature.toFloat();
-                    if (settings.temperatureUnits == System.UNIT_STATUTE) {
-                        tf = tf * 9.0 / 5.0 + 32.0;
-                    }
-                    temp = (tf + (tf >= 0 ? 0.5 : -0.5)).toNumber();
-                }
-                if (cc.condition != null) {
-                    kind = WeatherIcon.kindOf(cc.condition);
-                }
-                if (cc.observationLocationPosition != null) {
-                    loc = cc.observationLocationPosition.toDegrees();
-                }
+        if (_wxTemp != null) {
+            var tf = _wxTemp;
+            if (settings.temperatureUnits == System.UNIT_STATUTE) {
+                tf = tf * 9.0 / 5.0 + 32.0;
             }
+            temp = (tf + (tf >= 0 ? 0.5 : -0.5)).toNumber();
         }
-        if (loc == null) {
-            var ai = Activity.getActivityInfo();
-            if (ai != null && ai.currentLocation != null) {
-                loc = ai.currentLocation.toDegrees();
-            }
-        }
-        loc = (_manLoc != null) ? _manLoc : cacheLocation(loc);
+        var kind = _wxKind;
+        var loc = _wxLoc;
 
         var x = 14;
         x = seg(dc, x, 134, _pal[Theme.PRIMARY], "> wx ");
@@ -325,23 +316,13 @@ class N3onView extends WatchUi.WatchFace {
                 typingNow = true;
             }
         }
-        var ja = (_fJa != null && hasJa(text));
+        var ja = (_fJa != null && Phrases.hasKana(text));
         var font = ja ? _fJa : _fSmall;
         dc.setColor(_pal[Theme.PRIMARY], Graphics.COLOR_TRANSPARENT);
         dc.drawText(_ox + x, _oy + (ja ? 44 : 42), font, shown, Graphics.TEXT_JUSTIFY_LEFT);
         if (_awake && (typingNow || nowSec % 2 == 0)) {
             seg(dc, x + dc.getTextWidthInPixels(shown, font), 42, _pal[Theme.HILITE], "_");
         }
-    }
-
-    private function hasJa(text) {
-        var chars = text.toCharArray();
-        for (var i = 0; i < chars.size(); i++) {
-            if (chars[i].toNumber() >= 0x3000) {
-                return true;
-            }
-        }
-        return false;
     }
 
     // ---- bot mood ----
@@ -432,6 +413,39 @@ class N3onView extends WatchUi.WatchFace {
         _sunRise = Sun.calc(doy, lat, lon, tz, true);
         _sunSet = Sun.calc(doy, lat, lon, tz, false);
         _sunKey = fullKey;
+    }
+
+    // weather and position change slowly: no need to ask for them every second
+    private function updateWeather(nowSec) {
+        var minute = nowSec / 60;
+        if (minute == _wxMin) {
+            return;
+        }
+        _wxMin = minute;
+        _wxTemp = null;
+        _wxKind = -1;
+        var loc = null;
+        if (Toybox has :Weather) {
+            var cc = Weather.getCurrentConditions();
+            if (cc != null) {
+                if (cc.temperature != null) {
+                    _wxTemp = cc.temperature.toFloat();
+                }
+                if (cc.condition != null) {
+                    _wxKind = WeatherIcon.kindOf(cc.condition);
+                }
+                if (cc.observationLocationPosition != null) {
+                    loc = cc.observationLocationPosition.toDegrees();
+                }
+            }
+        }
+        if (loc == null) {
+            var ai = Activity.getActivityInfo();
+            if (ai != null && ai.currentLocation != null) {
+                loc = ai.currentLocation.toDegrees();
+            }
+        }
+        _wxLoc = (_manLoc != null) ? _manLoc : cacheLocation(loc);
     }
 
     // keeps the last known position so sunrise/sunset survive a restart

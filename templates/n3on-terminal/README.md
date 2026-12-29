@@ -12,7 +12,8 @@ A cyberpunk terminal: neon time with a glitch (always, on wrist raise or off), t
 - `source/Sun.mc`: offline sunrise and sunset from coordinates
 - `source/WeatherIcon.mc`: weather icons
 - `source/Theme.mc`: 4 themes (Neon, Amber CRT, Green terminal, High contrast), MIP palette colors only, text contrast at least 7:1
-- `resources/fonts/`: pixel fonts without antialiasing: `term_small` (bold, Latin + Polish + Ukrainian), `term_big` (time), `term_ja` (kana, loaded only for Japanese). The DejaVu and M+ licenses are next to them.
+- `resources/fonts/`: pixel fonts without antialiasing: `term_small` (bold, ASCII + Polish, German, Ukrainian and Russian letters), `term_big` (time), `term_ja` (kana, loaded only for Japanese). The DejaVu and M+ licenses are next to them.
+- `resources-pol/`, `resources-deu/`, `resources-ukr/`: translated setting labels. The compiler leaves out languages a watch doesn't support: FR945, FR945 LTE and FR745 get no Ukrainian
 - `resources/settings/`: 12 settings: theme, scanlines, glitch, bot, emotions, holidays, phrase mode, language, own phrase, typing, latitude, longitude
 
 ## Build, simulate, install

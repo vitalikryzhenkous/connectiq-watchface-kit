@@ -35,8 +35,10 @@ def test_scaffold_face(work):
     assert r["app_id"] in manifest
     assert "304e5cd6a370442d97317e23bbed64c7" not in manifest
     assert manifest.count("<iq:product ") == 2 and 'id="fenix7"' in manifest
-    strings = (target / "resources/strings/strings.xml").read_text()
-    assert "<string id=\"AppName\">My &lt;Face&gt; &amp; Co</string>" in strings
+    files = sorted(target.glob("resources*/strings/strings.xml"))
+    assert len(files) == 4  # default, deu, pol, ukr
+    for f in files:
+        assert "<string id=\"AppName\">My &lt;Face&gt; &amp; Co</string>" in f.read_text(encoding="utf-8")
     assert (target / "source" / "N3onView.mc").is_file()
     assert server.lint(str(target))["ok"] is True
 
