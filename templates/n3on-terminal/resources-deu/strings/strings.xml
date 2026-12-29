@@ -1,0 +1,29 @@
+<strings>
+    <string id="ThemeTitle">Farbthema</string>
+    <string id="ThemeNeon">Neon (Cyan / Magenta)</string>
+    <string id="ThemeAmber">Bernstein-CRT</string>
+    <string id="ThemeMatrix">Grünes Terminal</string>
+    <string id="ScanTitle">Scanlines</string>
+    <string id="GlitchTitle">Glitch-Effekt</string>
+    <string id="BotTitle">Roboter anzeigen</string>
+    <string id="EmotionsTitle">Roboter-Emotionen (Regen, Benachrichtigungen, Aktivität, Morgen)</string>
+    <string id="HolidaysTitle">Feiertags-Looks (Halloween, Weihnachten, Neujahr...)</string>
+    <string id="ThemeHigh">Hoher Kontrast</string>
+    <string id="PhraseModeTitle">Was der Roboter sagt</string>
+    <string id="PhraseAuto">Auto (reagiert auf deinen Tag)</string>
+    <string id="PhraseMine">Nur mein Satz</string>
+    <string id="PhraseMixed">Gemischt (mein Satz jede zweite Stunde)</string>
+    <string id="LanguageTitle">Sprache des Roboters</string>
+    <string id="LangAuto">Auto (Sprache der Uhr)</string>
+    <string id="LangEn">English</string>
+    <string id="LangPl">Polski</string>
+    <string id="LangUa">Українська</string>
+    <string id="LangJa">日本語</string>
+    <string id="PhraseTitle">Mein Satz (max. 14: Latein, Kyrillisch, Kana)</string>
+    <string id="TypingTitle">Tipp-Animation beim Aufwachen</string>
+    <string id="GlitchAlways">Immer</string>
+    <string id="GlitchWake">Beim Handgelenk-Heben (3 s)</string>
+    <string id="GlitchOff">Aus</string>
+    <string id="LatTitle">Breitengrad für Sonnenaufgang (0 = auto)</string>
+    <string id="LonTitle">Längengrad für Sonnenaufgang (0 = auto)</string>
+</strings>

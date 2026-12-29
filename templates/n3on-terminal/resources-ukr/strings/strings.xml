@@ -1,0 +1,29 @@
+<strings>
+    <string id="ThemeTitle">Кольорова тема</string>
+    <string id="ThemeNeon">Неон (блакитний / пурпуровий)</string>
+    <string id="ThemeAmber">Бурштиновий CRT</string>
+    <string id="ThemeMatrix">Зелений термінал</string>
+    <string id="ScanTitle">Лінії розгортки</string>
+    <string id="GlitchTitle">Glitch-ефект</string>
+    <string id="BotTitle">Показувати робота</string>
+    <string id="EmotionsTitle">Емоції робота (дощ, сповіщення, активність, ранок)</string>
+    <string id="HolidaysTitle">Святкові образи (Хелловін, Різдво, Новий рік...)</string>
+    <string id="ThemeHigh">Високий контраст</string>
+    <string id="PhraseModeTitle">Що каже робот</string>
+    <string id="PhraseAuto">Авто (реагує на ваш день)</string>
+    <string id="PhraseMine">Лише моя фраза</string>
+    <string id="PhraseMixed">Змішано (моя фраза через годину)</string>
+    <string id="LanguageTitle">Мова робота</string>
+    <string id="LangAuto">Авто (мова годинника)</string>
+    <string id="LangEn">English</string>
+    <string id="LangPl">Polski</string>
+    <string id="LangUa">Українська</string>
+    <string id="LangJa">日本語</string>
+    <string id="PhraseTitle">Моя фраза (макс. 14: латиниця, кирилиця, кана)</string>
+    <string id="TypingTitle">Анімація друку після пробудження</string>
+    <string id="GlitchAlways">Завжди</string>
+    <string id="GlitchWake">При піднятті руки (3 с)</string>
+    <string id="GlitchOff">Вимкнено</string>
+    <string id="LatTitle">Широта для сходу сонця (0 = авто)</string>
+    <string id="LonTitle">Довгота для сходу сонця (0 = авто)</string>
+</strings>

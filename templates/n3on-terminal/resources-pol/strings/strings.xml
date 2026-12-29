@@ -1,0 +1,29 @@
+<strings>
+    <string id="ThemeTitle">Motyw kolorów</string>
+    <string id="ThemeNeon">Neon (cyjan / magenta)</string>
+    <string id="ThemeAmber">Bursztynowy CRT</string>
+    <string id="ThemeMatrix">Zielony terminal</string>
+    <string id="ScanTitle">Linie skanowania</string>
+    <string id="GlitchTitle">Efekt glitch</string>
+    <string id="BotTitle">Pokaż robota</string>
+    <string id="EmotionsTitle">Emocje robota (deszcz, powiadomienia, aktywność, poranek)</string>
+    <string id="HolidaysTitle">Świąteczne stroje (Halloween, Boże Narodzenie, Nowy Rok...)</string>
+    <string id="ThemeHigh">Wysoki kontrast</string>
+    <string id="PhraseModeTitle">Co mówi robot</string>
+    <string id="PhraseAuto">Auto (reaguje na Twój dzień)</string>
+    <string id="PhraseMine">Tylko moje zdanie</string>
+    <string id="PhraseMixed">Mieszane (moje zdanie co drugą godzinę)</string>
+    <string id="LanguageTitle">Język robota</string>
+    <string id="LangAuto">Auto (język zegarka)</string>
+    <string id="LangEn">English</string>
+    <string id="LangPl">Polski</string>
+    <string id="LangUa">Українська</string>
+    <string id="LangJa">日本語</string>
+    <string id="PhraseTitle">Moje zdanie (maks. 14: łacinka, cyrylica, kana)</string>
+    <string id="TypingTitle">Animacja pisania po wybudzeniu</string>
+    <string id="GlitchAlways">Zawsze</string>
+    <string id="GlitchWake">Po podniesieniu ręki (3 s)</string>
+    <string id="GlitchOff">Wyłączony</string>
+    <string id="LatTitle">Szerokość geogr. dla wschodu słońca (0 = auto)</string>
+    <string id="LonTitle">Długość geogr. dla wschodu słońca (0 = auto)</string>
+</strings>

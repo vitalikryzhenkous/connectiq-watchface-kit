@@ -8,6 +8,7 @@ Automated checks (FAIL blocks the release, WARN needs a look):
   location    Lat/Lon defaults reset to 0/0 (no personal location shipped)
   amoled      AMOLED devices listed -> the source handles burn-in protection
   settings    every setting -> existing property; every @Strings.X -> defined string
+  languages   resources-<lang> string ids match resources/, <lang> is listed in the manifest
   naming      app name set, no "Garmin" in it
   products    manifest products known in mcp/devices.json
   permissions none, or a privacy policy is needed
@@ -15,7 +16,8 @@ Automated checks (FAIL blocks the release, WARN needs a look):
   debug       no System.println / TODO left in source
   store       store/listing.md (repo URL, "Not affiliated"), screenshots, 500px icon
   secrets     no developer keys / private keys / personal emails in tracked files
-  git         working tree clean
+              (outside git: every file on disk is scanned, and a hit is a WARN)
+  git         working tree clean (WARN when this is not a git checkout)
 
 Then prints the manual checklist (simulator, memory, real watch, beta).
 Exit code 1 if any FAIL.
@@ -48,7 +50,8 @@ MANUAL = [
     "Simulator: File → View Memory, peak well below the watch-face limit",
     "Real watch: sideload, run at least a few hours, no IQ! crash (check GARMIN/APPS/LOGS)",
     "Export Project → .iq signed with YOUR developer key (backed up in a password manager)",
-    "Store: upload as beta first, install from the store, change settings from the phone",
+    "Beta: temporary new app id in manifest.xml → export → upload with 'Beta App' checked → change settings from the phone",
+    "After the beta: put the production app id back (git diff manifest.xml is empty) and export again",
     "Store listing: title, 4 languages, screenshots, devices, category, 'free'",
     "After approval: git tag v<version> && git push --tags; add the store link to README",
 ]
@@ -110,6 +113,45 @@ def check_settings(face, results):
     return strings
 
 
+# Connect IQ language qualifiers (resources-<lang>)
+LANGS = set("ara bul ces dan deu dut eng est fin fre gre heb hrv hun ind ita jpn kor lav lit nob pol por "
+            "ron rus slo slv spa swe tha tur ukr vie zhs zht zsm".split())
+
+
+def check_languages(face, results):
+    """Translated strings.xml files against the default one. A missing id falls back to the default text."""
+    base_root = read_xml(os.path.join(face, "resources", "strings", "strings.xml"))
+    base = {e.get("id") for e in base_root.iter("string")} if base_root is not None else set()
+    man = read_xml(os.path.join(face, "manifest.xml"))
+    listed = {(e.text or "").strip() for e in man.iterfind(".//iq:language", NS)} if man is not None else set()
+    fails, warns, langs = [], [], []
+    for d in sorted(os.listdir(face)):
+        lang = d[len("resources-"):]
+        if not d.startswith("resources-") or lang not in LANGS:
+            continue
+        path = os.path.join(face, d, "strings", "strings.xml")
+        if not os.path.isfile(path):
+            continue
+        langs.append(lang)
+        root = read_xml(path)
+        if root is None:
+            fails.append(f"{lang}: strings.xml does not parse")
+            continue
+        ids = {e.get("id") for e in root.iter("string")}
+        if ids - base:
+            fails.append(f"{lang}: ids not in resources/: {sorted(ids - base)}")
+        if base - ids - {"AppName"}:
+            warns.append(f"{lang}: not translated: {sorted(base - ids - {'AppName'})}")
+        if lang not in listed:
+            warns.append(f"{lang}: not listed in manifest <iq:languages>")
+    if fails:
+        add(results, "languages", "FAIL", "; ".join(fails))
+    if warns:
+        add(results, "languages", "WARN", "; ".join(warns))
+    if not fails and not warns:
+        add(results, "languages", "PASS", f"translations OK: {langs}" if langs else "default language only")
+
+
 def string_value(face, sid):
     root = read_xml(os.path.join(face, "resources", "strings", "strings.xml"))
     if root is None:
@@ -121,11 +163,20 @@ def string_value(face, sid):
 
 
 def tracked_files():
+    """Files tracked by git, or None when ROOT is not a git checkout (for example an unpacked zip)."""
     try:
         out = subprocess.run(["git", "-C", ROOT, "ls-files"], capture_output=True, text=True, check=True).stdout
-        return [l for l in out.splitlines() if l]
     except (OSError, subprocess.CalledProcessError):
-        return []
+        return None
+    return [l for l in out.splitlines() if l] or None
+
+
+def files_on_disk():
+    found = []
+    for dirpath, dirs, files in os.walk(ROOT):
+        dirs[:] = [d for d in dirs if d not in (".git", "__pycache__", "bin", ".venv", "node_modules")]
+        found += [os.path.relpath(os.path.join(dirpath, f), ROOT).replace(os.sep, "/") for f in files]
+    return sorted(found)
 
 
 def main():
@@ -151,6 +202,7 @@ def main():
         amoled[0] if amoled else "no known AMOLED device without burn-in handling")
 
     check_settings(face, results)
+    check_languages(face, results)
 
     # naming
     man = lr.get("manifest") or {}
@@ -223,9 +275,11 @@ def main():
             "icon-500.png present" if os.path.isfile(os.path.join(store, "icon-500.png")) else "no store icon")
 
     # secrets in tracked files
+    tracked = tracked_files()
+    in_git = tracked is not None
     bad = []
     email_re = re.compile(r"[A-Za-z0-9._%+-]+@(?!users\.noreply\.github\.com|anthropic\.com|example\.com)[A-Za-z0-9.-]+\.[a-z]{2,}")
-    for rel in tracked_files():
+    for rel in (tracked if in_git else files_on_disk()):
         base = os.path.basename(rel).lower()
         if base.startswith("developer_key") or base.endswith((".der", ".pem", ".p12")):
             bad.append(f"{rel} (key file)")
@@ -241,14 +295,20 @@ def main():
         for m in email_re.findall(txt):
             if not m.endswith(("@gnome", "@users.sourceforge.net")) and "fonts at gnome" not in m:
                 bad.append(f"{rel} ({m})")
-    add(results, "secrets", "FAIL" if bad else "PASS", f"found: {bad[:5]}" if bad else "no keys or personal emails tracked")
+    if in_git:
+        add(results, "secrets", "FAIL" if bad else "PASS",
+            f"found: {bad[:5]}" if bad else "no keys or personal emails tracked")
+    else:  # a local key is fine as long as it is never shared, and only git could tell
+        add(results, "secrets", "WARN" if bad else "PASS",
+            f"not a git checkout, files on disk contain: {bad[:5]}; don't share or commit them" if bad
+            else "not a git checkout: no keys or personal emails in the files on disk")
 
     # git
-    try:
+    if in_git:
         st = subprocess.run(["git", "-C", ROOT, "status", "--porcelain"], capture_output=True, text=True).stdout.strip()
         add(results, "git", "WARN" if st else "PASS", "uncommitted changes" if st else "working tree clean")
-    except OSError:
-        add(results, "git", "WARN", "git not available")
+    else:
+        add(results, "git", "WARN", "not a git checkout (or git is not installed): can't tell what is committed")
 
     ok = not any(r["status"] == "FAIL" for r in results)
     if "--json" in sys.argv:

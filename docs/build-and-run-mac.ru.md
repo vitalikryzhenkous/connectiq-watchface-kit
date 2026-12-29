@@ -35,4 +35,4 @@
 
 ## 6. Публикация
 - Сначала: `python3 scripts/release_check.py templates/n3on-terminal` (или `/wf-release-check`). Все ❌ должны быть исправлены, ручной чек-лист пройден.
-- `Monkey C: Export Project` → `.iq` → Developer Dashboard. Подробности в `.claude/skills/connectiq-watchface/references/store-listing.md`.
+- `Monkey C: Export Project` → `.iq` → apps-developer.garmin.com. Подробности в `.claude/skills/connectiq-watchface/references/store-listing.md`.
