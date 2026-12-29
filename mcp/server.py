@@ -51,6 +51,10 @@ mcp = FastMCP(
     instructions=(
         "Tools for building Garmin Connect IQ watch faces from the connectiq-watchface-kit: "
         "scaffold a project, generate bitmap fonts, preview, lint, look up device specs. "
+        "Workflow: device_info -> scaffold_face (read its warnings) -> edit the Monkey C code -> lint -> "
+        "render_preview. The preview mirrors the N3on layout and does not run the code, so then have the user "
+        "build and test in the Connect IQ simulator before copying anything to a watch "
+        "(steps: docs/build-and-run-mac.md). This server cannot compile or start the simulator. "
         "Local only; writes stay inside the repo or the current working directory."
     ),
 )
