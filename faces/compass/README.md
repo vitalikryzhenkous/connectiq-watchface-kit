@@ -4,16 +4,16 @@ An analog face for the Forerunner 945 that shows what this part of the day is fo
 
 ![Preview](preview.png)
 
-| Symbol | Kind of time |
+| Color | Kind of time |
 |---|---|
-| Mountain | Focus: hard tasks |
-| Sun | Break |
-| House | Family and home |
-| Book | Reading and learning |
-| Moon | Rest and sleep |
+| Orange | Focus: hard tasks |
+| Yellow | Break |
+| Green | Family and home |
+| Light blue | Reading and learning |
+| Purple | Rest and sleep |
 
-- **An ordinary dial with 1 to 12.** Where a window starts, its symbol takes the place of the number. The running
-  window has its symbol at the current hour, and windows of the same kind in a row share one.
+- **An ordinary dial with 1 to 12.** Each number has the color of the window that fills most of its hour, and
+  free hours are white. In the current hour the running window comes first.
 - **The arcs along the edge** are the plan of the next 12 hours, on the scale of the hour hand: how long each window
   lasts. The running one is thick and ends where the window ends.
 - **The hint** says what it is, how much is left and until when: `REPORT / 1 h 50 min / until 12:00`. Near the end it is
@@ -41,8 +41,8 @@ edit `resources/settings/properties.xml` and build again.
 ```bash
 python3 scripts/preview_compass.py --out /tmp/compass.png --scale 2   # needs Node.js and Pillow
 python3 -m pytest scripts/tests/test_compass.py
-python3 scripts/gen_compass_assets.py --ttf Inter_700Bold.ttf         # fonts, symbols, launcher icon
-python3 scripts/gen_compass_store.py --ttf Inter_700Bold.ttf          # store pictures
+python3 scripts/gen_compass_assets.py --ttf Inter-Bold.otf --hours-ttf Inter-ExtraBold.otf   # fonts, launcher icon
+python3 scripts/gen_compass_store.py --ttf Inter-Bold.otf          # store pictures
 ```
 The colors come from `python3 scripts/mip_colors.py`, an estimate of how the 64 colors look on a reflective screen: each
 kind has one bright color that stays apart from the others, for color-blind eyes too. Planned windows are thinner, not darker,

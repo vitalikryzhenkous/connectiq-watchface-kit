@@ -8,7 +8,7 @@
 | Price | Free |
 | Supported devices | Forerunner 945 |
 | Permissions | None |
-| Cover image (500x500) | `cover-500.png` (or the symbol `icon-500.png`) |
+| Cover image (500x500) | `cover-500.png` (or `icon-500.png`) |
 | Hero image (1440x720) | `hero-1440x720.png` |
 | Category | Analog |
 | Collects user data / ANT+ / regional limits | No / No / No |
@@ -25,10 +25,10 @@ The pictures are drawn from the face's own code, not taken on a watch:
 ## EN (default)
 **Short:** An analog face that shows what this part of your day is for.
 
-Plan your day in windows: focus for hard tasks, a break, family, reading, rest. It looks like an ordinary watch with numbers from 1 to 12, and where a part of your day starts there is its symbol. The arcs along the edge show how long each part lasts. Look at it and you know what to do now, how long you have and what comes next.
+Plan your day in windows: focus for hard tasks, a break, family, reading, rest. It looks like an ordinary watch with numbers from 1 to 12, and each number has the color of what that hour is for. The arcs along the edge show how long each part lasts. Look at it and you know what to do now, how long you have and what comes next.
 
 • 8 windows with your own days and hours, also past midnight
-• 5 kinds of time, each with a symbol and a color
+• 5 kinds of time, each with its own color
 • Your own goal for each window, up to 12 characters: REPORT, GYM, CALL MOM
 • What's left in words ("40 min, until 13:00") and as lit minute marks that go out one by one
 • "Wrap up" with a countdown 5, 10, 15 or 30 minutes before the end
@@ -50,10 +50,10 @@ Not affiliated with or endorsed by Garmin.
 ## PL
 **Krótko:** Analogowa tarcza, która pokazuje, na co jest ta część dnia.
 
-Podziel dzień na okna: skupienie na trudnych zadaniach, przerwa, rodzina, czytanie, odpoczynek. To zwykła tarcza z cyframi od 1 do 12, a tam, gdzie zaczyna się część dnia, jest jej symbol. Łuki na krawędzi pokazują, jak długo trwa każda z nich. Od razu widać, co teraz robić, ile masz czasu i co będzie dalej.
+Podziel dzień na okna: skupienie na trudnych zadaniach, przerwa, rodzina, czytanie, odpoczynek. To zwykła tarcza z cyframi od 1 do 12, a kolor cyfry mówi, na co jest ta godzina. Łuki na krawędzi pokazują, jak długo trwa każda część dnia. Od razu widać, co teraz robić, ile masz czasu i co będzie dalej.
 
 • 8 okien z własnymi dniami i godzinami, także przez północ
-• 5 rodzajów czasu, każdy z symbolem i kolorem
+• 5 rodzajów czasu, każdy w swoim kolorze
 • Własny cel dla każdego okna, do 12 znaków
 • Pozostały czas słownie („40 min, do 13:00”) i jako świecące kreski minut, które gasną jedna po drugiej
 • Przypomnienie, że pora kończyć, z odliczaniem: 5, 10, 15 lub 30 minut przed końcem
@@ -75,10 +75,10 @@ Projekt niezależny, niepowiązany z firmą Garmin.
 ## DE
 **Kurz:** Ein analoges Zifferblatt, das zeigt, wofür dieser Teil des Tages da ist.
 
-Teile deinen Tag in Zeitfenster: Fokus für schwierige Aufgaben, Pause, Familie, Lesen, Ruhe. Es ist ein gewöhnliches Zifferblatt mit Zahlen von 1 bis 12, und wo ein Teil des Tages beginnt, steht sein Symbol. Die Bögen am Rand zeigen, wie lange er dauert. Ein Blick genügt, und du weißt, was jetzt dran ist, wie lange noch und was danach kommt.
+Teile deinen Tag in Zeitfenster: Fokus für schwierige Aufgaben, Pause, Familie, Lesen, Ruhe. Es ist ein gewöhnliches Zifferblatt mit Zahlen von 1 bis 12, und die Farbe jeder Zahl zeigt, wofür diese Stunde da ist. Die Bögen am Rand zeigen, wie lange jeder Teil des Tages dauert. Ein Blick genügt, und du weißt, was jetzt dran ist, wie lange noch und was danach kommt.
 
 • 8 Zeitfenster mit eigenen Tagen und Uhrzeiten, auch über Mitternacht
-• 5 Arten von Zeit, jede mit Symbol und Farbe
+• 5 Arten von Zeit, jede mit eigener Farbe
 • Ein eigenes Ziel pro Fenster, bis zu 12 Zeichen
 • Restzeit in Worten („40 min, bis 13:00“) und als leuchtende Minutenstriche, die nacheinander erlöschen
 • Hinweis, zum Ende zu kommen, mit Countdown: 5, 10, 15 oder 30 Minuten vorher
@@ -100,10 +100,10 @@ Unabhängiges Projekt, nicht mit Garmin verbunden.
 ## UK
 **Коротко:** Аналоговий циферблат, який показує, для чого ця частина дня.
 
-Поділіть день на вікна: фокус для складних завдань, перерва, родина, читання, відпочинок. Це звичайний циферблат із цифрами від 1 до 12, а там, де починається частина дня, стоїть її символ. Дуги по краю показують, скільки вона триває. Одразу видно, що робити зараз, скільки є часу і що буде далі.
+Поділіть день на вікна: фокус для складних завдань, перерва, родина, читання, відпочинок. Це звичайний циферблат із цифрами від 1 до 12, а колір кожної цифри показує, для чого ця година. Дуги по краю показують, скільки триває кожна частина дня. Одразу видно, що робити зараз, скільки є часу і що буде далі.
 
 • 8 вікон із власними днями та годинами, також через північ
-• 5 видів часу, кожен із символом і кольором
+• 5 видів часу, кожен має свій колір
 • Власна ціль для кожного вікна, до 12 символів
 • Скільки лишилося: словами («40 min, until 13:00») і хвилинними поділками, що гаснуть одна за одною
 • Підказка, що час завершувати, зі зворотним відліком: за 5, 10, 15 або 30 хвилин до кінця

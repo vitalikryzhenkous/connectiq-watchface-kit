@@ -18,7 +18,7 @@ LANGS = ("eng", "rus", "pol", "deu")
 
 
 def texts(calls):
-    return [c[4] for c in calls if c[0] == "drawText" and c[3] not in ("Icons", "Hours")]
+    return [c[4] for c in calls if c[0] == "drawText" and c[3] != "Hours"]
 
 
 def colors():
@@ -31,11 +31,15 @@ def hint(calls):
 
 
 def dial(calls):
-    """Symbols and numbers around the dial: {hour 1-12: text}."""
-    out = {}
+    """Numbers around the dial: {hour 1-12: kind of time by its color, "-" for white}."""
+    out, color = {}, None
     for c in calls:
-        if c[0] == "drawText" and c[3] in ("Icons", "Hours"):
-            out[round(math.degrees(math.atan2(c[1] - 120, 120 - (c[2] + 11))) / 30) % 12 or 12] = c[4]
+        if c[0] == "setColor":
+            color = c[1]
+        elif c[0] == "drawText" and c[3] == "Hours":
+            h = round(math.degrees(math.atan2(c[1] - 120, 120 - (c[2] + 13))) / 30) % 12 or 12
+            assert c[4] == str(h)
+            out[h] = "-" if color == 0xFFFFFF else "FBHRS"[colors().index(color)]
     return out
 
 
@@ -99,7 +103,7 @@ def test_hint_modes():
 def test_own_goal_and_12h():
     calls = view("13:00", is24=False, Goal3="Написати звіт!")
     assert hint(calls) == ["Написати зві", "4 h", "until 5:00"]
-    assert dial(calls)[1] == "A" and dial(calls)[3] == "3"
+    assert dial(calls)[1] == "F" and dial(calls)[5] == "-"
 
 
 def test_outside_windows_only_the_plan():
@@ -118,35 +122,41 @@ def test_broken_properties_do_not_crash():
     assert hint(calls) == ["CHECK HOURS 2"]
 
 
-def test_one_symbol_where_a_window_starts():
-    want = {i: str(i) for i in range(1, 13)}
-    # focus runs, break at 12, focus at 13, family at 18, reading at 21; the rest from 22 is past the 12 hours
-    assert dial(view("10:10", Hint=2)) == want | {10: "A", 12: "B", 1: "A", 6: "C", 9: "D"}
-    assert dial(view("17:30", Hint=2)) == want | {6: "C", 9: "D", 10: "E"}  # not "17"
-    assert dial(view("23:30", Hint=2)) == want | {11: "E", 9: "A"}
-    assert dial(view("21:30", day=FRI, Hint=2)) == want | {9: "D", 10: "E"}
+def row(calls):
+    """Kinds of the hours 1 to 12: Focus, Break, Home, Reading, Sleep."""
+    return "".join(dial(calls)[h] for h in range(1, 13))
 
 
-def test_windows_of_one_kind_in_a_row_share_a_symbol():
-    row = FREE | {"Days1": 1, "Hours1": "9-10", "Kind1": 0, "Days2": 1, "Hours2": "10-11", "Kind2": 0,
-                  "Days3": 1, "Hours3": "11-12", "Kind3": 1, "Hint": 2}
-    d = dial(view("08:00", **row))
-    assert (d[9], d[10], d[11]) == ("A", "10", "B")
+def test_numbers_have_the_color_of_their_window():
+    # focus runs, break 12-13, focus 13-17, family 18-21, reading 21-22
+    assert row(view("10:10", Hint=2)) == "FFFF-HHHRFFB"
+    assert row(view("17:30", Hint=2)) == "SSSS-HHHRSSS"
+    assert row(view("23:30", Hint=2)) == "SSSSSS--FFSS"
+
+
+def test_color_of_an_hour_with_two_windows():
+    two = FREE | {"Days1": 1, "Hours1": "9:00-10:15", "Kind1": 0, "Days2": 1, "Hours2": "10:15-11:30", "Kind2": 1,
+                  "Hint": 2}
+    assert row(view("08:00", **two)) == "--------FBB-"  # the longer part of the hour, half an hour is enough
+    assert row(view("10:05", **two)) == "---------FB-"  # the running window comes first
+    assert row(view("10:20", **two)) == "---------BB-"
+    two["Hours1"], two["Hours2"] = "9:00-9:30", "9:30-10:00"
+    assert row(view("08:00", **two)) == "--------F---"  # equal parts: the first one
 
 
 def test_without_windows_an_ordinary_watch():
     calls = view("10:10", **FREE)
-    assert dial(calls) == {i: str(i) for i in range(1, 13)}
+    assert dial(calls) == {i: "-" for i in range(1, 13)}
     assert hint(calls) == [] and not [c for c in calls if c[0] == "drawArc"]
     assert not set(colors()) & {c[1] for c in calls if c[0] == "setColor"}
 
 
 def test_plan_steps_into_tomorrow():
     only_monday = FREE | {"Days1": 3 + MON, "Hours1": "01:00-02:00", "Hint": 2}
-    assert dial(view("20:00", day=SUN, **only_monday))[1] == "A"
-    assert dial(view("20:00", day=MON, **only_monday))[1] == "1"
+    assert dial(view("20:00", day=SUN, **only_monday))[1] == "F"
+    assert dial(view("20:00", day=MON, **only_monday))[1] == "-"
     only_monday["Hours1"] = "01:30-01:45"  # starts inside the hour
-    assert dial(view("20:00", day=SUN, **only_monday))[1] == "A"
+    assert dial(view("20:00", day=SUN, **only_monday))[1] == "F"
 
 
 def test_thick_arc_runs_from_now_to_the_end():
@@ -247,7 +257,7 @@ def test_hands_rarely_cover_the_hint():
     covered = []
     for calls in views:
         cut = max(i for i, c in enumerate(calls) if c[0] == "drawText") + 1
-        boxes = [c for c in calls if c[0] == "drawText" and c[3] not in ("Icons", "Hours")]
+        boxes = [c for c in calls if c[0] == "drawText" and c[3] != "Hours"]
         pixels = lambda part: pc.render([["setColor", 0, 0], ["clear"], *part])
         hint = pixels([["setColor", 0xFFFFFF, 0], *boxes]).getchannel("R").point(lambda v: 255 if v else 0)
         hands = pixels(calls[cut:]).getchannel("R").point(lambda v: 255 if v else 0)

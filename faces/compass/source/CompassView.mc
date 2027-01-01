@@ -14,7 +14,6 @@ class CompassView extends WatchUi.WatchFace {
     const START_MIN = 5;    // "only at the start": how long the hint stays
 
     const KINDS = 5;
-    const ICONS = ["A", "B", "C", "D", "E"];
     // One bright color per kind, the same now and later: on a reflective screen dark shades sink into the black.
     // How they were chosen: scripts/mip_colors.py
     const COLORS = [0xFF5500, 0xFFFF00, 0x00FF55, 0x55FFFF, 0xAA55FF];
@@ -38,7 +37,7 @@ class CompassView extends WatchUi.WatchFace {
     const HUB = 8;
     const RING = 115;
     const MARKS = 110;      // outer end of the minute marks
-    const HOURS = 88;       // from the center to the middle of the numbers and symbols
+    const HOURS = 88;       // from the center to the middle of the numbers
     const EDGE = 7;         // without a plan the marks and numbers move out to where it was
     const HOUR_HAND = 74;
     const MIN_HAND = 102;
@@ -46,7 +45,6 @@ class CompassView extends WatchUi.WatchFace {
 
     private var _fLabel = null;
     private var _fClock = null;
-    private var _fIcons = null;
     private var _fHours = null;
     private var _cx = 120;
     private var _cy = 120;
@@ -82,7 +80,6 @@ class CompassView extends WatchUi.WatchFace {
     function onLayout(dc) {
         _fLabel = WatchUi.loadResource(Rez.Fonts.Label);
         _fClock = WatchUi.loadResource(Rez.Fonts.Clock);
-        _fIcons = WatchUi.loadResource(Rez.Fonts.Icons);
         _cx = dc.getWidth() / 2;
         _cy = dc.getHeight() / 2;
         _fHours = WatchUi.loadResource(Rez.Fonts.Hours);
@@ -195,7 +192,7 @@ class CompassView extends WatchUi.WatchFace {
 
         var lines = hint(run, now, is24);
         var box = place(dc, lines);
-        drawHours(dc, clock.hour, box);
+        drawHours(dc, clock.hour, current, box);
         _tick = null;
         drawHint(dc, lines, box, (now + left) * 60);
         if (_tick != null) {
@@ -283,9 +280,8 @@ class CompassView extends WatchUi.WatchFace {
         return (450 - (minutes % 720) / 2.0 + 360).toNumber() % 360;
     }
 
-    // An ordinary dial, 1 to 12. Where a window starts its symbol takes the place of the number,
-    // the running window has it at the current hour.
-    private function drawHours(dc, hour, box) {
+    // An ordinary dial, 1 to 12. Each number has the color of the window that fills its hour, free hours are white.
+    private function drawHours(dc, hour, current, box) {
         var tr = Graphics.COLOR_TRANSPARENT;
         for (var n = 0; n < 12; n++) {
             var h = (hour + n + 11) % 12 + 1;
@@ -296,15 +292,9 @@ class CompassView extends WatchUi.WatchFace {
                     && y > box[1] - box[3] - 7 && y < box[1] + box[3] + 7) {
                 continue;
             }
-            var w = Schedule.startsAt(_windows, _steps, n);
-            if (w >= 0) {
-                var kind = _windows[w][Schedule.KIND];
-                dc.setColor(COLORS[kind], tr);
-                dc.drawText(x, y - 11, _fIcons, ICONS[kind], Graphics.TEXT_JUSTIFY_CENTER);
-            } else {
-                dc.setColor(HAND, tr);
-                dc.drawText(x, y - 11, _fHours, "" + h, Graphics.TEXT_JUSTIFY_CENTER);
-            }
+            var w = (n == 0 && current >= 0) ? current : Schedule.mostOf(_windows, _steps, n);
+            dc.setColor(w < 0 ? HAND : COLORS[_windows[w][Schedule.KIND]], tr);
+            dc.drawText(x, y - 13, _fHours, "" + h, Graphics.TEXT_JUSTIFY_CENTER);
         }
     }
 
