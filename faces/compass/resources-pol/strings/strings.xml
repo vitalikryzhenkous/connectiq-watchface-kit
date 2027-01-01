@@ -1,0 +1,67 @@
+<strings>
+    <string id="AppName">COMPASS</string>
+    <string id="HintFocus">SKUPIENIE</string>
+    <string id="HintBreak">PRZERWA</string>
+    <string id="HintFamily">RODZINA</string>
+    <string id="HintReading">CZYTANIE</string>
+    <string id="HintRest">ODPOCZYNEK</string>
+    <string id="HintWrap">KOŃCZ</string>
+    <string id="HintCheck">SPRAWDŹ</string>
+    <string id="HintTitle">Cel i czas cyfrowy na tarczy</string>
+    <string id="HintAlways">Przez całe okno</string>
+    <string id="HintStart">Pierwsze 5 minut i przed końcem</string>
+    <string id="HintNever">Nigdy</string>
+    <string id="WrapTitle">„Kończ” przed końcem okna</string>
+    <string id="Off">Wyłączone</string>
+    <string id="Min5">5 minut</string>
+    <string id="Min10">10 minut</string>
+    <string id="Min15">15 minut</string>
+    <string id="Min30">30 minut</string>
+    <string id="Daily">Codziennie</string>
+    <string id="Weekdays">Od poniedziałku do piątku</string>
+    <string id="Weekends">Sobota i niedziela</string>
+    <string id="Mon">Poniedziałek</string>
+    <string id="Tue">Wtorek</string>
+    <string id="Wed">Środa</string>
+    <string id="Thu">Czwartek</string>
+    <string id="Fri">Piątek</string>
+    <string id="Sat">Sobota</string>
+    <string id="Sun">Niedziela</string>
+    <string id="KindFocus">Skupienie: trudne zadania (góra)</string>
+    <string id="KindBreak">Przerwa (słońce)</string>
+    <string id="KindFamily">Rodzina i dom (dom)</string>
+    <string id="KindReading">Czytanie i nauka (książka)</string>
+    <string id="KindRest">Odpoczynek i sen (księżyc)</string>
+    <string id="Days1Title">Okno 1: dni</string>
+    <string id="Hours1Title">Okno 1: godziny, np. 09:00-12:00</string>
+    <string id="Kind1Title">Okno 1: rodzaj czasu</string>
+    <string id="Goal1Title">Okno 1: własny cel (do 12 znaków, puste = domyślny)</string>
+    <string id="Days2Title">Okno 2: dni</string>
+    <string id="Hours2Title">Okno 2: godziny, np. 09:00-12:00</string>
+    <string id="Kind2Title">Okno 2: rodzaj czasu</string>
+    <string id="Goal2Title">Okno 2: własny cel (do 12 znaków, puste = domyślny)</string>
+    <string id="Days3Title">Okno 3: dni</string>
+    <string id="Hours3Title">Okno 3: godziny, np. 09:00-12:00</string>
+    <string id="Kind3Title">Okno 3: rodzaj czasu</string>
+    <string id="Goal3Title">Okno 3: własny cel (do 12 znaków, puste = domyślny)</string>
+    <string id="Days4Title">Okno 4: dni</string>
+    <string id="Hours4Title">Okno 4: godziny, np. 09:00-12:00</string>
+    <string id="Kind4Title">Okno 4: rodzaj czasu</string>
+    <string id="Goal4Title">Okno 4: własny cel (do 12 znaków, puste = domyślny)</string>
+    <string id="Days5Title">Okno 5: dni</string>
+    <string id="Hours5Title">Okno 5: godziny, np. 09:00-12:00</string>
+    <string id="Kind5Title">Okno 5: rodzaj czasu</string>
+    <string id="Goal5Title">Okno 5: własny cel (do 12 znaków, puste = domyślny)</string>
+    <string id="Days6Title">Okno 6: dni</string>
+    <string id="Hours6Title">Okno 6: godziny, np. 09:00-12:00</string>
+    <string id="Kind6Title">Okno 6: rodzaj czasu</string>
+    <string id="Goal6Title">Okno 6: własny cel (do 12 znaków, puste = domyślny)</string>
+    <string id="Days7Title">Okno 7: dni</string>
+    <string id="Hours7Title">Okno 7: godziny, np. 09:00-12:00</string>
+    <string id="Kind7Title">Okno 7: rodzaj czasu</string>
+    <string id="Goal7Title">Okno 7: własny cel (do 12 znaków, puste = domyślny)</string>
+    <string id="Days8Title">Okno 8: dni</string>
+    <string id="Hours8Title">Okno 8: godziny, np. 09:00-12:00</string>
+    <string id="Kind8Title">Okno 8: rodzaj czasu</string>
+    <string id="Goal8Title">Okno 8: własny cel (do 12 znaków, puste = domyślny)</string>
+</strings>

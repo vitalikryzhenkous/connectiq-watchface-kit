@@ -1,0 +1,38 @@
+<properties>
+    <!-- 0 always, 1 first minutes of a window, 2 never -->
+    <property id="Hint" type="number">0</property>
+    <!-- minutes before the end of a window, 0 = off -->
+    <property id="WrapUp" type="number">10</property>
+    <property id="Days1" type="number">2</property>
+    <property id="Hours1" type="string">09:00-12:00</property>
+    <property id="Kind1" type="number">0</property>
+    <property id="Goal1" type="string"></property>
+    <property id="Days2" type="number">2</property>
+    <property id="Hours2" type="string">12:00-13:00</property>
+    <property id="Kind2" type="number">1</property>
+    <property id="Goal2" type="string"></property>
+    <property id="Days3" type="number">2</property>
+    <property id="Hours3" type="string">13:00-17:00</property>
+    <property id="Kind3" type="number">0</property>
+    <property id="Goal3" type="string"></property>
+    <property id="Days4" type="number">1</property>
+    <property id="Hours4" type="string">18:00-21:00</property>
+    <property id="Kind4" type="number">2</property>
+    <property id="Goal4" type="string"></property>
+    <property id="Days5" type="number">1</property>
+    <property id="Hours5" type="string">21:00-22:00</property>
+    <property id="Kind5" type="number">3</property>
+    <property id="Goal5" type="string"></property>
+    <property id="Days6" type="number">1</property>
+    <property id="Hours6" type="string">22:00-07:00</property>
+    <property id="Kind6" type="number">4</property>
+    <property id="Goal6" type="string"></property>
+    <property id="Days7" type="number">0</property>
+    <property id="Hours7" type="string"></property>
+    <property id="Kind7" type="number">0</property>
+    <property id="Goal7" type="string"></property>
+    <property id="Days8" type="number">0</property>
+    <property id="Hours8" type="string"></property>
+    <property id="Kind8" type="number">0</property>
+    <property id="Goal8" type="string"></property>
+</properties>

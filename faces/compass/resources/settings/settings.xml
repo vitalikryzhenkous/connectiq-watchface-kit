@@ -1,0 +1,258 @@
+<settings>
+    <setting propertyKey="@Properties.Hint" title="@Strings.HintTitle">
+        <settingConfig type="list">
+            <listEntry value="0">@Strings.HintAlways</listEntry>
+            <listEntry value="1">@Strings.HintStart</listEntry>
+            <listEntry value="2">@Strings.HintNever</listEntry>
+        </settingConfig>
+    </setting>
+    <setting propertyKey="@Properties.WrapUp" title="@Strings.WrapTitle">
+        <settingConfig type="list">
+            <listEntry value="0">@Strings.Off</listEntry>
+            <listEntry value="5">@Strings.Min5</listEntry>
+            <listEntry value="10">@Strings.Min10</listEntry>
+            <listEntry value="15">@Strings.Min15</listEntry>
+            <listEntry value="30">@Strings.Min30</listEntry>
+        </settingConfig>
+    </setting>
+    <setting propertyKey="@Properties.Days1" title="@Strings.Days1Title">
+        <settingConfig type="list">
+            <listEntry value="0">@Strings.Off</listEntry>
+            <listEntry value="1">@Strings.Daily</listEntry>
+            <listEntry value="2">@Strings.Weekdays</listEntry>
+            <listEntry value="3">@Strings.Weekends</listEntry>
+            <listEntry value="5">@Strings.Mon</listEntry>
+            <listEntry value="6">@Strings.Tue</listEntry>
+            <listEntry value="7">@Strings.Wed</listEntry>
+            <listEntry value="8">@Strings.Thu</listEntry>
+            <listEntry value="9">@Strings.Fri</listEntry>
+            <listEntry value="10">@Strings.Sat</listEntry>
+            <listEntry value="4">@Strings.Sun</listEntry>
+        </settingConfig>
+    </setting>
+    <setting propertyKey="@Properties.Hours1" title="@Strings.Hours1Title">
+        <settingConfig type="alphaNumeric" maxLength="13"/>
+    </setting>
+    <setting propertyKey="@Properties.Kind1" title="@Strings.Kind1Title">
+        <settingConfig type="list">
+            <listEntry value="0">@Strings.KindFocus</listEntry>
+            <listEntry value="1">@Strings.KindBreak</listEntry>
+            <listEntry value="2">@Strings.KindFamily</listEntry>
+            <listEntry value="3">@Strings.KindReading</listEntry>
+            <listEntry value="4">@Strings.KindRest</listEntry>
+        </settingConfig>
+    </setting>
+    <setting propertyKey="@Properties.Goal1" title="@Strings.Goal1Title">
+        <settingConfig type="alphaNumeric" maxLength="12"/>
+    </setting>
+    <setting propertyKey="@Properties.Days2" title="@Strings.Days2Title">
+        <settingConfig type="list">
+            <listEntry value="0">@Strings.Off</listEntry>
+            <listEntry value="1">@Strings.Daily</listEntry>
+            <listEntry value="2">@Strings.Weekdays</listEntry>
+            <listEntry value="3">@Strings.Weekends</listEntry>
+            <listEntry value="5">@Strings.Mon</listEntry>
+            <listEntry value="6">@Strings.Tue</listEntry>
+            <listEntry value="7">@Strings.Wed</listEntry>
+            <listEntry value="8">@Strings.Thu</listEntry>
+            <listEntry value="9">@Strings.Fri</listEntry>
+            <listEntry value="10">@Strings.Sat</listEntry>
+            <listEntry value="4">@Strings.Sun</listEntry>
+        </settingConfig>
+    </setting>
+    <setting propertyKey="@Properties.Hours2" title="@Strings.Hours2Title">
+        <settingConfig type="alphaNumeric" maxLength="13"/>
+    </setting>
+    <setting propertyKey="@Properties.Kind2" title="@Strings.Kind2Title">
+        <settingConfig type="list">
+            <listEntry value="0">@Strings.KindFocus</listEntry>
+            <listEntry value="1">@Strings.KindBreak</listEntry>
+            <listEntry value="2">@Strings.KindFamily</listEntry>
+            <listEntry value="3">@Strings.KindReading</listEntry>
+            <listEntry value="4">@Strings.KindRest</listEntry>
+        </settingConfig>
+    </setting>
+    <setting propertyKey="@Properties.Goal2" title="@Strings.Goal2Title">
+        <settingConfig type="alphaNumeric" maxLength="12"/>
+    </setting>
+    <setting propertyKey="@Properties.Days3" title="@Strings.Days3Title">
+        <settingConfig type="list">
+            <listEntry value="0">@Strings.Off</listEntry>
+            <listEntry value="1">@Strings.Daily</listEntry>
+            <listEntry value="2">@Strings.Weekdays</listEntry>
+            <listEntry value="3">@Strings.Weekends</listEntry>
+            <listEntry value="5">@Strings.Mon</listEntry>
+            <listEntry value="6">@Strings.Tue</listEntry>
+            <listEntry value="7">@Strings.Wed</listEntry>
+            <listEntry value="8">@Strings.Thu</listEntry>
+            <listEntry value="9">@Strings.Fri</listEntry>
+            <listEntry value="10">@Strings.Sat</listEntry>
+            <listEntry value="4">@Strings.Sun</listEntry>
+        </settingConfig>
+    </setting>
+    <setting propertyKey="@Properties.Hours3" title="@Strings.Hours3Title">
+        <settingConfig type="alphaNumeric" maxLength="13"/>
+    </setting>
+    <setting propertyKey="@Properties.Kind3" title="@Strings.Kind3Title">
+        <settingConfig type="list">
+            <listEntry value="0">@Strings.KindFocus</listEntry>
+            <listEntry value="1">@Strings.KindBreak</listEntry>
+            <listEntry value="2">@Strings.KindFamily</listEntry>
+            <listEntry value="3">@Strings.KindReading</listEntry>
+            <listEntry value="4">@Strings.KindRest</listEntry>
+        </settingConfig>
+    </setting>
+    <setting propertyKey="@Properties.Goal3" title="@Strings.Goal3Title">
+        <settingConfig type="alphaNumeric" maxLength="12"/>
+    </setting>
+    <setting propertyKey="@Properties.Days4" title="@Strings.Days4Title">
+        <settingConfig type="list">
+            <listEntry value="0">@Strings.Off</listEntry>
+            <listEntry value="1">@Strings.Daily</listEntry>
+            <listEntry value="2">@Strings.Weekdays</listEntry>
+            <listEntry value="3">@Strings.Weekends</listEntry>
+            <listEntry value="5">@Strings.Mon</listEntry>
+            <listEntry value="6">@Strings.Tue</listEntry>
+            <listEntry value="7">@Strings.Wed</listEntry>
+            <listEntry value="8">@Strings.Thu</listEntry>
+            <listEntry value="9">@Strings.Fri</listEntry>
+            <listEntry value="10">@Strings.Sat</listEntry>
+            <listEntry value="4">@Strings.Sun</listEntry>
+        </settingConfig>
+    </setting>
+    <setting propertyKey="@Properties.Hours4" title="@Strings.Hours4Title">
+        <settingConfig type="alphaNumeric" maxLength="13"/>
+    </setting>
+    <setting propertyKey="@Properties.Kind4" title="@Strings.Kind4Title">
+        <settingConfig type="list">
+            <listEntry value="0">@Strings.KindFocus</listEntry>
+            <listEntry value="1">@Strings.KindBreak</listEntry>
+            <listEntry value="2">@Strings.KindFamily</listEntry>
+            <listEntry value="3">@Strings.KindReading</listEntry>
+            <listEntry value="4">@Strings.KindRest</listEntry>
+        </settingConfig>
+    </setting>
+    <setting propertyKey="@Properties.Goal4" title="@Strings.Goal4Title">
+        <settingConfig type="alphaNumeric" maxLength="12"/>
+    </setting>
+    <setting propertyKey="@Properties.Days5" title="@Strings.Days5Title">
+        <settingConfig type="list">
+            <listEntry value="0">@Strings.Off</listEntry>
+            <listEntry value="1">@Strings.Daily</listEntry>
+            <listEntry value="2">@Strings.Weekdays</listEntry>
+            <listEntry value="3">@Strings.Weekends</listEntry>
+            <listEntry value="5">@Strings.Mon</listEntry>
+            <listEntry value="6">@Strings.Tue</listEntry>
+            <listEntry value="7">@Strings.Wed</listEntry>
+            <listEntry value="8">@Strings.Thu</listEntry>
+            <listEntry value="9">@Strings.Fri</listEntry>
+            <listEntry value="10">@Strings.Sat</listEntry>
+            <listEntry value="4">@Strings.Sun</listEntry>
+        </settingConfig>
+    </setting>
+    <setting propertyKey="@Properties.Hours5" title="@Strings.Hours5Title">
+        <settingConfig type="alphaNumeric" maxLength="13"/>
+    </setting>
+    <setting propertyKey="@Properties.Kind5" title="@Strings.Kind5Title">
+        <settingConfig type="list">
+            <listEntry value="0">@Strings.KindFocus</listEntry>
+            <listEntry value="1">@Strings.KindBreak</listEntry>
+            <listEntry value="2">@Strings.KindFamily</listEntry>
+            <listEntry value="3">@Strings.KindReading</listEntry>
+            <listEntry value="4">@Strings.KindRest</listEntry>
+        </settingConfig>
+    </setting>
+    <setting propertyKey="@Properties.Goal5" title="@Strings.Goal5Title">
+        <settingConfig type="alphaNumeric" maxLength="12"/>
+    </setting>
+    <setting propertyKey="@Properties.Days6" title="@Strings.Days6Title">
+        <settingConfig type="list">
+            <listEntry value="0">@Strings.Off</listEntry>
+            <listEntry value="1">@Strings.Daily</listEntry>
+            <listEntry value="2">@Strings.Weekdays</listEntry>
+            <listEntry value="3">@Strings.Weekends</listEntry>
+            <listEntry value="5">@Strings.Mon</listEntry>
+            <listEntry value="6">@Strings.Tue</listEntry>
+            <listEntry value="7">@Strings.Wed</listEntry>
+            <listEntry value="8">@Strings.Thu</listEntry>
+            <listEntry value="9">@Strings.Fri</listEntry>
+            <listEntry value="10">@Strings.Sat</listEntry>
+            <listEntry value="4">@Strings.Sun</listEntry>
+        </settingConfig>
+    </setting>
+    <setting propertyKey="@Properties.Hours6" title="@Strings.Hours6Title">
+        <settingConfig type="alphaNumeric" maxLength="13"/>
+    </setting>
+    <setting propertyKey="@Properties.Kind6" title="@Strings.Kind6Title">
+        <settingConfig type="list">
+            <listEntry value="0">@Strings.KindFocus</listEntry>
+            <listEntry value="1">@Strings.KindBreak</listEntry>
+            <listEntry value="2">@Strings.KindFamily</listEntry>
+            <listEntry value="3">@Strings.KindReading</listEntry>
+            <listEntry value="4">@Strings.KindRest</listEntry>
+        </settingConfig>
+    </setting>
+    <setting propertyKey="@Properties.Goal6" title="@Strings.Goal6Title">
+        <settingConfig type="alphaNumeric" maxLength="12"/>
+    </setting>
+    <setting propertyKey="@Properties.Days7" title="@Strings.Days7Title">
+        <settingConfig type="list">
+            <listEntry value="0">@Strings.Off</listEntry>
+            <listEntry value="1">@Strings.Daily</listEntry>
+            <listEntry value="2">@Strings.Weekdays</listEntry>
+            <listEntry value="3">@Strings.Weekends</listEntry>
+            <listEntry value="5">@Strings.Mon</listEntry>
+            <listEntry value="6">@Strings.Tue</listEntry>
+            <listEntry value="7">@Strings.Wed</listEntry>
+            <listEntry value="8">@Strings.Thu</listEntry>
+            <listEntry value="9">@Strings.Fri</listEntry>
+            <listEntry value="10">@Strings.Sat</listEntry>
+            <listEntry value="4">@Strings.Sun</listEntry>
+        </settingConfig>
+    </setting>
+    <setting propertyKey="@Properties.Hours7" title="@Strings.Hours7Title">
+        <settingConfig type="alphaNumeric" maxLength="13"/>
+    </setting>
+    <setting propertyKey="@Properties.Kind7" title="@Strings.Kind7Title">
+        <settingConfig type="list">
+            <listEntry value="0">@Strings.KindFocus</listEntry>
+            <listEntry value="1">@Strings.KindBreak</listEntry>
+            <listEntry value="2">@Strings.KindFamily</listEntry>
+            <listEntry value="3">@Strings.KindReading</listEntry>
+            <listEntry value="4">@Strings.KindRest</listEntry>
+        </settingConfig>
+    </setting>
+    <setting propertyKey="@Properties.Goal7" title="@Strings.Goal7Title">
+        <settingConfig type="alphaNumeric" maxLength="12"/>
+    </setting>
+    <setting propertyKey="@Properties.Days8" title="@Strings.Days8Title">
+        <settingConfig type="list">
+            <listEntry value="0">@Strings.Off</listEntry>
+            <listEntry value="1">@Strings.Daily</listEntry>
+            <listEntry value="2">@Strings.Weekdays</listEntry>
+            <listEntry value="3">@Strings.Weekends</listEntry>
+            <listEntry value="5">@Strings.Mon</listEntry>
+            <listEntry value="6">@Strings.Tue</listEntry>
+            <listEntry value="7">@Strings.Wed</listEntry>
+            <listEntry value="8">@Strings.Thu</listEntry>
+            <listEntry value="9">@Strings.Fri</listEntry>
+            <listEntry value="10">@Strings.Sat</listEntry>
+            <listEntry value="4">@Strings.Sun</listEntry>
+        </settingConfig>
+    </setting>
+    <setting propertyKey="@Properties.Hours8" title="@Strings.Hours8Title">
+        <settingConfig type="alphaNumeric" maxLength="13"/>
+    </setting>
+    <setting propertyKey="@Properties.Kind8" title="@Strings.Kind8Title">
+        <settingConfig type="list">
+            <listEntry value="0">@Strings.KindFocus</listEntry>
+            <listEntry value="1">@Strings.KindBreak</listEntry>
+            <listEntry value="2">@Strings.KindFamily</listEntry>
+            <listEntry value="3">@Strings.KindReading</listEntry>
+            <listEntry value="4">@Strings.KindRest</listEntry>
+        </settingConfig>
+    </setting>
+    <setting propertyKey="@Properties.Goal8" title="@Strings.Goal8Title">
+        <settingConfig type="alphaNumeric" maxLength="12"/>
+    </setting>
+</settings>

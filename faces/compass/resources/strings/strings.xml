@@ -1,0 +1,67 @@
+<strings>
+    <string id="AppName">COMPASS</string>
+    <string id="HintFocus">FOCUS</string>
+    <string id="HintBreak">BREAK</string>
+    <string id="HintFamily">FAMILY</string>
+    <string id="HintReading">READING</string>
+    <string id="HintRest">REST</string>
+    <string id="HintWrap">WRAP UP</string>
+    <string id="HintCheck">CHECK HOURS</string>
+    <string id="HintTitle">Goal and digital time on the face</string>
+    <string id="HintAlways">During the whole window</string>
+    <string id="HintStart">First 5 minutes and before the end</string>
+    <string id="HintNever">Never</string>
+    <string id="WrapTitle">"Wrap up" before the end of a window</string>
+    <string id="Off">Off</string>
+    <string id="Min5">5 minutes</string>
+    <string id="Min10">10 minutes</string>
+    <string id="Min15">15 minutes</string>
+    <string id="Min30">30 minutes</string>
+    <string id="Daily">Every day</string>
+    <string id="Weekdays">Monday to Friday</string>
+    <string id="Weekends">Saturday and Sunday</string>
+    <string id="Mon">Monday</string>
+    <string id="Tue">Tuesday</string>
+    <string id="Wed">Wednesday</string>
+    <string id="Thu">Thursday</string>
+    <string id="Fri">Friday</string>
+    <string id="Sat">Saturday</string>
+    <string id="Sun">Sunday</string>
+    <string id="KindFocus">Focus: hard tasks (mountain)</string>
+    <string id="KindBreak">Break (sun)</string>
+    <string id="KindFamily">Family and home (house)</string>
+    <string id="KindReading">Reading and learning (book)</string>
+    <string id="KindRest">Rest and sleep (moon)</string>
+    <string id="Days1Title">Window 1: days</string>
+    <string id="Hours1Title">Window 1: hours, e.g. 09:00-12:00</string>
+    <string id="Kind1Title">Window 1: kind of time</string>
+    <string id="Goal1Title">Window 1: your goal (max 12, empty = default)</string>
+    <string id="Days2Title">Window 2: days</string>
+    <string id="Hours2Title">Window 2: hours, e.g. 09:00-12:00</string>
+    <string id="Kind2Title">Window 2: kind of time</string>
+    <string id="Goal2Title">Window 2: your goal (max 12, empty = default)</string>
+    <string id="Days3Title">Window 3: days</string>
+    <string id="Hours3Title">Window 3: hours, e.g. 09:00-12:00</string>
+    <string id="Kind3Title">Window 3: kind of time</string>
+    <string id="Goal3Title">Window 3: your goal (max 12, empty = default)</string>
+    <string id="Days4Title">Window 4: days</string>
+    <string id="Hours4Title">Window 4: hours, e.g. 09:00-12:00</string>
+    <string id="Kind4Title">Window 4: kind of time</string>
+    <string id="Goal4Title">Window 4: your goal (max 12, empty = default)</string>
+    <string id="Days5Title">Window 5: days</string>
+    <string id="Hours5Title">Window 5: hours, e.g. 09:00-12:00</string>
+    <string id="Kind5Title">Window 5: kind of time</string>
+    <string id="Goal5Title">Window 5: your goal (max 12, empty = default)</string>
+    <string id="Days6Title">Window 6: days</string>
+    <string id="Hours6Title">Window 6: hours, e.g. 09:00-12:00</string>
+    <string id="Kind6Title">Window 6: kind of time</string>
+    <string id="Goal6Title">Window 6: your goal (max 12, empty = default)</string>
+    <string id="Days7Title">Window 7: days</string>
+    <string id="Hours7Title">Window 7: hours, e.g. 09:00-12:00</string>
+    <string id="Kind7Title">Window 7: kind of time</string>
+    <string id="Goal7Title">Window 7: your goal (max 12, empty = default)</string>
+    <string id="Days8Title">Window 8: days</string>
+    <string id="Hours8Title">Window 8: hours, e.g. 09:00-12:00</string>
+    <string id="Kind8Title">Window 8: kind of time</string>
+    <string id="Goal8Title">Window 8: your goal (max 12, empty = default)</string>
+</strings>
