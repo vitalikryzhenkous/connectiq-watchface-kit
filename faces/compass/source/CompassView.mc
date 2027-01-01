@@ -15,22 +15,20 @@ class CompassView extends WatchUi.WatchFace {
 
     const KINDS = 5;
     const ICONS = ["A", "B", "C", "D", "E"];
-    const COLORS = [0xFF5555, 0xFFAA00, 0x55FFAA, 0x55AAFF, 0xAAAAFF]; // now
-    const LATER = [0xAA0000, 0xAA5500, 0x00AA55, 0x0055AA, 0x5555AA];  // planned
-    const SHADE = [0x550000, 0x555500, 0x005500, 0x000055, 0x550055];  // sector behind the hands
+    // One bright color per kind, the same now and later: on a reflective screen dark shades sink into the black.
+    // How they were chosen: scripts/mip_colors.py
+    const COLORS = [0xFF5500, 0xFFFF00, 0x00FF55, 0x55FFFF, 0xAA55FF];
 
     const HAND = 0xFFFFFF;
     const TICK = 0xAAAAAA;
-    const IDLE = 0x555555;
 
     const HINT_ALWAYS = 0;
     const HINT_START = 1;
     const HINT_NEVER = 2;
 
     // How the dial shows what is left of the window
-    const LEFT_PLAN = 0;    // the end is marked on the plan along the edge
-    const LEFT_ARC = 1;     // last hour: an arc from the minute hand to the minute when it ends
-    const LEFT_SECTOR = 2;  // last hour: the same as a sector of the dial, under the hands
+    const LEFT_PLAN = 0;    // only the plan along the edge
+    const LEFT_MARKS = 1;   // last hour: the minute marks from the minute hand to the end are lit, one goes out every minute
 
     // Words on the hands: hour hand, minute hand. The last choice in the settings is the user's own.
     const WORDS = [["", ""], ["MEMENTO", "MORI"], ["MEMENTO", "VIVERE"], ["CARPE", "DIEM"], ["AMOR", "FATI"],
@@ -38,9 +36,10 @@ class CompassView extends WatchUi.WatchFace {
     const OWN_WORDS = 7;
 
     const HUB = 8;
-    const RING = 116;
-    const SECTOR = 77;     // inside the hour symbols
-    const HOURS = 90;       // from the center to the middle of the hour symbols
+    const RING = 115;
+    const MARKS = 110;      // outer end of the minute marks
+    const HOURS = 88;       // from the center to the middle of the numbers and symbols
+    const EDGE = 7;         // without a plan the marks and numbers move out to where it was
     const HOUR_HAND = 74;
     const MIN_HAND = 102;
     const TIP = 12;
@@ -48,9 +47,11 @@ class CompassView extends WatchUi.WatchFace {
     private var _fLabel = null;
     private var _fClock = null;
     private var _fIcons = null;
+    private var _fHours = null;
     private var _cx = 120;
     private var _cy = 120;
     private var _ticks = [];
+    private var _out = -1;          // how far the marks are moved out
 
     private var _windows = [];
     private var _badWindow = 0; // first window with hours that can't be read
@@ -70,7 +71,6 @@ class CompassView extends WatchUi.WatchFace {
     private var _asleep = false;
     private var _slow = false;      // no time for seconds while asleep
     private var _tick = null;       // the countdown: [x, y, width, height, second of the day when it ends]
-    private var _sector = null;     // [start minute, minutes, color]
     private var _hands = [0, 0];
     private var _handsCross = false;
 
@@ -85,12 +85,18 @@ class CompassView extends WatchUi.WatchFace {
         _fIcons = WatchUi.loadResource(Rez.Fonts.Icons);
         _cx = dc.getWidth() / 2;
         _cy = dc.getHeight() / 2;
+        _fHours = WatchUi.loadResource(Rez.Fonts.Hours);
+        _out = -1;
+    }
+
+    private function makeTicks(out) {
+        _out = out;
         _ticks = [];
         for (var i = 0; i < 60; i++) {
-            var a = i * Math.PI / 30;
-            var inner = (i % 5 == 0) ? 104 : 108;
-            _ticks.add([_cx + inner * Math.sin(a), _cy - inner * Math.cos(a),
-                        _cx + 111 * Math.sin(a), _cy - 111 * Math.cos(a)]);
+            var sin = Math.sin(i * Math.PI / 30);
+            var cos = Math.cos(i * Math.PI / 30);
+            var inner = MARKS + out - ((i % 5 == 0) ? 8 : 4);
+            _ticks.add([_cx + inner * sin, _cy - inner * cos, _cx + (MARKS + out) * sin, _cy - (MARKS + out) * cos]);
         }
     }
 
@@ -109,7 +115,7 @@ class CompassView extends WatchUi.WatchFace {
         _minText = WatchUi.loadResource(Rez.Strings.HintMinutes);
         _hint = readNumber("Hint", HINT_ALWAYS, HINT_NEVER);
         _wrap = readNumber("WrapUp", 10, 60);
-        _left = readNumber("TimeLeft", LEFT_PLAN, LEFT_SECTOR);
+        _left = readNumber("TimeLeft", LEFT_MARKS, LEFT_MARKS);
 
         var words = readNumber("Words", 0, OWN_WORDS);
         var pair = (words == OWN_WORDS) ? [readText("HourWord"), readText("MinuteWord")] : WORDS[words];
@@ -178,32 +184,18 @@ class CompassView extends WatchUi.WatchFace {
         var current = (run == null) ? -1 : run[0];
         var left = (run == null) ? 0 : run[2] - run[1];
         var color = (run == null) ? HAND : COLORS[_windows[current][Schedule.KIND]];
-        var lastHour = run != null && left <= 60;
         _hands = [(now % 720) * Math.PI / 360, clock.min * Math.PI / 30];
 
-        _sector = null;
-        if (lastHour && _left == LEFT_SECTOR) {
-            _sector = [clock.min, left, SHADE[_windows[current][Schedule.KIND]]];
-            drawSector(dc);
+        var out = Schedule.isFree(_steps) ? EDGE : 0;
+        if (out != _out) {
+            makeTicks(out);
         }
-        for (var i = 0; i < 60; i++) {
-            var t = _ticks[i];
-            dc.setPenWidth(i % 5 == 0 ? 3 : 1);
-            dc.setColor(i % 5 == 0 ? HAND : TICK, Graphics.COLOR_TRANSPARENT);
-            dc.drawLine(t[0], t[1], t[2], t[3]);
-        }
-        dc.setColor(IDLE, Graphics.COLOR_TRANSPARENT);
-        dc.setPenWidth(1);
-        dc.drawCircle(_cx, _cy, RING);
-        if (lastHour && _left == LEFT_ARC) {
-            drawMinutes(dc, clock.min, left, color);
-        } else {
-            drawPlan(dc, now, current);
-        }
+        drawMarks(dc, clock.min, (_left == LEFT_MARKS && left <= 60) ? left : 0, color);
+        drawPlan(dc, now, current);
 
         var lines = hint(run, now, is24);
         var box = place(dc, lines);
-        drawHours(dc, clock.hour, is24, current, box);
+        drawHours(dc, clock.hour, box);
         _tick = null;
         drawHint(dc, lines, box, (now + left) * 60);
         if (_tick != null) {
@@ -224,9 +216,6 @@ class CompassView extends WatchUi.WatchFace {
         dc.setClip(_tick[0], _tick[1], _tick[2], _tick[3]);
         dc.setColor(Graphics.COLOR_BLACK, Graphics.COLOR_BLACK);
         dc.clear();
-        if (_sector != null) {
-            drawSector(dc);
-        }
         drawSeconds(dc, System.getClockTime());
         if (_handsCross) {
             drawHands(dc);
@@ -252,31 +241,21 @@ class CompassView extends WatchUi.WatchFace {
         drawHand(dc, _hands[1], MIN_HAND, 5.5, 2.5, words ? _minWord : []);
     }
 
-    // From the minute hand to the minute when the window ends: the hand closes it
-    private function drawSector(dc) {
-        var pts = [[_cx, _cy]];
-        for (var m = 0; m <= _sector[1]; m++) {
-            var a = (_sector[0] + m) * Math.PI / 30;
-            pts.add([_cx + SECTOR * Math.sin(a), _cy - SECTOR * Math.cos(a)]);
-        }
-        dc.setColor(_sector[2], Graphics.COLOR_TRANSPARENT);
-        dc.fillPolygon(pts); // 62 points at most, the limit is 64
-    }
-
-    private function drawMinutes(dc, from, left, color) {
-        dc.setColor(color, Graphics.COLOR_TRANSPARENT);
-        dc.setPenWidth(7);
-        if (left == 60) {
-            dc.drawCircle(_cx, _cy, RING);
-        } else {
-            dc.drawArc(_cx, _cy, RING, Graphics.ARC_CLOCKWISE, degrees(from * 12), degrees((from + left) * 12));
+    // The minutes that are left are lit: from the minute hand to the minute when the window ends
+    private function drawMarks(dc, minute, left, color) {
+        for (var i = 0; i < 60; i++) {
+            var t = _ticks[i];
+            var ahead = (i + 59 - minute) % 60 + 1; // 1 to 60
+            var lit = ahead <= left;
+            dc.setPenWidth((lit || i % 5 == 0) ? 3 : 1);
+            dc.setColor(lit ? color : (i % 5 == 0 ? HAND : TICK), Graphics.COLOR_TRANSPARENT);
+            dc.drawLine(t[0], t[1], t[2], t[3]);
         }
     }
 
     // The plan along the edge, on the same scale as the hour hand: it points at now, the window lasts
-    // until the end of the bright arc.
+    // until the end of the thick arc.
     private function drawPlan(dc, now, current) {
-        var tr = Graphics.COLOR_TRANSPARENT;
         var base = now - now % 60;
         var from = 0;
         for (var i = 1; i <= Schedule.STEPS; i++) {
@@ -290,10 +269,10 @@ class CompassView extends WatchUi.WatchFace {
                 var kind = _windows[w][Schedule.KIND];
                 // the same window can come round again within 12 hours, only the first stretch is running
                 var running = (w == current && start <= now);
-                dc.setColor(running ? COLORS[kind] : LATER[kind], tr);
-                dc.setPenWidth(running ? 7 : 4);
+                dc.setColor(COLORS[kind], Graphics.COLOR_TRANSPARENT);
+                dc.setPenWidth(running ? 8 : 4);
                 start = (start < now) ? now : start;
-                dc.drawArc(_cx, _cy, RING, Graphics.ARC_CLOCKWISE, degrees(start), degrees(end - 2));
+                dc.drawArc(_cx, _cy, RING, Graphics.ARC_CLOCKWISE, degrees(start), degrees(end - 3));
             }
             from = i;
         }
@@ -304,28 +283,27 @@ class CompassView extends WatchUi.WatchFace {
         return (450 - (minutes % 720) / 2.0 + 360).toNumber() % 360;
     }
 
-    // At every hour the symbol of its plan, or its number when there is no plan.
-    private function drawHours(dc, hour, is24, current, box) {
+    // An ordinary dial, 1 to 12. Where a window starts its symbol takes the place of the number,
+    // the running window has it at the current hour.
+    private function drawHours(dc, hour, box) {
         var tr = Graphics.COLOR_TRANSPARENT;
-        var running = true;
         for (var n = 0; n < 12; n++) {
-            var h = (hour + n) % 24;
+            var h = (hour + n + 11) % 12 + 1;
             var a = h * Math.PI / 6;
-            var x = _cx + HOURS * Math.sin(a);
-            var y = _cy - HOURS * Math.cos(a);
-            var w = Schedule.atHour(_steps, n);
-            running = running && w == current;
-            if (box != null && x > box[0] - box[2] - 11 && x < box[0] + box[2] + 11
-                    && y > box[1] - box[3] - 6 && y < box[1] + box[3] + 6) {
+            var x = _cx + (HOURS + _out) * Math.sin(a);
+            var y = _cy - (HOURS + _out) * Math.cos(a);
+            if (box != null && x > box[0] - box[2] - 10 && x < box[0] + box[2] + 10
+                    && y > box[1] - box[3] - 7 && y < box[1] + box[3] + 7) {
                 continue;
             }
+            var w = Schedule.startsAt(_windows, _steps, n);
             if (w >= 0) {
                 var kind = _windows[w][Schedule.KIND];
-                dc.setColor(running ? COLORS[kind] : LATER[kind], tr);
+                dc.setColor(COLORS[kind], tr);
                 dc.drawText(x, y - 11, _fIcons, ICONS[kind], Graphics.TEXT_JUSTIFY_CENTER);
             } else {
-                dc.setColor(TICK, tr);
-                dc.drawText(x, y - 9, _fLabel, "" + hour12(h, is24), Graphics.TEXT_JUSTIFY_CENTER);
+                dc.setColor(HAND, tr);
+                dc.drawText(x, y - 11, _fHours, "" + h, Graphics.TEXT_JUSTIFY_CENTER);
             }
         }
     }
@@ -424,8 +402,8 @@ class CompassView extends WatchUi.WatchFace {
             tall += lines[i][1] ? 10 : 8;
         }
         half += 3;
-        var aside = half + 8;
-        var spots = [[0, -44], [0, 44], [aside, 0], [-aside, 0], [aside, -24], [aside, 24], [-aside, -24], [-aside, 24]];
+        var aside = (half > 47) ? 102 - half : half + 8; // not over the minute marks
+        var spots = [[0, -41], [0, 41], [aside, 0], [-aside, 0], [aside, -24], [aside, 24], [-aside, -24], [-aside, 24]];
         var best = null;
         var least = 1000;
         for (var i = 0; i < spots.size(); i++) {

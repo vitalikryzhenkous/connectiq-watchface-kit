@@ -138,13 +138,24 @@ module Schedule {
         return steps;
     }
 
-    // What to show at hour `n` from now: the window at its start, or else the first one that starts in it.
-    function atHour(steps, n) {
+    // The window that starts in hour `n` from now, or -1. The running one counts as starting now, and windows
+    // of the same kind right after each other are one stretch: a symbol says what comes, the arc how long.
+    function startsAt(windows, steps, n) {
         for (var i = n * 12; i < n * 12 + 12; i++) {
-            if (steps[i] >= 0) {
+            if (steps[i] >= 0 && (i == 0 || steps[i - 1] < 0
+                    || windows[steps[i - 1]][KIND] != windows[steps[i]][KIND])) {
                 return steps[i];
             }
         }
         return -1;
+    }
+
+    function isFree(steps) {
+        for (var i = 0; i < steps.size(); i++) {
+            if (steps[i] >= 0) {
+                return false;
+            }
+        }
+        return true;
     }
 }

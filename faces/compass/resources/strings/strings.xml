@@ -11,9 +11,8 @@
     <string id="HintHours">h</string>
     <string id="HintMinutes">min</string>
     <string id="LeftTitle">How the dial shows the time left</string>
-    <string id="LeftPlan">The end marked on the plan</string>
-    <string id="LeftArc">Last hour: an arc to the end</string>
-    <string id="LeftSector">Last hour: a sector to the end</string>
+    <string id="LeftPlan">Only the plan along the edge</string>
+    <string id="LeftMarks">Last hour: the minutes left are lit</string>
     <string id="WordsTitle">Words on the hands</string>
     <string id="WordsNone">None</string>
     <string id="WordsOwn">My own words</string>

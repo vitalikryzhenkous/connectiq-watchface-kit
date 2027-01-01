@@ -33,13 +33,25 @@ module HandText {
     const SPACE = 2.5;
 
     // As large as the room allows. A word too long even for the smallest size is cut.
+    // Traces the letters once or twice, not once per size: 19 letters of the user's own could trip the watchdog.
     function fit(text, room) {
-        for (var scale = 1.5; scale > 1.1; scale -= 0.1) {
-            if (word(text, scale, 1000).size() == word(text, scale, room).size()) {
-                return word(text, scale, room);
+        var lines = word(text, 1.0, 1000);
+        var half = 0; // the word is around its own middle
+        for (var i = 0; i < lines.size(); i++) {
+            var l = lines[i];
+            half = (l[0] > half) ? l[0] : half;
+            half = (l[2] > half) ? l[2] : half;
+        }
+        for (var scale = 1.5; scale > 1.15; scale -= 0.1) {
+            if (half * 2 * scale <= room) {
+                for (var i = 0; i < lines.size(); i++) {
+                    var l = lines[i];
+                    lines[i] = [l[0] * scale, l[1] * scale, l[2] * scale, l[3] * scale];
+                }
+                return lines;
             }
         }
-        return word(text, 1.0, room);
+        return (half * 2 <= room) ? lines : word(text, 1.0, room);
     }
 
     // The word as [x1, y1, x2, y2] lines around its own middle, as many letters as fit into `room` pixels.

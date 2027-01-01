@@ -34,7 +34,7 @@ def load_font(name):
     return glyphs, atlas
 
 
-FONTS = {n: load_font(n) for n in ("Label", "Clock", "Icons")}
+FONTS = {n: load_font(n) for n in ("Label", "Clock", "Hours", "Icons")}
 
 
 def strings(lang="eng"):

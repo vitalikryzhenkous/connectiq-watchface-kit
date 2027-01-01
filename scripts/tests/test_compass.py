@@ -8,6 +8,7 @@ from pathlib import Path
 import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import mip_colors  # noqa: E402
 import preview_compass as pc  # noqa: E402
 
 pytestmark = pytest.mark.skipif(shutil.which("node") is None, reason="Node.js is not installed")
@@ -17,27 +18,28 @@ LANGS = ("eng", "rus", "pol", "deu")
 
 
 def texts(calls):
-    return [c[4] for c in calls if c[0] == "drawText" and c[3] != "Icons"]
+    return [c[4] for c in calls if c[0] == "drawText" and c[3] not in ("Icons", "Hours")]
 
 
-NOW = {0xFF5555, 0xFFAA00, 0x55FFAA, 0x55AAFF, 0xAAAAFF}
+def colors():
+    return [int(c, 16) for c in re.search(r"const COLORS = \[(.*)\]", (pc.FACE / "source/CompassView.mc").read_text())
+            [1].split(", ")]
 
 
 def hint(calls):
-    """Without the numbers of the hours."""
-    return [t for t in texts(calls) if not t.isdigit()]
+    return texts(calls)
 
 
 def dial(calls):
-    """Symbols and numbers around the dial: {hour 1-12: (text, is it running now)}."""
-    color, out = None, {}
+    """Symbols and numbers around the dial: {hour 1-12: text}."""
+    out = {}
     for c in calls:
-        if c[0] == "setColor":
-            color = c[1]
-        elif c[0] == "drawText" and (c[3] == "Icons" or c[4].isdigit()):
-            a = math.degrees(math.atan2(c[1] - 120, 120 - (c[2] + (11 if c[3] == "Icons" else 9))))
-            out[round(a / 30) % 12 or 12] = (c[4], color in NOW)
+        if c[0] == "drawText" and c[3] in ("Icons", "Hours"):
+            out[round(math.degrees(math.atan2(c[1] - 120, 120 - (c[2] + 11))) / 30) % 12 or 12] = c[4]
     return out
+
+
+FREE = {f"Days{i}": 0 for i in range(1, 9)}
 
 
 def view(time, day=MON, is24=True, lang="eng", state=None, **props):
@@ -97,12 +99,12 @@ def test_hint_modes():
 def test_own_goal_and_12h():
     calls = view("13:00", is24=False, Goal3="Написати звіт!")
     assert hint(calls) == ["Написати зві", "4 h", "until 5:00"]
-    assert dial(calls)[5] == ("5", False)
+    assert dial(calls)[1] == "A" and dial(calls)[3] == "3"
 
 
 def test_outside_windows_only_the_plan():
     calls = view("08:15")
-    assert hint(calls) == [] and not any(now for _, now in dial(calls).values())
+    assert hint(calls) == [] and not [c for c in calls if c[0] == "setPenWidth" and c[1] == 8]
 
 
 def test_unreadable_hours_are_reported():
@@ -116,51 +118,82 @@ def test_broken_properties_do_not_crash():
     assert hint(calls) == ["CHECK HOURS 2"]
 
 
-def test_dial_shows_the_next_12_hours():
-    # 17 is free; 7 and 8 are under the hint or free; at 10:10 the 9 already means 21:00
-    d = dial(view("10:10", Hint=2))
-    assert d == {10: ("A", True), 11: ("A", True), 12: ("B", False), 1: ("A", False), 2: ("A", False), 3: ("A", False),
-                 4: ("A", False), 5: ("17", False), 6: ("C", False), 7: ("C", False), 8: ("C", False), 9: ("D", False)}
-    d = dial(view("12:20", Hint=2))  # the current hour stays current until it ends
-    assert d[12] == ("B", True) and d[11] == ("E", False)
-    assert dial(view("18:10", day=SAT, Hint=2))[6] == ("C", True)
-    assert dial(view("21:30", day=FRI, Hint=2))[9] == ("D", True)
+def test_one_symbol_where_a_window_starts():
+    want = {i: str(i) for i in range(1, 13)}
+    # focus runs, break at 12, focus at 13, family at 18, reading at 21; the rest from 22 is past the 12 hours
+    assert dial(view("10:10", Hint=2)) == want | {10: "A", 12: "B", 1: "A", 6: "C", 9: "D"}
+    assert dial(view("17:30", Hint=2)) == want | {6: "C", 9: "D", 10: "E"}  # not "17"
+    assert dial(view("23:30", Hint=2)) == want | {11: "E", 9: "A"}
+    assert dial(view("21:30", day=FRI, Hint=2)) == want | {9: "D", 10: "E"}
+
+
+def test_windows_of_one_kind_in_a_row_share_a_symbol():
+    row = FREE | {"Days1": 1, "Hours1": "9-10", "Kind1": 0, "Days2": 1, "Hours2": "10-11", "Kind2": 0,
+                  "Days3": 1, "Hours3": "11-12", "Kind3": 1, "Hint": 2}
+    d = dial(view("08:00", **row))
+    assert (d[9], d[10], d[11]) == ("A", "10", "B")
+
+
+def test_without_windows_an_ordinary_watch():
+    calls = view("10:10", **FREE)
+    assert dial(calls) == {i: str(i) for i in range(1, 13)}
+    assert hint(calls) == [] and not [c for c in calls if c[0] == "drawArc"]
+    assert not set(colors()) & {c[1] for c in calls if c[0] == "setColor"}
 
 
 def test_plan_steps_into_tomorrow():
-    only_monday = {f"Days{i}": 0 for i in range(1, 9)} | {"Days1": 3 + MON, "Hours1": "01:00-02:00", "Hint": 2}
-    assert dial(view("20:00", day=SUN, **only_monday))[1] == ("A", False)
-    assert dial(view("20:00", day=MON, **only_monday))[1] == ("1", False)
+    only_monday = FREE | {"Days1": 3 + MON, "Hours1": "01:00-02:00", "Hint": 2}
+    assert dial(view("20:00", day=SUN, **only_monday))[1] == "A"
+    assert dial(view("20:00", day=MON, **only_monday))[1] == "1"
     only_monday["Hours1"] = "01:30-01:45"  # starts inside the hour
-    assert dial(view("20:00", day=SUN, **only_monday))[1] == ("A", False)
+    assert dial(view("20:00", day=SUN, **only_monday))[1] == "A"
 
 
-def test_bright_arc_runs_from_now_to_the_end():
+def test_thick_arc_runs_from_now_to_the_end():
     def arcs(calls):
-        color, out = None, []
+        pen, out = None, []
+        for c in calls:
+            if c[0] == "setPenWidth":
+                pen = c[1]
+            elif c[0] == "drawArc" and pen == 8:
+                out.append(c[5:7])
+        return out
+    assert arcs(view("10:00")) == [[150, 91]]  # 10 to 12
+    for c in view("23:59") + view("12:59") + view("11:59"):
+        assert c[0] != "drawArc" or (0 <= c[5] < 360 and 0 <= c[6] < 360 and c[5] != c[6])
+
+
+def test_minute_marks_count_down():
+    def lit(calls):
+        pos, color, out = 0, None, set()
         for c in calls:
             if c[0] == "setColor":
                 color = c[1]
-            elif c[0] == "drawArc" and color in NOW:
-                out.append(c[5:7])
+            elif c[0] == "drawLine" and pos < 60:
+                if color in colors():
+                    out.add(pos)
+                pos += 1
         return out
-    assert arcs(view("10:00", TimeLeft=0)) == [[150, 91]]   # 10 to 12, hour scale
-    assert arcs(view("12:20", TimeLeft=1)) == [[330, 90]]   # 20 to 60, minute scale
-    for left in (0, 1, 2):
-        for c in view("23:59", TimeLeft=left) + view("12:59", TimeLeft=left):
-            assert c[0] != "drawArc" or (0 <= c[5] < 360 and 0 <= c[6] < 360 and c[5] != c[6])
+    assert lit(view("12:20")) == {0, *range(21, 60)}
+    assert lit(view("11:53")) == {0, *range(54, 60)}  # one mark for every minute left
+    assert len(lit(view("12:00"))) == 60 and lit(view("10:59")) == set()
+    assert lit(view("12:20", TimeLeft=0)) == set()
 
 
-def test_sector_fits_fill_polygon():
-    sizes = [len(c[1]) for c in view("12:00", TimeLeft=2) if c[0] == "fillPolygon"]
-    assert max(sizes) == 62  # the watch takes 64
+def test_colors_hold_up_on_a_reflective_screen():
+    assert len(colors()) == 5
+    assert all(c >> s & 255 in (0, 85, 170, 255) for c in colors() for s in (0, 8, 16))
+    assert min(map(mip_colors.contrast, colors())) >= 14  # almost half as bright as white
+    assert mip_colors.closest(colors()) > 25
+    assert min(mip_colors.closest(colors(), e) for e in ("deutan", "protan")) > 14
+    assert mip_colors.contrast(0xFFFFFF) == pytest.approx(30) and mip_colors.look(0xFFFFFF) == (255, 255, 255)
 
 
 def test_seconds_while_asleep_match_a_full_redraw():
     """onPartialUpdate() over the minute's picture gives the same picture as drawing everything."""
     views = []
     for h, m in ((11, 52), (16, 55), (12, 50), (20, 58), (6, 51)):
-        for left in (0, 2):
+        for left in (0, 1):
             v = {"hour": h, "min": m, "day": MON, "props": {"TimeLeft": left}}
             views += [{**v, "asleep": True, "partial": 37}, {**v, "sec": 37}]
     got = pc.run(views=views)["views"]
@@ -214,7 +247,7 @@ def test_hands_rarely_cover_the_hint():
     covered = []
     for calls in views:
         cut = max(i for i, c in enumerate(calls) if c[0] == "drawText") + 1
-        boxes = [c for c in calls if c[0] == "drawText" and c[3] != "Icons" and not c[4].isdigit()]
+        boxes = [c for c in calls if c[0] == "drawText" and c[3] not in ("Icons", "Hours")]
         pixels = lambda part: pc.render([["setColor", 0, 0], ["clear"], *part])
         hint = pixels([["setColor", 0xFFFFFF, 0], *boxes]).getchannel("R").point(lambda v: 255 if v else 0)
         hands = pixels(calls[cut:]).getchannel("R").point(lambda v: 255 if v else 0)

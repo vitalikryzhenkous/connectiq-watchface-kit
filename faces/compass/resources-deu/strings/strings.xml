@@ -11,9 +11,8 @@
     <string id="HintHours">h</string>
     <string id="HintMinutes">min</string>
     <string id="LeftTitle">Restzeit auf dem Zifferblatt</string>
-    <string id="LeftPlan">Ende im Tagesplan markiert</string>
-    <string id="LeftArc">Letzte Stunde: Bogen bis zum Ende</string>
-    <string id="LeftSector">Letzte Stunde: Sektor bis zum Ende</string>
+    <string id="LeftPlan">Nur der Plan am Rand</string>
+    <string id="LeftMarks">Letzte Stunde: Restminuten leuchten</string>
     <string id="WordsTitle">Wörter auf den Zeigern</string>
     <string id="WordsNone">Keine</string>
     <string id="WordsOwn">Eigene Wörter</string>

@@ -16,7 +16,7 @@ from gen_font import make_font
 CELL_W, CELL_H, SS = 24, 22, 8  # symbol cell and supersampling
 LABEL = "".join(chr(c) for c in [*range(0x20, 0x7F), *range(0xA1, 0x180), *range(0x400, 0x460), 0x490, 0x491,
                                  0x2013, 0x2014, 0x2019, 0x2026])
-COLORS = [(255, 85, 85), (255, 170, 0), (85, 255, 170), (85, 170, 255)]
+COLORS = [(255, 85, 0), (255, 255, 0), (0, 255, 85), (85, 255, 255)]  # as in CompassView.mc
 
 
 def symbol(name):
@@ -27,18 +27,19 @@ def symbol(name):
     def p(x, y):
         return ((x + CELL_W / 2) * SS, (y + CELL_H / 2) * SS)
 
-    def line(pts, w=2.4):
+    def line(pts, w=2.4, fill=255):
         pts = [p(*q) for q in pts]
-        d.line(pts, fill=255, width=round(w * SS), joint="curve")
+        d.line(pts, fill=fill, width=round(w * SS), joint="curve")
         for x, y in pts:
             r = w * SS / 2
-            d.ellipse([x - r, y - r, x + r, y + r], fill=255)
+            d.ellipse([x - r, y - r, x + r, y + r], fill=fill)
 
     def disc(x, y, r, fill):
         d.ellipse([*p(x - r, y - r), *p(x + r, y + r)], fill=fill)
 
     if name == "focus":
-        d.polygon([p(-11, 8), p(-3.5, -8), p(0.5, 0), p(3.5, -4), p(11, 8)], fill=255)
+        d.polygon([p(-11.5, 9), p(-2.5, -10), p(2.5, 0), p(5, -4), p(11.5, 9)], fill=255)
+        line([(-9, 0), (-5, -1.5), (-2.5, 1), (0, -1.5), (3.5, 1)], 1.5, 0)  # the snow line
     elif name == "break":
         disc(0, 0, 4.5, 255)
         for i in range(8):
@@ -50,7 +51,9 @@ def symbol(name):
         d.rectangle([*p(-2, 2.5), *p(2, 8)], fill=0)
     elif name == "reading":
         for s in (-1, 1):
-            d.polygon([p(s * x, y) for x, y in ((1, -5), (5, -7), (10, -6), (10, 6), (5, 5), (1, 7))], fill=255)
+            d.polygon([p(s * x, y) for x, y in ((0.8, -5), (4, -7.5), (10.3, -7.5), (10.3, 6), (4, 6), (0.8, 8.5))], fill=255)
+            for y in (-3.5, 0, 3.5):
+                line([(s * 4.5, y), (s * 8, y)], 1.3, 0)
     elif name == "rest":
         disc(-1, 0, 9, 255)
         disc(3.5, -3, 7.8, 0)
@@ -98,5 +101,6 @@ if __name__ == "__main__":
     fonts = os.path.join(a.face, "resources", "fonts")
     make_font("label", a.ttf, 14, LABEL, fonts)
     make_font("clock", a.ttf, 18, "0123456789: hminчмин", fonts)
+    make_font("hours", a.ttf, 20, "0123456789", fonts)
     symbols_font(fonts)
     launcher(os.path.join(a.face, "resources", "drawables", "launcher_icon.png"))
