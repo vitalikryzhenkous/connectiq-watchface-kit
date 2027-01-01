@@ -1,0 +1,5 @@
+<fonts>
+    <font id="Label" filename="label.fnt" antialias="false"/>
+    <font id="Clock" filename="clock.fnt" antialias="false"/>
+    <font id="Hours" filename="hours.fnt" antialias="false"/>
+</fonts>

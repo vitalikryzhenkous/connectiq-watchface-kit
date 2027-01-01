@@ -24,5 +24,7 @@ jobs:
         run: python -m pytest -q -p no:cacheprovider mcp/tests bench/tests datasets/tests scripts/tests
       - name: Lint reference face (manifest, resources, MIP palette)
         run: python scripts/ciq_lint.py templates/n3on-terminal --mip
+      - name: Lint COMPASS
+        run: python scripts/ciq_lint.py faces/compass --mip
       - name: Release gate (location reset, settings, naming, store assets, secrets)
         run: python scripts/release_check.py templates/n3on-terminal

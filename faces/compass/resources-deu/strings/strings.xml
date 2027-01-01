@@ -1,0 +1,84 @@
+<strings>
+    <string id="AppName">COMPASS</string>
+    <string id="HintFocus">FOKUS</string>
+    <string id="HintBreak">PAUSE</string>
+    <string id="HintFamily">FAMILIE</string>
+    <string id="HintReading">LESEN</string>
+    <string id="HintRest">RUHE</string>
+    <string id="HintWrap">ABSCHLUSS:</string>
+    <string id="HintCheck">ZEIT PRÜFEN</string>
+    <string id="HintUntil">bis</string>
+    <string id="HintHours">h</string>
+    <string id="HintMinutes">min</string>
+    <string id="LeftTitle">Restzeit auf dem Zifferblatt</string>
+    <string id="LeftArc">Nur der Bogen am Rand</string>
+    <string id="LeftMarks">Letzte Stunde: Restminuten leuchten</string>
+    <string id="WordsTitle">Wörter auf den Zeigern</string>
+    <string id="WordsNone">Keine</string>
+    <string id="WordsOwn">Eigene Wörter</string>
+    <string id="HourWordTitle">Eigenes Wort auf dem Stundenzeiger (max. 7)</string>
+    <string id="MinuteWordTitle">Eigene Wörter auf dem Minutenzeiger (max. 12)</string>
+    <string id="Words1">Memento mori</string>
+    <string id="Words2">Memento vivere</string>
+    <string id="Words3">Carpe diem</string>
+    <string id="Words4">Amor fati</string>
+    <string id="Words5">Festina lente</string>
+    <string id="Words6">Choose wisely</string>
+    <string id="HintTitle">Ziel und Restzeit auf dem Zifferblatt</string>
+    <string id="HintAlways">Im ganzen Zeitfenster</string>
+    <string id="HintStart">Erste 5 Minuten und vor dem Ende</string>
+    <string id="HintNever">Nie</string>
+    <string id="WrapTitle">„Abschluss“ vor dem Ende</string>
+    <string id="Off">Aus</string>
+    <string id="Min5">5 Minuten</string>
+    <string id="Min10">10 Minuten</string>
+    <string id="Min15">15 Minuten</string>
+    <string id="Min30">30 Minuten</string>
+    <string id="Daily">Jeden Tag</string>
+    <string id="Weekdays">Montag bis Freitag</string>
+    <string id="Weekends">Samstag und Sonntag</string>
+    <string id="Mon">Montag</string>
+    <string id="Tue">Dienstag</string>
+    <string id="Wed">Mittwoch</string>
+    <string id="Thu">Donnerstag</string>
+    <string id="Fri">Freitag</string>
+    <string id="Sat">Samstag</string>
+    <string id="Sun">Sonntag</string>
+    <string id="KindFocus">Fokus: schwere Aufgaben (Berg)</string>
+    <string id="KindBreak">Pause (Sonne)</string>
+    <string id="KindFamily">Familie und Zuhause (Haus)</string>
+    <string id="KindReading">Lesen und Lernen (Buch)</string>
+    <string id="KindRest">Ruhe und Schlaf (Mond)</string>
+    <string id="Days1Title">Fenster 1: Tage</string>
+    <string id="Hours1Title">Fenster 1: Zeit, z. B. 09:00-12:00</string>
+    <string id="Kind1Title">Fenster 1: Art der Zeit</string>
+    <string id="Goal1Title">Fenster 1: eigenes Ziel (max. 12, leer = Standard)</string>
+    <string id="Days2Title">Fenster 2: Tage</string>
+    <string id="Hours2Title">Fenster 2: Zeit, z. B. 09:00-12:00</string>
+    <string id="Kind2Title">Fenster 2: Art der Zeit</string>
+    <string id="Goal2Title">Fenster 2: eigenes Ziel (max. 12, leer = Standard)</string>
+    <string id="Days3Title">Fenster 3: Tage</string>
+    <string id="Hours3Title">Fenster 3: Zeit, z. B. 09:00-12:00</string>
+    <string id="Kind3Title">Fenster 3: Art der Zeit</string>
+    <string id="Goal3Title">Fenster 3: eigenes Ziel (max. 12, leer = Standard)</string>
+    <string id="Days4Title">Fenster 4: Tage</string>
+    <string id="Hours4Title">Fenster 4: Zeit, z. B. 09:00-12:00</string>
+    <string id="Kind4Title">Fenster 4: Art der Zeit</string>
+    <string id="Goal4Title">Fenster 4: eigenes Ziel (max. 12, leer = Standard)</string>
+    <string id="Days5Title">Fenster 5: Tage</string>
+    <string id="Hours5Title">Fenster 5: Zeit, z. B. 09:00-12:00</string>
+    <string id="Kind5Title">Fenster 5: Art der Zeit</string>
+    <string id="Goal5Title">Fenster 5: eigenes Ziel (max. 12, leer = Standard)</string>
+    <string id="Days6Title">Fenster 6: Tage</string>
+    <string id="Hours6Title">Fenster 6: Zeit, z. B. 09:00-12:00</string>
+    <string id="Kind6Title">Fenster 6: Art der Zeit</string>
+    <string id="Goal6Title">Fenster 6: eigenes Ziel (max. 12, leer = Standard)</string>
+    <string id="Days7Title">Fenster 7: Tage</string>
+    <string id="Hours7Title">Fenster 7: Zeit, z. B. 09:00-12:00</string>
+    <string id="Kind7Title">Fenster 7: Art der Zeit</string>
+    <string id="Goal7Title">Fenster 7: eigenes Ziel (max. 12, leer = Standard)</string>
+    <string id="Days8Title">Fenster 8: Tage</string>
+    <string id="Hours8Title">Fenster 8: Zeit, z. B. 09:00-12:00</string>
+    <string id="Kind8Title">Fenster 8: Art der Zeit</string>
+    <string id="Goal8Title">Fenster 8: eigenes Ziel (max. 12, leer = Standard)</string>
+</strings>

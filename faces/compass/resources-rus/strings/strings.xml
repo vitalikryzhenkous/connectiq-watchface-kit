@@ -1,0 +1,84 @@
+<strings>
+    <string id="AppName">COMPASS</string>
+    <string id="HintFocus">ФОКУС</string>
+    <string id="HintBreak">ПЕРЕРЫВ</string>
+    <string id="HintFamily">СЕМЬЯ</string>
+    <string id="HintReading">ЧТЕНИЕ</string>
+    <string id="HintRest">ОТДЫХ</string>
+    <string id="HintWrap">ЗАВЕРШАЙ:</string>
+    <string id="HintCheck">ПРОВЕРЬ ЧАСЫ</string>
+    <string id="HintUntil">до</string>
+    <string id="HintHours">ч</string>
+    <string id="HintMinutes">мин</string>
+    <string id="LeftTitle">Как показать остаток времени</string>
+    <string id="LeftArc">Только дуга по краю</string>
+    <string id="LeftMarks">Последний час: горят оставшиеся минуты</string>
+    <string id="WordsTitle">Слова на стрелках</string>
+    <string id="WordsNone">Без слов</string>
+    <string id="WordsOwn">Свои слова</string>
+    <string id="HourWordTitle">Своё слово на часовой стрелке (до 7 знаков)</string>
+    <string id="MinuteWordTitle">Свои слова на минутной стрелке (до 12 знаков)</string>
+    <string id="Words1">Memento mori</string>
+    <string id="Words2">Memento vivere</string>
+    <string id="Words3">Carpe diem</string>
+    <string id="Words4">Amor fati</string>
+    <string id="Words5">Festina lente</string>
+    <string id="Words6">Choose wisely</string>
+    <string id="HintTitle">Цель и сколько осталось на экране</string>
+    <string id="HintAlways">Всё окно</string>
+    <string id="HintStart">Первые 5 минут и перед концом</string>
+    <string id="HintNever">Никогда</string>
+    <string id="WrapTitle">«Завершай» перед концом окна</string>
+    <string id="Off">Выключено</string>
+    <string id="Min5">5 минут</string>
+    <string id="Min10">10 минут</string>
+    <string id="Min15">15 минут</string>
+    <string id="Min30">30 минут</string>
+    <string id="Daily">Каждый день</string>
+    <string id="Weekdays">С понедельника по пятницу</string>
+    <string id="Weekends">Суббота и воскресенье</string>
+    <string id="Mon">Понедельник</string>
+    <string id="Tue">Вторник</string>
+    <string id="Wed">Среда</string>
+    <string id="Thu">Четверг</string>
+    <string id="Fri">Пятница</string>
+    <string id="Sat">Суббота</string>
+    <string id="Sun">Воскресенье</string>
+    <string id="KindFocus">Фокус: сложные задачи (гора)</string>
+    <string id="KindBreak">Перерыв (солнце)</string>
+    <string id="KindFamily">Семья и дом (дом)</string>
+    <string id="KindReading">Чтение и учёба (книга)</string>
+    <string id="KindRest">Отдых и сон (луна)</string>
+    <string id="Days1Title">Окно 1: дни</string>
+    <string id="Hours1Title">Окно 1: часы, например 09:00-12:00</string>
+    <string id="Kind1Title">Окно 1: тип времени</string>
+    <string id="Goal1Title">Окно 1: своя цель (до 12 знаков, пусто = обычная)</string>
+    <string id="Days2Title">Окно 2: дни</string>
+    <string id="Hours2Title">Окно 2: часы, например 09:00-12:00</string>
+    <string id="Kind2Title">Окно 2: тип времени</string>
+    <string id="Goal2Title">Окно 2: своя цель (до 12 знаков, пусто = обычная)</string>
+    <string id="Days3Title">Окно 3: дни</string>
+    <string id="Hours3Title">Окно 3: часы, например 09:00-12:00</string>
+    <string id="Kind3Title">Окно 3: тип времени</string>
+    <string id="Goal3Title">Окно 3: своя цель (до 12 знаков, пусто = обычная)</string>
+    <string id="Days4Title">Окно 4: дни</string>
+    <string id="Hours4Title">Окно 4: часы, например 09:00-12:00</string>
+    <string id="Kind4Title">Окно 4: тип времени</string>
+    <string id="Goal4Title">Окно 4: своя цель (до 12 знаков, пусто = обычная)</string>
+    <string id="Days5Title">Окно 5: дни</string>
+    <string id="Hours5Title">Окно 5: часы, например 09:00-12:00</string>
+    <string id="Kind5Title">Окно 5: тип времени</string>
+    <string id="Goal5Title">Окно 5: своя цель (до 12 знаков, пусто = обычная)</string>
+    <string id="Days6Title">Окно 6: дни</string>
+    <string id="Hours6Title">Окно 6: часы, например 09:00-12:00</string>
+    <string id="Kind6Title">Окно 6: тип времени</string>
+    <string id="Goal6Title">Окно 6: своя цель (до 12 знаков, пусто = обычная)</string>
+    <string id="Days7Title">Окно 7: дни</string>
+    <string id="Hours7Title">Окно 7: часы, например 09:00-12:00</string>
+    <string id="Kind7Title">Окно 7: тип времени</string>
+    <string id="Goal7Title">Окно 7: своя цель (до 12 знаков, пусто = обычная)</string>
+    <string id="Days8Title">Окно 8: дни</string>
+    <string id="Hours8Title">Окно 8: часы, например 09:00-12:00</string>
+    <string id="Kind8Title">Окно 8: тип времени</string>
+    <string id="Goal8Title">Окно 8: своя цель (до 12 знаков, пусто = обычная)</string>
+</strings>
