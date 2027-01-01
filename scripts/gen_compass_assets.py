@@ -80,15 +80,18 @@ def symbols_font(out):
         f.write("\n".join(lines) + "\n")
 
 
-def launcher(path):
-    big = Image.new("RGB", (320, 320), (0, 0, 0))
+def launcher(path, size=40):
+    big = Image.new("RGB", (size * 8, size * 8), (0, 0, 0))
+    k = size / 40
     d = ImageDraw.Draw(big)
     for i, c in enumerate(COLORS):
-        d.arc([12, 12, 308, 308], -90 + i * 90 + 6, i * 90 - 6, fill=c, width=28)
-    d.polygon([(160, 56), (204, 160), (160, 144), (116, 160)], fill=(255, 255, 255))
-    d.polygon([(160, 264), (204, 160), (160, 176), (116, 160)], fill=(85, 85, 85))
-    small = big.resize((40, 40), Image.BOX)
-    small.point(lambda v: round(v / 85) * 85).save(path)
+        d.arc([12 * k, 12 * k, 308 * k, 308 * k], -90 + i * 90 + 6, i * 90 - 6, fill=c, width=round(28 * k))
+    for tip, notch, color in ((56, 144, (255, 255, 255)), (264, 176, (85, 85, 85))):
+        d.polygon([(x * k, y * k) for x, y in ((160, tip), (204, 160), (160, notch), (116, 160))], fill=color)
+    small = big.resize((size, size), Image.BOX)
+    if size == 40:  # on the watch: its 64 colors
+        small = small.point(lambda v: round(v / 85) * 85)
+    small.save(path)
 
 
 if __name__ == "__main__":

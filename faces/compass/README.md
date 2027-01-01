@@ -31,6 +31,7 @@ edit `resources/settings/properties.xml` and build again.
 python3 scripts/preview_compass.py --out /tmp/compass.png --scale 2   # needs Node.js and Pillow
 python3 -m pytest scripts/tests/test_compass.py
 python3 scripts/gen_compass_assets.py --ttf Inter_700Bold.ttf         # fonts, symbols, launcher icon
+python3 scripts/gen_compass_store.py --ttf Inter_700Bold.ttf          # store pictures
 ```
 The preview and the tests run the real `.mc` files (`scripts/mc_run.js`), so they can't drift from the face. They don't
 replace the compiler or the simulator.
