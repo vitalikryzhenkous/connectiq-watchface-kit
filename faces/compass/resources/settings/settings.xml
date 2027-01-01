@@ -15,6 +15,31 @@
             <listEntry value="30">@Strings.Min30</listEntry>
         </settingConfig>
     </setting>
+    <setting propertyKey="@Properties.TimeLeft" title="@Strings.LeftTitle">
+        <settingConfig type="list">
+            <listEntry value="0">@Strings.LeftPlan</listEntry>
+            <listEntry value="1">@Strings.LeftArc</listEntry>
+            <listEntry value="2">@Strings.LeftSector</listEntry>
+        </settingConfig>
+    </setting>
+    <setting propertyKey="@Properties.Words" title="@Strings.WordsTitle">
+        <settingConfig type="list">
+            <listEntry value="0">@Strings.WordsNone</listEntry>
+            <listEntry value="1">@Strings.Words1</listEntry>
+            <listEntry value="2">@Strings.Words2</listEntry>
+            <listEntry value="3">@Strings.Words3</listEntry>
+            <listEntry value="4">@Strings.Words4</listEntry>
+            <listEntry value="5">@Strings.Words5</listEntry>
+            <listEntry value="6">@Strings.Words6</listEntry>
+            <listEntry value="7">@Strings.WordsOwn</listEntry>
+        </settingConfig>
+    </setting>
+    <setting propertyKey="@Properties.HourWord" title="@Strings.HourWordTitle">
+        <settingConfig type="alphaNumeric" maxLength="7"/>
+    </setting>
+    <setting propertyKey="@Properties.MinuteWord" title="@Strings.MinuteWordTitle">
+        <settingConfig type="alphaNumeric" maxLength="12"/>
+    </setting>
     <setting propertyKey="@Properties.Days1" title="@Strings.Days1Title">
         <settingConfig type="list">
             <listEntry value="0">@Strings.Off</listEntry>

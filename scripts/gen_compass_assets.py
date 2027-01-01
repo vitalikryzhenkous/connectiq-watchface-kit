@@ -13,7 +13,7 @@ from PIL import Image, ImageDraw
 
 from gen_font import make_font
 
-CELL_W, CELL_H, SS = 44, 32, 8  # symbol cell and supersampling
+CELL_W, CELL_H, SS = 24, 22, 8  # symbol cell and supersampling
 LABEL = "".join(chr(c) for c in [*range(0x20, 0x7F), *range(0xA1, 0x180), *range(0x400, 0x460), 0x490, 0x491,
                                  0x2013, 0x2014, 0x2019, 0x2026])
 COLORS = [(255, 85, 85), (255, 170, 0), (85, 255, 170), (85, 170, 255)]
@@ -38,36 +38,32 @@ def symbol(name):
         d.ellipse([*p(x - r, y - r), *p(x + r, y + r)], fill=fill)
 
     if name == "focus":
-        line([(-20, 9), (-6, -10), (7, 9), (-20, 9)])
-        line([(3, 1), (9, -6), (20, 9)])
+        d.polygon([p(-11, 8), p(-3.5, -8), p(0.5, 0), p(3.5, -4), p(11, 8)], fill=255)
     elif name == "break":
-        disc(0, 0, 7.5, 255)
-        disc(0, 0, 5, 0)
+        disc(0, 0, 4.5, 255)
         for i in range(8):
             s, c = math.sin(i * math.pi / 4), math.cos(i * math.pi / 4)
-            line([(10.5 * s, 10.5 * c), (14.5 * s, 14.5 * c)], 2)
+            line([(7.5 * s, 7.5 * c), (9.5 * s, 9.5 * c)], 2)
     elif name == "family":
-        line([(-13, 0), (0, -12), (13, 0)])
-        line([(-10, -1), (-10, 12), (-3, 12), (-3, 4), (3, 4), (3, 12), (10, 12), (10, -1)], 2)
+        d.polygon([p(-10, 0), p(0, -9), p(10, 0)], fill=255)
+        d.rectangle([*p(-7, 0), *p(7, 8)], fill=255)
+        d.rectangle([*p(-2, 2.5), *p(2, 8)], fill=0)
     elif name == "reading":
         for s in (-1, 1):
-            curve = [(t / 10, (t / 10 - 7) ** 2 / 14) for t in range(0, 141, 10)]
-            top = [(s * x, -9 + y - 0.5) for x, y in curve]
-            bottom = [(s * x, 7 + y - 0.5) for x, y in curve]
-            line([*top, *bottom[::-1], top[0]], 2)
+            d.polygon([p(s * x, y) for x, y in ((1, -5), (5, -7), (10, -6), (10, 6), (5, 5), (1, 7))], fill=255)
     elif name == "rest":
-        disc(-1, 0, 12, 255)
-        disc(5, -4, 10.5, 0)
+        disc(-1, 0, 9, 255)
+        disc(3.5, -3, 7.8, 0)
     small = img.resize((CELL_W, CELL_H), Image.BOX)
     return small.point(lambda v: 255 if v >= 120 else 0)
 
 
 def symbols_font(out):
     names = ["focus", "break", "family", "reading", "rest"]
-    atlas = Image.new("RGBA", (256, 64), (0, 0, 0, 0))
+    atlas = Image.new("RGBA", (128, 32), (0, 0, 0, 0))
     lines = ['info face="icons" size=32 bold=0 italic=0 charset="" unicode=1 stretchH=100 smooth=0 aa=1 '
              "padding=0,0,0,0 spacing=1,1",
-             f"common lineHeight={CELL_H} base={CELL_H} scaleW=256 scaleH=64 pages=1 packed=0",
+             f"common lineHeight={CELL_H} base={CELL_H} scaleW=128 scaleH=32 pages=1 packed=0",
              'page id=0 file="icons.png"', f"chars count={len(names)}"]
     for i, name in enumerate(names):
         mask = symbol(name)
@@ -101,6 +97,6 @@ if __name__ == "__main__":
     a = ap.parse_args()
     fonts = os.path.join(a.face, "resources", "fonts")
     make_font("label", a.ttf, 14, LABEL, fonts)
-    make_font("clock", a.ttf, 18, "0123456789:", fonts)
+    make_font("clock", a.ttf, 18, "0123456789: hminчмин", fonts)
     symbols_font(fonts)
     launcher(os.path.join(a.face, "resources", "drawables", "launcher_icon.png"))

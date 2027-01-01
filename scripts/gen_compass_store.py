@@ -20,7 +20,7 @@ SHOTS = [  # name, hour, minute, settings that differ from the defaults
     ("04-family", 19, 40, {}),
     ("05-reading", 21, 5, {}),
     ("06-rest", 23, 30, {}),
-    ("07-no-hint", 10, 10, {"Hint": 2}),
+    ("07-no-words", 10, 10, {"Hint": 2, "Words": 0}),
 ]
 
 

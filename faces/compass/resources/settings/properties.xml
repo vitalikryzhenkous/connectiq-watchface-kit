@@ -3,6 +3,12 @@
     <property id="Hint" type="number">0</property>
     <!-- minutes before the end of a window, 0 = off -->
     <property id="WrapUp" type="number">10</property>
+    <!-- how the dial shows what is left: 0 plan, 1 arc, 2 sector -->
+    <property id="TimeLeft" type="number">2</property>
+    <!-- words on the hands: 0 none, 1 Memento mori .. 6 Choose wisely, 7 HourWord and MinuteWord -->
+    <property id="Words" type="number">1</property>
+    <property id="HourWord" type="string"></property>
+    <property id="MinuteWord" type="string"></property>
     <property id="Days1" type="number">2</property>
     <property id="Hours1" type="string">09:00-12:00</property>
     <property id="Kind1" type="number">0</property>

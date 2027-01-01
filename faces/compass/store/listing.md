@@ -25,14 +25,15 @@ The pictures are drawn from the face's own code, not taken on a watch:
 ## EN (default)
 **Short:** An analog face that shows what this part of your day is for.
 
-Plan your day in windows: focus for hard tasks, a break, family, reading, rest. When a window starts, its symbol lights up and a colored ring shows how much of it is left.
+Plan your day in windows: focus for hard tasks, a break, family, reading, rest. The dial shows the next 12 hours: every hour carries the symbol of what you planned. Look at it and you know what to do now, how long you have and what comes next.
 
 • 8 windows with your own days and hours, also past midnight
 • 5 kinds of time, each with a symbol and a color
 • Your own goal for each window, up to 12 characters: REPORT, GYM, CALL MOM
-• "Wrap up" 5, 10, 15 or 30 minutes before the end
-• Goal and digital time during the whole window, only at its start and end, or never
-• A plain analog watch outside your windows
+• What's left in words ("40 min, until 13:00") and as a sector that the minute hand closes
+• "Wrap up" with a countdown 5, 10, 15 or 30 minutes before the end
+• Words that turn with the hands: Memento mori, Carpe diem, Amor fati and more, or your own
+• Every part can be switched off
 
 Set it up on the phone, in the watch face settings. Type hours the way you like: 09:00-12:00 or 9-12. If the watch can't read them, it tells you which window to check.
 
@@ -49,14 +50,15 @@ Not affiliated with or endorsed by Garmin.
 ## PL
 **Krótko:** Analogowa tarcza, która pokazuje, na co jest ta część dnia.
 
-Podziel dzień na okna: skupienie na trudnych zadaniach, przerwa, rodzina, czytanie, odpoczynek. Gdy okno się zaczyna, zapala się jego symbol, a kolorowy pierścień pokazuje, ile czasu zostało.
+Podziel dzień na okna: skupienie na trudnych zadaniach, przerwa, rodzina, czytanie, odpoczynek. Tarcza pokazuje następne 12 godzin: przy każdej godzinie jest symbol tego, co zaplanowane. Od razu widać, co teraz robić, ile masz czasu i co będzie dalej.
 
 • 8 okien z własnymi dniami i godzinami, także przez północ
 • 5 rodzajów czasu, każdy z symbolem i kolorem
 • Własny cel dla każdego okna, do 12 znaków
-• Przypomnienie na tarczy, że pora kończyć: 5, 10, 15 lub 30 minut przed końcem
-• Cel i godzina cyfrowa przez całe okno, tylko na początku i przed końcem albo nigdy
-• Poza oknami zwykły zegarek analogowy
+• Pozostały czas słownie („40 min, do 13:00”) i jako wycinek tarczy, który zamyka wskazówka minutowa
+• Przypomnienie, że pora kończyć, z odliczaniem: 5, 10, 15 lub 30 minut przed końcem
+• Słowa, które obracają się ze wskazówkami: Memento mori, Carpe diem, Amor fati i inne albo Twoje własne
+• Każdy element można wyłączyć
 
 Wszystko ustawisz w telefonie, w ustawieniach tarczy. Godziny wpisz po swojemu: 09:00-12:00 albo 9-12. Jeśli zegarek ich nie odczyta, pokaże, które okno sprawdzić.
 
@@ -73,14 +75,15 @@ Projekt niezależny, niepowiązany z firmą Garmin.
 ## DE
 **Kurz:** Ein analoges Zifferblatt, das zeigt, wofür dieser Teil des Tages da ist.
 
-Teile deinen Tag in Zeitfenster: Fokus für schwierige Aufgaben, Pause, Familie, Lesen, Ruhe. Beginnt ein Fenster, leuchtet sein Symbol auf, und ein farbiger Ring zeigt, wie viel Zeit noch bleibt.
+Teile deinen Tag in Zeitfenster: Fokus für schwierige Aufgaben, Pause, Familie, Lesen, Ruhe. Das Zifferblatt zeigt die nächsten 12 Stunden: An jeder Stunde steht das Symbol für das, was geplant ist. Ein Blick genügt, und du weißt, was jetzt dran ist, wie lange noch und was danach kommt.
 
 • 8 Zeitfenster mit eigenen Tagen und Uhrzeiten, auch über Mitternacht
 • 5 Arten von Zeit, jede mit Symbol und Farbe
 • Ein eigenes Ziel pro Fenster, bis zu 12 Zeichen
-• Hinweis auf dem Zifferblatt, zum Ende zu kommen: 5, 10, 15 oder 30 Minuten vorher
-• Ziel und digitale Uhrzeit im ganzen Fenster, nur am Anfang und vor dem Ende oder nie
-• Außerhalb der Fenster eine schlichte Analoguhr
+• Restzeit in Worten („40 min, bis 13:00“) und als Sektor, den der Minutenzeiger schließt
+• Hinweis, zum Ende zu kommen, mit Countdown: 5, 10, 15 oder 30 Minuten vorher
+• Wörter, die sich mit den Zeigern drehen: Memento mori, Carpe diem, Amor fati und mehr oder deine eigenen
+• Alles lässt sich abschalten
 
 Alles wird am Smartphone in den Einstellungen des Zifferblatts festgelegt. Uhrzeiten gehen als 09:00-12:00 oder 9-12. Kann die Uhr sie nicht lesen, zeigt sie, welches Fenster du prüfen solltest.
 
@@ -97,14 +100,15 @@ Unabhängiges Projekt, nicht mit Garmin verbunden.
 ## UK
 **Коротко:** Аналоговий циферблат, який показує, для чого ця частина дня.
 
-Поділіть день на вікна: фокус для складних завдань, перерва, родина, читання, відпочинок. Коли вікно починається, загоряється його символ, а кольорове кільце показує, скільки часу лишилося.
+Поділіть день на вікна: фокус для складних завдань, перерва, родина, читання, відпочинок. Циферблат показує наступні 12 годин: біля кожної години стоїть символ того, що заплановано. Одразу видно, що робити зараз, скільки є часу і що буде далі.
 
 • 8 вікон із власними днями та годинами, також через північ
 • 5 видів часу, кожен із символом і кольором
 • Власна ціль для кожного вікна, до 12 символів
-• Підказка на циферблаті, що час завершувати: за 5, 10, 15 або 30 хвилин до кінця
-• Ціль і цифровий час упродовж усього вікна, лише на початку та перед кінцем або ніколи
-• Поза вікнами звичайний аналоговий годинник
+• Скільки лишилося: словами («40 min, until 13:00») і сектором, який закриває хвилинна стрілка
+• Підказка, що час завершувати, зі зворотним відліком: за 5, 10, 15 або 30 хвилин до кінця
+• Слова, що рухаються разом зі стрілками: Memento mori, Carpe diem, Amor fati та інші або ваші власні
+• Кожну частину можна вимкнути
 
 Усе налаштовується на телефоні, у налаштуваннях циферблата. Години можна писати як 09:00-12:00 або 9-12. Якщо годинник їх не прочитає, він покаже, яке вікно перевірити.
 

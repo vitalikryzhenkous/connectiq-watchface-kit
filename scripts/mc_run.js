@@ -47,7 +47,7 @@ function world(view) {
     getTextWidthInPixels: (s, font) => [...s].reduce((w, ch) => w + (fonts[font][ch] || 0), 0),
   };
   for (const f of ["setColor", "clear", "setAntiAlias", "setPenWidth", "drawLine", "drawCircle", "fillCircle",
-    "drawArc", "drawText", "fillPolygon"]) {
+    "drawArc", "drawText", "fillPolygon", "fillRectangle", "setClip", "clearClip"]) {
     dc[f] = record(f);
   }
   const names = new Proxy({}, { get: (_, k) => String(k) });
@@ -55,9 +55,9 @@ function world(view) {
     Math: { sin: Math.sin, cos: Math.cos, PI: Math.PI },
     Graphics: names,
     Rez: { Fonts: new Proxy({}, { get: (_, k) => "font:" + String(k) }), Strings: names },
-    WatchUi: { loadResource: (id) => (id.startsWith("font:") ? id.slice(5) : input.strings[id]) },
+    WatchUi: { requestUpdate: () => {}, loadResource: (id) => (id.startsWith("font:") ? id.slice(5) : input.strings[id]) },
     System: {
-      getClockTime: () => ({ hour: view.hour, min: view.min, sec: 0 }),
+      getClockTime: () => ({ hour: view.hour, min: view.min, sec: view.sec || 0 }),
       getDeviceSettings: () => ({ is24Hour: view.is24 !== false }),
     },
     Time: { now: () => 0, FORMAT_SHORT: 0 },
@@ -77,22 +77,34 @@ function world(view) {
   define(sandbox.S, "toCharArray", function () { return [...this]; });
   define(sandbox.S, "toNumber", function () { return this.codePointAt(0); }); // used on characters only
   define(sandbox.N, "format", function (f) { return String(this).padStart(Number(f.match(/%0(\d)d/)[1]), "0"); });
+  define(sandbox.S, "find", function (s) { const i = this.indexOf(s); return i < 0 ? null : i; });
+  define(sandbox.N, "toNumber", function () { return Math.trunc(this); });
+  define(sandbox.N, "toChar", function () { return String.fromCodePoint(this); });
   define(sandbox.A, "size", function () { return this.length; });
   define(sandbox.A, "add", function (v) { this.push(v); });
   // arrays made on this side of the context
   if (!Array.prototype.size) {
     define(Array.prototype, "size", function () { return this.length; });
   }
-  vm.runInContext(`var Schedule = ${wrap(read("Schedule.mc"))};`, context);
+  for (const name of ["Schedule", "HandText"]) {
+    vm.runInContext(`var ${name} = ${wrap(read(name + ".mc"))};`, context);
+  }
   return { context, sandbox, dc, calls };
 }
 
-const out = { views: [], parse: [], find: [] };
+const out = { views: [], parse: [], find: [], word: [] };
 for (const view of input.views || []) {
   const w = world(view);
   vm.runInContext(`var View = ${wrap(read("CompassView.mc"))}; View.initialize();`, w.context);
   w.sandbox.View.onLayout(w.dc);
+  if (view.asleep) { w.sandbox.View.onEnterSleep(); }
+  if (view.slow) { w.sandbox.View.stopSeconds(); }
   w.sandbox.View.onUpdate(w.dc);
+  if (view.partial !== undefined) { // one more second, drawn over the minute's picture
+    view.sec = view.partial;
+    w.calls.push(["partial"]);
+    w.sandbox.View.onPartialUpdate(w.dc);
+  }
   out.views.push(w.calls);
 }
 const plain = world({});
@@ -101,5 +113,8 @@ for (const text of input.parse || []) {
 }
 for (const [windows, day, now] of input.find || []) {
   out.find.push(plain.sandbox.Schedule.find(windows, day, now));
+}
+for (const [text, scale, room] of input.word || []) {
+  out.word.push(plain.sandbox.HandText.word(text, scale, room));
 }
 process.stdout.write(JSON.stringify(out));

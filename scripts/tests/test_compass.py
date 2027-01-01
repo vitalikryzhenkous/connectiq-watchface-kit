@@ -1,4 +1,5 @@
 """The COMPASS face without the SDK: its Monkey C runs through scripts/mc_run.js (needs Node.js)."""
+import math
 import re
 import shutil
 import sys
@@ -19,19 +20,30 @@ def texts(calls):
     return [c[4] for c in calls if c[0] == "drawText" and c[3] != "Icons"]
 
 
-def lit_icons(calls):
-    color, lit = None, []
+NOW = {0xFF5555, 0xFFAA00, 0x55FFAA, 0x55AAFF, 0xAAAAFF}
+
+
+def hint(calls):
+    """Without the numbers of the hours."""
+    return [t for t in texts(calls) if not t.isdigit()]
+
+
+def dial(calls):
+    """Symbols and numbers around the dial: {hour 1-12: (text, is it running now)}."""
+    color, out = None, {}
     for c in calls:
         if c[0] == "setColor":
             color = c[1]
-        elif c[0] == "drawText" and c[3] == "Icons" and color != 0x555555:
-            lit.append(c[4])
-    return lit
+        elif c[0] == "drawText" and (c[3] == "Icons" or c[4].isdigit()):
+            a = math.degrees(math.atan2(c[1] - 120, 120 - (c[2] + (11 if c[3] == "Icons" else 9))))
+            out[round(a / 30) % 12 or 12] = (c[4], color in NOW)
+    return out
 
 
-def view(time, day=MON, is24=True, lang="eng", **props):
+def view(time, day=MON, is24=True, lang="eng", state=None, **props):
     h, m = map(int, time.split(":"))
-    return pc.run(lang, views=[{"hour": h, "min": m, "day": day, "is24": is24, "props": props}])["views"][0]
+    return pc.run(lang, views=[{"hour": h, "min": m, "day": day, "is24": is24, "props": props, **(state or {})}]
+                  )["views"][0]
 
 
 @pytest.mark.parametrize("text, want", [
@@ -63,54 +75,135 @@ def test_first_window_wins():
     assert pc.run(find=[[plan, MON, 730]])["find"] == [[0, 10, 60]]
 
 
+def test_hint_says_what_how_long_and_until_when():
+    assert hint(view("12:20")) == ["BREAK", "40 min", "until 13:00"]
+    assert hint(view("10:10", Goal1="Report")) == ["Report", "1 h 50 min", "until 12:00"]
+    assert hint(view("11:00")) == ["FOCUS", "1 h", "until 12:00"]
+    assert hint(view("23:30")) == ["REST", "7 h 30 min", "until 7:00"]
+    assert hint(view("11:52", Goal1="Report", state={"sec": 15})) == ["WRAP UP:", "Report", "7:45"]
+    assert hint(view("12:20", lang="rus")) == ["ПЕРЕРЫВ", "40 мин", "до 13:00"]
+
+
 def test_hint_modes():
-    assert texts(view("10:10")) == ["10:10", "FOCUS"]
-    assert texts(view("10:10", Hint=1)) == []
-    assert texts(view("09:04", Hint=1)) == ["09:04", "FOCUS"]
-    assert texts(view("09:05", Hint=1)) == []
-    assert texts(view("11:50", Hint=1)) == ["11:50", "WRAP UP"]
-    assert texts(view("11:49")) == ["11:49", "FOCUS"]
-    assert texts(view("11:55", WrapUp=0)) == ["11:55", "FOCUS"]
-    assert texts(view("11:55", Hint=2)) == []
+    assert hint(view("10:10", Hint=1)) == []
+    assert hint(view("09:04", Hint=1))[0] == "FOCUS"
+    assert hint(view("09:05", Hint=1)) == []
+    assert hint(view("11:50", Hint=1)) == ["WRAP UP:", "FOCUS", "10:00"]
+    assert hint(view("11:49"))[1] == "11 min"
+    assert hint(view("11:55", WrapUp=0)) == ["FOCUS", "5 min", "until 12:00"]
+    assert hint(view("11:55", Hint=2)) == []
 
 
 def test_own_goal_and_12h():
-    assert texts(view("13:00", is24=False, Goal3="Написати звіт!")) == ["1:00", "Написати зві"]
+    calls = view("13:00", is24=False, Goal3="Написати звіт!")
+    assert hint(calls) == ["Написати зві", "4 h", "until 5:00"]
+    assert dial(calls)[5] == ("5", False)
 
 
-def test_outside_windows_only_the_time():
+def test_outside_windows_only_the_plan():
     calls = view("08:15")
-    assert texts(calls) == [] and lit_icons(calls) == [] and not [c for c in calls if c[0] == "drawArc"]
+    assert hint(calls) == [] and not any(now for _, now in dial(calls).values())
 
 
 def test_unreadable_hours_are_reported():
-    assert texts(view("08:15", Hours2="noon")) == ["08:15", "CHECK HOURS 2"]
-    assert texts(view("10:10", Hours2="noon")) == ["10:10", "FOCUS"]  # a running window comes first
+    assert hint(view("08:15", Hours2="noon")) == ["CHECK HOURS 2"]
+    assert hint(view("10:10", Hours2="noon"))[0] == "FOCUS"  # a running window comes first
 
 
 def test_broken_properties_do_not_crash():
-    calls = view("10:10", Hint=None, WrapUp="x", Days1=99, Hours2=None, Kind3=-1, Goal3=None)
-    assert texts(calls) == ["10:10", "CHECK HOURS 2"]
+    calls = view("10:10", Hint=None, WrapUp="x", Days1=99, Hours2=None, Kind3=-1, Goal3=None, Words=99, TimeLeft="",
+                 HourWord=None)
+    assert hint(calls) == ["CHECK HOURS 2"]
 
 
-def test_icons():
-    assert [lit_icons(view(t)) for t in ("10:10", "12:10", "19:00", "21:30", "03:00")] == [[c] for c in "ABCDE"]
+def test_dial_shows_the_next_12_hours():
+    # 17 is free; 7 and 8 are under the hint or free; at 10:10 the 9 already means 21:00
+    d = dial(view("10:10", Hint=2))
+    assert d == {10: ("A", True), 11: ("A", True), 12: ("B", False), 1: ("A", False), 2: ("A", False), 3: ("A", False),
+                 4: ("A", False), 5: ("17", False), 6: ("C", False), 7: ("C", False), 8: ("C", False), 9: ("D", False)}
+    d = dial(view("12:20", Hint=2))  # the current hour stays current until it ends
+    assert d[12] == ("B", True) and d[11] == ("E", False)
+    assert dial(view("18:10", day=SAT, Hint=2))[6] == ("C", True)
+    assert dial(view("21:30", day=FRI, Hint=2))[9] == ("D", True)
 
 
-def test_arc_shrinks():
-    views = pc.run(views=[{"hour": 9 + m // 60, "min": m % 60, "day": MON} for m in range(180)])["views"]
-    left = [next((90 - c[6] for c in v if c[0] == "drawArc"), 360) for v in views]
-    assert left[0] == 360 and left[-1] == 2 and left == sorted(left, reverse=True)
+def test_plan_steps_into_tomorrow():
+    only_monday = {f"Days{i}": 0 for i in range(1, 9)} | {"Days1": 3 + MON, "Hours1": "01:00-02:00", "Hint": 2}
+    assert dial(view("20:00", day=SUN, **only_monday))[1] == ("A", False)
+    assert dial(view("20:00", day=MON, **only_monday))[1] == ("1", False)
+    only_monday["Hours1"] = "01:30-01:45"  # starts inside the hour
+    assert dial(view("20:00", day=SUN, **only_monday))[1] == ("A", False)
+
+
+def test_bright_arc_runs_from_now_to_the_end():
+    def arcs(calls):
+        color, out = None, []
+        for c in calls:
+            if c[0] == "setColor":
+                color = c[1]
+            elif c[0] == "drawArc" and color in NOW:
+                out.append(c[5:7])
+        return out
+    assert arcs(view("10:00", TimeLeft=0)) == [[150, 91]]   # 10 to 12, hour scale
+    assert arcs(view("12:20", TimeLeft=1)) == [[330, 90]]   # 20 to 60, minute scale
+    for left in (0, 1, 2):
+        for c in view("23:59", TimeLeft=left) + view("12:59", TimeLeft=left):
+            assert c[0] != "drawArc" or (0 <= c[5] < 360 and 0 <= c[6] < 360 and c[5] != c[6])
+
+
+def test_sector_fits_fill_polygon():
+    sizes = [len(c[1]) for c in view("12:00", TimeLeft=2) if c[0] == "fillPolygon"]
+    assert max(sizes) == 62  # the watch takes 64
+
+
+def test_seconds_while_asleep_match_a_full_redraw():
+    """onPartialUpdate() over the minute's picture gives the same picture as drawing everything."""
+    views = []
+    for h, m in ((11, 52), (16, 55), (12, 50), (20, 58), (6, 51)):
+        for left in (0, 2):
+            v = {"hour": h, "min": m, "day": MON, "props": {"TimeLeft": left}}
+            views += [{**v, "asleep": True, "partial": 37}, {**v, "sec": 37}]
+    got = pc.run(views=views)["views"]
+    for i in range(0, len(got), 2):
+        assert "partial" in [c[0] for c in got[i]]
+        diff = pc.ImageChops.difference(pc.render(got[i]), pc.render(got[i + 1])).convert("L")
+        assert sum(diff.histogram()[1:]) <= 12, views[i]
+
+
+def test_without_the_power_for_seconds():
+    assert hint(view("11:52", state={"asleep": True, "slow": True})) == ["WRAP UP:", "FOCUS", "8 min"]
+    assert hint(view("11:52", state={"slow": True}))[2] == "8:00"  # awake there is always time
+
+
+def test_words_on_hands():
+    def word(text, room=1000, scale=1):
+        return pc.run(word=[[text, scale, room]])["word"][0]
+    for a, b in (("żółć", "ŻÓŁĆ"), ("їжа", "ЇЖА"), ("ґрунт", "ҐРУНТ"), ("ёж й", "ЁЖ Й"), ("ÄÖÜß", "äöüß")):
+        assert word(a) == word(b) != [], a
+    letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789АБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯІЇЄҐĄĆĘŁŃÓŚŹŻÄÖÜ-.,!?"
+    shapes = pc.run(word=[[c, 1, 1000] for c in letters])["word"]
+    assert all(shapes), [c for c, s in zip(letters, shapes) if not s]
+    assert word("日本") == []
+    xs = [x for l in word("ABCDEFGHIJKL", room=47) for x in (l[0], l[2])]
+    assert max(xs) - min(xs) <= 47  # cut to the room
+
+
+def test_no_words_slim_hands():
+    black_lines = lambda calls: sum(c[0] == "drawLine" for c in calls) - 60
+    assert black_lines(view("10:10", Words=0)) == 0
+    assert black_lines(view("10:10", Words=1)) > 20
+    assert black_lines(view("13:05", Words=1)) == 0  # the hands cover each other
 
 
 @pytest.mark.parametrize("lang", LANGS)
 def test_built_in_hints_fit(lang):
     glyphs = pc.FONTS["Label"][0]
     for sid, text in pc.strings(lang).items():
-        if re.fullmatch(r"Hint(Focus|Break|Family|Reading|Rest|Wrap|Check)", sid):
-            text += " 8" if sid == "HintCheck" else ""
+        if re.fullmatch(r"Hint(Focus|Break|Family|Reading|Rest|Wrap|Check|Until)", sid):
+            text += {"HintCheck": " 8", "HintUntil": " 00:00"}.get(sid, "")
             assert set(text) <= set(glyphs), sid
             assert sum(glyphs[c]["xadvance"] for c in text) <= 130, sid
+    assert set(pc.strings(lang)["HintHours"] + pc.strings(lang)["HintMinutes"]) <= set(pc.FONTS["Clock"][0])
 
 
 def test_hands_rarely_cover_the_hint():
@@ -121,7 +214,7 @@ def test_hands_rarely_cover_the_hint():
     covered = []
     for calls in views:
         cut = max(i for i, c in enumerate(calls) if c[0] == "drawText") + 1
-        boxes = [c for c in calls if c[0] == "drawText" and c[3] != "Icons"]
+        boxes = [c for c in calls if c[0] == "drawText" and c[3] != "Icons" and not c[4].isdigit()]
         pixels = lambda part: pc.render([["setColor", 0, 0], ["clear"], *part])
         hint = pixels([["setColor", 0xFFFFFF, 0], *boxes]).getchannel("R").point(lambda v: 255 if v else 0)
         hands = pixels(calls[cut:]).getchannel("R").point(lambda v: 255 if v else 0)

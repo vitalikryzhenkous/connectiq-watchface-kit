@@ -62,11 +62,15 @@ def run(lang="eng", **request):
 def render(calls):
     img = Image.new("RGB", (SIZE, SIZE))
     color, pen = (255, 255, 255), 1
+    clip = everywhere = Image.new("L", img.size, 255)
+
+    def put(mask):
+        img.paste(Image.new("RGB", img.size, color), (0, 0), ImageChops.multiply(mask, clip))
 
     def shape(draw):
         mask = Image.new("L", (SIZE * SS, SIZE * SS), 0)
         draw(ImageDraw.Draw(mask))
-        img.paste(Image.new("RGB", img.size, color), (0, 0), mask.resize(img.size, Image.BOX))
+        put(mask.resize(img.size, Image.BOX))
 
     def box(x, y, r):  # pixel centers
         return [(x + 0.5 - r) * SS, (y + 0.5 - r) * SS, (x + 0.5 + r) * SS, (y + 0.5 + r) * SS]
@@ -76,7 +80,12 @@ def render(calls):
             v = NAMED.get(a[0], a[0])
             color = (v >> 16, v >> 8 & 255, v & 255)
         elif name == "clear":
-            img.paste(color, (0, 0, SIZE, SIZE))
+            put(everywhere)
+        elif name == "setClip":
+            clip = Image.new("L", img.size, 0)
+            clip.paste(255, (round(a[0]), round(a[1]), round(a[0]) + round(a[2]), round(a[1]) + round(a[3])))
+        elif name == "clearClip":
+            clip = everywhere
         elif name == "setPenWidth":
             pen = a[0]
         elif name == "drawLine":
@@ -98,7 +107,13 @@ def render(calls):
             x = math.floor(x)
             for g in (glyphs[c] for c in text if c in glyphs):
                 mask = atlas.crop((g["x"], g["y"], g["x"] + g["width"], g["y"] + g["height"]))
-                img.paste(color, (x + g["xoffset"], int(y) + g["yoffset"]), mask)
+                if clip is everywhere:
+                    img.paste(color, (x + g["xoffset"], int(y) + g["yoffset"]), mask)
+                    x += g["xadvance"]
+                    continue
+                spot = Image.new("L", img.size, 0)
+                spot.paste(mask, (x + g["xoffset"], int(y) + g["yoffset"]))
+                put(spot)
                 x += g["xadvance"]
     img = img.point(lambda v: round(v / 85) * 85)
     disc = Image.new("L", img.size, 0)
@@ -107,8 +122,9 @@ def render(calls):
 
 
 # hour, minute, day, settings that differ from the defaults
+GOAL = {"Goal1": "REPORT"}
 SHEET = [
-    (10, 10, 2, {}), (11, 52, 2, {}), (12, 20, 2, {}), (19, 40, 2, {}),
+    (10, 10, 2, GOAL), (11, 52, 2, GOAL), (12, 20, 2, {}), (19, 40, 2, {}),
     (21, 5, 2, {}), (23, 30, 2, {}), (8, 15, 2, {}), (16, 33, 2, {}),
 ]
 
