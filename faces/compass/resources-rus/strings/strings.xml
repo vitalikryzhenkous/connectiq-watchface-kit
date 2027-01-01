@@ -11,7 +11,7 @@
     <string id="HintHours">ч</string>
     <string id="HintMinutes">мин</string>
     <string id="LeftTitle">Как показать остаток времени</string>
-    <string id="LeftPlan">Только план по краю</string>
+    <string id="LeftArc">Только дуга по краю</string>
     <string id="LeftMarks">Последний час: горят оставшиеся минуты</string>
     <string id="WordsTitle">Слова на стрелках</string>
     <string id="WordsNone">Без слов</string>

@@ -5,7 +5,6 @@ import Toybox.Lang;
 module Schedule {
 
     const DAY = 1440; // minutes
-    const STEPS = 144; // 12 hours, 5 minutes each
 
     // "Days" setting; 4..10 is a single day, 3 + day_of_week (1 = Sunday)
     const OFF = 0;
@@ -115,54 +114,5 @@ module Schedule {
             }
         }
         return null;
-    }
-
-    // The dial shows the 12 hours that start with the current one: 144 steps of 5 minutes, each with the index
-    // of its window or -1. The part of the current hour that has passed is -1 too.
-    function ahead(windows, dayOfWeek, now) {
-        var tomorrow = (dayOfWeek == 7) ? 1 : dayOfWeek + 1;
-        var base = now - now % 60;
-        var steps = [];
-        for (var i = 0; i < STEPS; i++) {
-            var t = base + i * 5;
-            if (t + 5 <= now) {
-                steps.add(-1);
-                continue;
-            }
-            if (t < now) {
-                t = now;
-            }
-            var run = (t < DAY) ? find(windows, dayOfWeek, t) : find(windows, tomorrow, t - DAY);
-            steps.add(run == null ? -1 : run[0]);
-        }
-        return steps;
-    }
-
-    // The window that gives hour `n` from now its color, or -1 in a free hour: the one of the kind that takes
-    // most of it, the earlier one if they are equal.
-    function mostOf(windows, steps, n) {
-        var counts = [0, 0, 0, 0, 0]; // one for each kind
-        var best = -1;
-        for (var i = n * 12 + 11; i >= n * 12; i--) { // backwards, so the earlier one wins
-            var w = steps[i];
-            if (w < 0) {
-                continue;
-            }
-            var kind = windows[w][KIND];
-            counts[kind]++;
-            if (best < 0 || counts[kind] >= counts[windows[best][KIND]]) {
-                best = w;
-            }
-        }
-        return best;
-    }
-
-    function isFree(steps) {
-        for (var i = 0; i < steps.size(); i++) {
-            if (steps[i] >= 0) {
-                return false;
-            }
-        }
-        return true;
     }
 }

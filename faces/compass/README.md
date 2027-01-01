@@ -12,16 +12,14 @@ An analog face for the Forerunner 945 that shows what this part of the day is fo
 | Light blue | Reading and learning |
 | Purple | Rest and sleep |
 
-- **An ordinary dial with 1 to 12.** Each number has the color of the window that fills most of its hour, and
-  free hours are white. In the current hour the running window comes first.
-- **The arcs along the edge** are the plan of the next 12 hours, on the scale of the hour hand: how long each window
-  lasts. The running one is thick and ends where the window ends.
+- **An ordinary dial with 1 to 12.** The hours left of the running window have its color, all others are white.
+- **The arc along the edge** runs from now to where the window ends, on the scale of the hour hand.
 - **The hint** says what it is, how much is left and until when: `REPORT / 1 h 50 min / until 12:00`. Near the end it is
   `WRAP UP: / REPORT / 7:45`, counting seconds, also while the watch sleeps.
 - **The last hour:** the minute marks that are left are lit, and every minute one goes out.
 - **Words on the hands** turn with them, `MEMENTO` and `MORI` for example.
 
-Outside every window only the plan is left, and with nothing planned for 12 hours it's a plain watch.
+Outside every window it's a plain white watch.
 
 ## Settings (phone)
 - **8 windows.** Each has days, hours, a kind of time and your own goal (up to 12 characters). Hours are typed as text:
@@ -29,7 +27,7 @@ Outside every window only the plan is left, and with nothing planned for 12 hour
   with the lower number wins. Hours that can't be read are reported on the face as `CHECK HOURS 2`.
 - **Goal and time left:** during the whole window, only in its first 5 minutes and before the end, or never.
 - **"Wrap up"** 5, 10, 15 or 30 minutes before the end, or off.
-- **Time left on the dial:** lit minute marks in the last hour, or only the plan.
+- **Time left on the dial:** lit minute marks in the last hour, or only the arc.
 - **Words on the hands:** Memento mori, Memento vivere, Carpe diem, Amor fati, Festina lente, Choose wisely, your own
   words (Latin and Cyrillic letters), or none.
 
@@ -45,8 +43,8 @@ python3 scripts/gen_compass_assets.py --ttf Inter-Bold.otf --hours-ttf Inter-Ext
 python3 scripts/gen_compass_store.py --ttf Inter-Bold.otf          # store pictures
 ```
 The colors come from `python3 scripts/mip_colors.py`, an estimate of how the 64 colors look on a reflective screen: each
-kind has one bright color that stays apart from the others, for color-blind eyes too. Planned windows are thinner, not darker,
-because dark shades sink into the black in the sun.
+kind has one bright color that stays apart from the others, for color-blind eyes too. There are no dark
+shades, because they sink into the black in the sun.
 
 The preview and the tests run the real `.mc` files (`scripts/mc_run.js`), so they can't drift from the face. They don't
 replace the compiler or the simulator.

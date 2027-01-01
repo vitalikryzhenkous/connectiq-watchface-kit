@@ -17,7 +17,7 @@
     </setting>
     <setting propertyKey="@Properties.TimeLeft" title="@Strings.LeftTitle">
         <settingConfig type="list">
-            <listEntry value="0">@Strings.LeftPlan</listEntry>
+            <listEntry value="0">@Strings.LeftArc</listEntry>
             <listEntry value="1">@Strings.LeftMarks</listEntry>
         </settingConfig>
     </setting>

@@ -11,7 +11,7 @@
     <string id="HintHours">h</string>
     <string id="HintMinutes">min</string>
     <string id="LeftTitle">Jak tarcza pokazuje pozostały czas</string>
-    <string id="LeftPlan">Tylko plan na krawędzi</string>
+    <string id="LeftArc">Tylko łuk na krawędzi</string>
     <string id="LeftMarks">Ostatnia godzina: świecą pozostałe minuty</string>
     <string id="WordsTitle">Słowa na wskazówkach</string>
     <string id="WordsNone">Bez słów</string>

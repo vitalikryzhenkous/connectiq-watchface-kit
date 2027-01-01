@@ -26,7 +26,7 @@ class CompassView extends WatchUi.WatchFace {
     const HINT_NEVER = 2;
 
     // How the dial shows what is left of the window
-    const LEFT_PLAN = 0;    // only the plan along the edge
+    const LEFT_ARC = 0;     // only the arc along the edge
     const LEFT_MARKS = 1;   // last hour: the minute marks from the minute hand to the end are lit, one goes out every minute
 
     // Words on the hands: hour hand, minute hand. The last choice in the settings is the user's own.
@@ -38,7 +38,7 @@ class CompassView extends WatchUi.WatchFace {
     const RING = 115;
     const MARKS = 110;      // outer end of the minute marks
     const HOURS = 88;       // from the center to the middle of the numbers
-    const EDGE = 7;         // without a plan the marks and numbers move out to where it was
+    const EDGE = 7;         // outside windows the marks and numbers move out to where the arc would be
     const HOUR_HAND = 74;
     const MIN_HAND = 102;
     const TIP = 12;
@@ -63,8 +63,6 @@ class CompassView extends WatchUi.WatchFace {
     private var _minText = "";
     private var _hourWord = [];
     private var _minWord = [];
-    private var _steps = [];    // the plan on the dial, made once a minute
-    private var _stepsAt = -1;
 
     private var _asleep = false;
     private var _slow = false;      // no time for seconds while asleep
@@ -121,7 +119,6 @@ class CompassView extends WatchUi.WatchFace {
 
         _windows = [];
         _badWindow = 0;
-        _stepsAt = -1;
         for (var i = 1; i <= WINDOWS; i++) {
             var days = readNumber("Days" + i, Schedule.OFF, 10);
             if (days == Schedule.OFF) {
@@ -163,11 +160,6 @@ class CompassView extends WatchUi.WatchFace {
         var now = clock.hour * 60 + clock.min;
         var day = Gregorian.info(Time.now(), Time.FORMAT_SHORT).day_of_week;
         var run = Schedule.find(_windows, day, now);
-        var stamp = day * Schedule.DAY + now;
-        if (stamp != _stepsAt) {
-            _steps = Schedule.ahead(_windows, day, now);
-            _stepsAt = stamp;
-        }
 
         if (dc has :clearClip) {
             dc.clearClip();
@@ -178,21 +170,22 @@ class CompassView extends WatchUi.WatchFace {
             dc.setAntiAlias(true);
         }
 
-        var current = (run == null) ? -1 : run[0];
         var left = (run == null) ? 0 : run[2] - run[1];
-        var color = (run == null) ? HAND : COLORS[_windows[current][Schedule.KIND]];
+        var color = (run == null) ? HAND : COLORS[_windows[run[0]][Schedule.KIND]];
         _hands = [(now % 720) * Math.PI / 360, clock.min * Math.PI / 30];
 
-        var out = Schedule.isFree(_steps) ? EDGE : 0;
+        var out = (run == null) ? EDGE : 0;
         if (out != _out) {
             makeTicks(out);
         }
         drawMarks(dc, clock.min, (_left == LEFT_MARKS && left <= 60) ? left : 0, color);
-        drawPlan(dc, now, current);
+        if (run != null) {
+            drawArc(dc, now, left, color);
+        }
 
         var lines = hint(run, now, is24);
         var box = place(dc, lines);
-        drawHours(dc, clock.hour, current, box);
+        drawHours(dc, now, left, color, box);
         _tick = null;
         drawHint(dc, lines, box, (now + left) * 60);
         if (_tick != null) {
@@ -250,29 +243,16 @@ class CompassView extends WatchUi.WatchFace {
         }
     }
 
-    // The plan along the edge, on the same scale as the hour hand: it points at now, the window lasts
-    // until the end of the thick arc.
-    private function drawPlan(dc, now, current) {
-        var base = now - now % 60;
-        var from = 0;
-        for (var i = 1; i <= Schedule.STEPS; i++) {
-            if (i < Schedule.STEPS && _steps[i] == _steps[from]) {
-                continue;
-            }
-            var w = _steps[from];
-            if (w >= 0) {
-                var start = base + from * 5;
-                var end = base + i * 5;
-                var kind = _windows[w][Schedule.KIND];
-                // the same window can come round again within 12 hours, only the first stretch is running
-                var running = (w == current && start <= now);
-                dc.setColor(COLORS[kind], Graphics.COLOR_TRANSPARENT);
-                dc.setPenWidth(running ? 8 : 4);
-                start = (start < now) ? now : start;
-                dc.drawArc(_cx, _cy, RING, Graphics.ARC_CLOCKWISE, degrees(start), degrees(end - 3));
-            }
-            from = i;
+    // The running window along the edge, on the same scale as the hour hand: from now to where the window ends.
+    private function drawArc(dc, now, left, color) {
+        var from = degrees(now);
+        var to = degrees(now + (left < 717 ? left : 717)); // a window over 12 hours: all around but a small gap
+        if (from == to) {
+            return; // the last minute: less than a degree, and the same degree twice is a full circle
         }
+        dc.setColor(color, Graphics.COLOR_TRANSPARENT);
+        dc.setPenWidth(8);
+        dc.drawArc(_cx, _cy, RING, Graphics.ARC_CLOCKWISE, from, to);
     }
 
     // Minutes of the day -> where they are on the dial, in the degrees of drawArc (0 at 3 o'clock, up to 360)
@@ -280,11 +260,12 @@ class CompassView extends WatchUi.WatchFace {
         return (450 - (minutes % 720) / 2.0 + 360).toNumber() % 360;
     }
 
-    // An ordinary dial, 1 to 12. Each number has the color of the window that fills its hour, free hours are white.
-    private function drawHours(dc, hour, current, box) {
+    // An ordinary dial, 1 to 12. The hours left of the running window have its color: the current one and every
+    // number that the arc still reaches before its end.
+    private function drawHours(dc, now, left, color, box) {
         var tr = Graphics.COLOR_TRANSPARENT;
         for (var n = 0; n < 12; n++) {
-            var h = (hour + n + 11) % 12 + 1;
+            var h = ((now - now % 60) / 60 + n + 11) % 12 + 1;
             var a = h * Math.PI / 6;
             var x = _cx + (HOURS + _out) * Math.sin(a);
             var y = _cy - (HOURS + _out) * Math.cos(a);
@@ -292,8 +273,7 @@ class CompassView extends WatchUi.WatchFace {
                     && y > box[1] - box[3] - 7 && y < box[1] + box[3] + 7) {
                 continue;
             }
-            var w = (n == 0 && current >= 0) ? current : Schedule.mostOf(_windows, _steps, n);
-            dc.setColor(w < 0 ? HAND : COLORS[_windows[w][Schedule.KIND]], tr);
+            dc.setColor((n * 60 - now % 60 < left && left > 0) ? color : HAND, tr);
             dc.drawText(x, y - 13, _fHours, "" + h, Graphics.TEXT_JUSTIFY_CENTER);
         }
     }

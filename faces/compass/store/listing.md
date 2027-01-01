@@ -25,7 +25,7 @@ The pictures are drawn from the face's own code, not taken on a watch:
 ## EN (default)
 **Short:** An analog face that shows what this part of your day is for.
 
-Plan your day in windows: focus for hard tasks, a break, family, reading, rest. It looks like an ordinary watch with numbers from 1 to 12, and each number has the color of what that hour is for. The arcs along the edge show how long each part lasts. Look at it and you know what to do now, how long you have and what comes next.
+Plan your day in windows: focus for hard tasks, a break, family, reading, rest. It looks like an ordinary watch with numbers from 1 to 12, and the current part of your day has its own color: on the numbers of its hours and on an arc along the edge that ends when it ends. Look at it and you know what to do now and how long you have. The rest of the time it is a plain white watch.
 
 • 8 windows with your own days and hours, also past midnight
 • 5 kinds of time, each with its own color
@@ -50,7 +50,7 @@ Not affiliated with or endorsed by Garmin.
 ## PL
 **Krótko:** Analogowa tarcza, która pokazuje, na co jest ta część dnia.
 
-Podziel dzień na okna: skupienie na trudnych zadaniach, przerwa, rodzina, czytanie, odpoczynek. To zwykła tarcza z cyframi od 1 do 12, a kolor cyfry mówi, na co jest ta godzina. Łuki na krawędzi pokazują, jak długo trwa każda część dnia. Od razu widać, co teraz robić, ile masz czasu i co będzie dalej.
+Podziel dzień na okna: skupienie na trudnych zadaniach, przerwa, rodzina, czytanie, odpoczynek. To zwykła tarcza z cyframi od 1 do 12, a obecna część dnia ma swój kolor: na cyfrach swoich godzin i na łuku przy krawędzi, który kończy się razem z nią. Od razu widać, co teraz robić i ile masz czasu. Poza oknami to zwykły biały zegarek.
 
 • 8 okien z własnymi dniami i godzinami, także przez północ
 • 5 rodzajów czasu, każdy w swoim kolorze
@@ -75,7 +75,7 @@ Projekt niezależny, niepowiązany z firmą Garmin.
 ## DE
 **Kurz:** Ein analoges Zifferblatt, das zeigt, wofür dieser Teil des Tages da ist.
 
-Teile deinen Tag in Zeitfenster: Fokus für schwierige Aufgaben, Pause, Familie, Lesen, Ruhe. Es ist ein gewöhnliches Zifferblatt mit Zahlen von 1 bis 12, und die Farbe jeder Zahl zeigt, wofür diese Stunde da ist. Die Bögen am Rand zeigen, wie lange jeder Teil des Tages dauert. Ein Blick genügt, und du weißt, was jetzt dran ist, wie lange noch und was danach kommt.
+Teile deinen Tag in Zeitfenster: Fokus für schwierige Aufgaben, Pause, Familie, Lesen, Ruhe. Es ist ein gewöhnliches Zifferblatt mit Zahlen von 1 bis 12, und der aktuelle Teil des Tages hat seine eigene Farbe: auf den Zahlen seiner Stunden und auf einem Bogen am Rand, der mit ihm endet. Ein Blick genügt, und du weißt, was jetzt dran ist und wie lange noch. Außerhalb der Zeitfenster ist es eine schlichte weiße Uhr.
 
 • 8 Zeitfenster mit eigenen Tagen und Uhrzeiten, auch über Mitternacht
 • 5 Arten von Zeit, jede mit eigener Farbe
@@ -100,7 +100,7 @@ Unabhängiges Projekt, nicht mit Garmin verbunden.
 ## UK
 **Коротко:** Аналоговий циферблат, який показує, для чого ця частина дня.
 
-Поділіть день на вікна: фокус для складних завдань, перерва, родина, читання, відпочинок. Це звичайний циферблат із цифрами від 1 до 12, а колір кожної цифри показує, для чого ця година. Дуги по краю показують, скільки триває кожна частина дня. Одразу видно, що робити зараз, скільки є часу і що буде далі.
+Поділіть день на вікна: фокус для складних завдань, перерва, родина, читання, відпочинок. Це звичайний циферблат із цифрами від 1 до 12, а поточна частина дня має свій колір: на цифрах своїх годин і на дузі по краю, яка закінчується разом із нею. Одразу видно, що робити зараз і скільки є часу. Поза вікнами це звичайний білий годинник.
 
 • 8 вікон із власними днями та годинами, також через північ
 • 5 видів часу, кожен має свій колір

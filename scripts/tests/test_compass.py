@@ -106,9 +106,9 @@ def test_own_goal_and_12h():
     assert dial(calls)[1] == "F" and dial(calls)[5] == "-"
 
 
-def test_outside_windows_only_the_plan():
+def test_outside_windows_only_the_numbers():
     calls = view("08:15")
-    assert hint(calls) == [] and not [c for c in calls if c[0] == "setPenWidth" and c[1] == 8]
+    assert hint(calls) == [] and not [c for c in calls if c[0] == "drawArc"]
 
 
 def test_unreadable_hours_are_reported():
@@ -127,21 +127,18 @@ def row(calls):
     return "".join(dial(calls)[h] for h in range(1, 13))
 
 
-def test_numbers_have_the_color_of_their_window():
-    # focus runs, break 12-13, focus 13-17, family 18-21, reading 21-22
-    assert row(view("10:10", Hint=2)) == "FFFF-HHHRFFB"
-    assert row(view("17:30", Hint=2)) == "SSSS-HHHRSSS"
-    assert row(view("23:30", Hint=2)) == "SSSSSS--FFSS"
-
-
-def test_color_of_an_hour_with_two_windows():
-    two = FREE | {"Days1": 1, "Hours1": "9:00-10:15", "Kind1": 0, "Days2": 1, "Hours2": "10:15-11:30", "Kind2": 1,
-                  "Hint": 2}
-    assert row(view("08:00", **two)) == "--------FBB-"  # the longer part of the hour, half an hour is enough
-    assert row(view("10:05", **two)) == "---------FB-"  # the running window comes first
-    assert row(view("10:20", **two)) == "---------BB-"
-    two["Hours1"], two["Hours2"] = "9:00-9:30", "9:30-10:00"
-    assert row(view("08:00", **two)) == "--------F---"  # equal parts: the first one
+def test_only_the_running_window_has_color():
+    assert row(view("10:10", Hint=2)) == "---------FF-"  # until 12:00
+    assert row(view("12:20", Hint=2)) == "-----------B"
+    assert row(view("13:00", Hint=2)) == "FFFF--------"
+    assert row(view("11:59", Hint=2)) == "----------F-"
+    assert row(view("23:30", Hint=2)) == "SSSSSS----SS"  # past midnight, until 7:00
+    assert row(view("17:30", Hint=2)) == "-" * 12
+    half = FREE | {"Days1": 1, "Hours1": "9:30-11:30", "Kind1": 0, "Hint": 2}
+    assert row(view("09:40", **half)) == "--------FFF-"
+    assert row(view("11:10", **half)) == "----------F-"
+    half["Hours1"] = "8-22"
+    assert row(view("08:00", **half)) == "F" * 12
 
 
 def test_without_windows_an_ordinary_watch():
@@ -151,26 +148,19 @@ def test_without_windows_an_ordinary_watch():
     assert not set(colors()) & {c[1] for c in calls if c[0] == "setColor"}
 
 
-def test_plan_steps_into_tomorrow():
-    only_monday = FREE | {"Days1": 3 + MON, "Hours1": "01:00-02:00", "Hint": 2}
-    assert dial(view("20:00", day=SUN, **only_monday))[1] == "F"
-    assert dial(view("20:00", day=MON, **only_monday))[1] == "-"
-    only_monday["Hours1"] = "01:30-01:45"  # starts inside the hour
-    assert dial(view("20:00", day=SUN, **only_monday))[1] == "F"
-
-
-def test_thick_arc_runs_from_now_to_the_end():
+def test_arc_runs_from_now_to_the_end():
     def arcs(calls):
-        pen, out = None, []
-        for c in calls:
-            if c[0] == "setPenWidth":
-                pen = c[1]
-            elif c[0] == "drawArc" and pen == 8:
-                out.append(c[5:7])
-        return out
-    assert arcs(view("10:00")) == [[150, 91]]  # 10 to 12
-    for c in view("23:59") + view("12:59") + view("11:59"):
-        assert c[0] != "drawArc" or (0 <= c[5] < 360 and 0 <= c[6] < 360 and c[5] != c[6])
+        return [c[5:7] for c in calls if c[0] == "drawArc"]
+    assert arcs(view("10:00")) == [[150, 90]]  # 10 to 12
+    day = pc.run(views=[{"hour": m // 60, "min": m % 60, "day": MON, "props": {}} for m in range(1440)])["views"]
+    for m, calls in enumerate(day):
+        assert len(arcs(calls)) <= 1
+        for start, end in arcs(calls):
+            assert 0 <= start < 360 and 0 <= end < 360
+            assert 0 < (start - end) % 360 <= 271, m  # the longest window has 9 hours
+    long = FREE | {"Days1": 1, "Hours1": "8-22", "Kind1": 0}
+    (start, end), = arcs(view("08:00", **long))
+    assert (start - end) % 360 > 350
 
 
 def test_minute_marks_count_down():
